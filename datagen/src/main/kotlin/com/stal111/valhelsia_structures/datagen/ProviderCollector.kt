@@ -2,6 +2,7 @@ package com.stal111.valhelsia_structures.datagen
 
 import com.stal111.valhelsia_structures.core.ValhelsiaStructures
 import com.stal111.valhelsia_structures.datagen.loot.ModBlockLoot
+import com.stal111.valhelsia_structures.datagen.loot.ModChestLoot
 import com.stal111.valhelsia_structures.datagen.model.ModBlockModels
 import com.stal111.valhelsia_structures.datagen.recipes.ModRecipeProvider
 import com.stal111.valhelsia_structures.datagen.tags.ModBiomeTagsProvider
@@ -40,7 +41,8 @@ class ProviderCollector : DataCollector() {
         addRecipeProvider(::ModRecipeProvider)
 
         addLootTableProvider(
-            LootTableProvider.SubProviderEntry({ ModBlockLoot(it, blocks) }, LootContextParamSets.BLOCK)
+            LootTableProvider.SubProviderEntry({ ModBlockLoot(it, blocks) }, LootContextParamSets.BLOCK),
+            LootTableProvider.SubProviderEntry(::ModChestLoot, LootContextParamSets.CHEST)
         )
 
         addRegistryProvider(Registries.PROCESSOR_LIST, ModProcessorLists)
