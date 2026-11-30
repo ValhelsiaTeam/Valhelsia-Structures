@@ -1,10 +1,8 @@
 package com.stal111.valhelsia_structures.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.attribute.BedRule;
@@ -53,8 +51,6 @@ import java.util.Map;
  */
 public class SleepingBagBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
 
-    public static final MapCodec<SleepingBagBlock> CODEC = simpleCodec(SleepingBagBlock::new);
-
     public static final EnumProperty<BedPart> PART = BlockStateProperties.BED_PART;
     public static final BooleanProperty OCCUPIED = BlockStateProperties.OCCUPIED;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -65,11 +61,6 @@ public class SleepingBagBlock extends HorizontalDirectionalBlock implements Simp
     public SleepingBagBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(PART, BedPart.FOOT).setValue(OCCUPIED, false).setValue(WATERLOGGED, false));
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Nonnull
@@ -96,7 +87,7 @@ public class SleepingBagBlock extends HorizontalDirectionalBlock implements Simp
 
         BedRule bedRule = level.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, pos);
 
-        if (bedRule.explodes()) {
+        if (bedRule.destroyOnUse()) {
             level.removeBlock(pos, false);
 
             pos = pos.relative(state.getValue(FACING).getOpposite());
@@ -118,11 +109,12 @@ public class SleepingBagBlock extends HorizontalDirectionalBlock implements Simp
             return InteractionResult.SUCCESS;
         }
 
-        player.startSleepInBed(pos).ifLeft(problem -> {
-            if (problem.message() != null && problem.message().getContents() instanceof TranslatableContents contents) {
-                player.sendOverlayMessage(Component.translatable("block.valhelsia_structures.sleeping_bag." + contents.getKey().split("\\.")[3]));
-            }
-        });
+        //TODO
+//        player.startSleepInBed(pos).ifLeft(problem -> {
+//            if (problem.message() != null && problem.message().getContents() instanceof TranslatableContents contents) {
+//                player.sendOverlayMessage(Component.translatable("block.valhelsia_structures.sleeping_bag." + contents.getKey().split("\\.")[3]));
+//            }
+//        });
 
         return InteractionResult.SUCCESS;
     }
@@ -212,11 +204,6 @@ public class SleepingBagBlock extends HorizontalDirectionalBlock implements Simp
     @Override
     protected void createBlockStateDefinition(@Nonnull StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, PART, OCCUPIED, WATERLOGGED);
-    }
-
-    @Override
-    public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, LivingEntity sleeper) {
-        return true;
     }
 
     @Nonnull

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "valhelsia_structures:bundled_stripped_oak_posts"
+        "recipes": "valhelsia_structures:bundled_stripped_oak_posts"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "valhelsia_structures:acacia_post"
+        "recipes": "valhelsia_structures:acacia_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

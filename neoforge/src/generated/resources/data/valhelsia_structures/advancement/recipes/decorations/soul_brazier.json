@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "valhelsia_structures:soul_brazier"
+        "recipes": "valhelsia_structures:soul_brazier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

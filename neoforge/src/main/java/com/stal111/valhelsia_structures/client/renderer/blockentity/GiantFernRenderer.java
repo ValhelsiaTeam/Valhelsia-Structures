@@ -92,13 +92,13 @@ public class GiantFernRenderer implements BlockEntityRenderer<GiantFernBlockEnti
         poseStack.pushPose();
 
         poseStack.translate(0.5D, 0.0D, 0.5D);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180));
+        poseStack.rotate(Axis.ZP.rotationDegrees(180));
 
         if (renderState.rotated) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(45));
+            poseStack.rotate(Axis.YP.rotationDegrees(45));
         }
 
-        nodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, TEXTURE_MATERIAL.renderType(RenderTypes::entityCutout), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(TEXTURE_MATERIAL), 0, renderState.breakProgress);
+        nodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, TEXTURE_MATERIAL.renderType(RenderTypes::entityCutout), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(TEXTURE_MATERIAL), 0);
 
         poseStack.popPose();
     }

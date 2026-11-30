@@ -13,10 +13,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 public class CommonSetup {
 
     public static void setup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            FlammableRegistry.register();
-            CompostableRegistry.register();
-        });
+        event.enqueueWork(FlammableRegistry::register);
 
         FlintAndSteelRegistry.register();
         FireExtinguishRegistry.register();

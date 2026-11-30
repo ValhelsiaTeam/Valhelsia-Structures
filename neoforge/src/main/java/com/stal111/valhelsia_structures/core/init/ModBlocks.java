@@ -10,7 +10,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
-import net.valhelsia.valhelsia_core.api.common.block.StrippableRotatedPillarBlock;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.block.BlockEntrySet;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.block.BlockRegistryEntry;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.block.BlockRegistryHelper;
@@ -71,7 +70,7 @@ public class ModBlocks {
             registryObject -> registryObject.withItem().toolType(ToolType.AXE)
     );
     public static final BlockEntrySet<RotatedPillarBlock, WoodType> BUNDLED_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "bundled_" + s + "_posts",
-            type -> properties -> new StrippableRotatedPillarBlock(ModBlocks.BUNDLED_STRIPPED_POSTS.get(type), properties),
+            type -> RotatedPillarBlock::new,
             type -> type.buildProperties(false, AXIS_COLOR_PROVIDER),
             registryObject -> registryObject.withItem().toolType(ToolType.AXE)
     );

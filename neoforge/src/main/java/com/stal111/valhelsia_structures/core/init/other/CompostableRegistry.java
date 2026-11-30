@@ -1,8 +1,5 @@
 package com.stal111.valhelsia_structures.core.init.other;
 
-import com.stal111.valhelsia_structures.core.init.ModBlocks;
-import net.valhelsia.valhelsia_core.api.common.registry.helper.block.CompostableHelper;
-
 /**
  * Compostable Registry <br>
  * Valhelsia Structures - com.stal111.valhelsia_structures.core.init.other.CompostableRegistry
@@ -13,11 +10,12 @@ import net.valhelsia.valhelsia_core.api.common.registry.helper.block.Compostable
  */
 public class CompostableRegistry {
 
-    private static final CompostableHelper HELPER = CompostableHelper.get();
-
-    public static void register() {
-        HELPER.register05(ModBlocks.HANGING_VINES.get());
-        //HELPER.register065(ModBlocks.HIBISCUS.get());
-        HELPER.register065(ModBlocks.GIANT_FERN.get());
-    }
+    //TODO
+//    private static final CompostableHelper HELPER = CompostableHelper.get();
+//
+//    public static void register() {
+//        HELPER.register05(ModBlocks.HANGING_VINES.get());
+//        //HELPER.register065(ModBlocks.HIBISCUS.get());
+//        HELPER.register065(ModBlocks.GIANT_FERN.get());
+//    }
 }

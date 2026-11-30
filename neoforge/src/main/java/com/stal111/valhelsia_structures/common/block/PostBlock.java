@@ -3,13 +3,10 @@ package com.stal111.valhelsia_structures.common.block;
 import com.stal111.valhelsia_structures.common.block.properties.ModBlockStateProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -27,8 +24,6 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.ItemAbility;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
@@ -89,23 +84,24 @@ public class PostBlock extends RotatedPillarBlock implements SimpleWaterloggedBl
         return world.getBlockState(pos.below()).isFaceSturdy(world, pos.below(), Direction.UP) && world.getBlockState(pos).getValue(AXIS) != Direction.Axis.Y;
     }
 
-    @Override
-    public BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility itemAbility, boolean simulate) {
-        Identifier location = BuiltInRegistries.BLOCK.getKey(this);
-
-        if (!context.getItemInHand().canPerformAction(itemAbility) || Objects.requireNonNull(location).getPath().contains("stripped")) {
-            return null;
-        }
-
-        if (itemAbility == ItemAbilities.AXE_STRIP) {
-            return BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(location.getNamespace(), "stripped_" + location.getPath())).defaultBlockState()
-                    .setValue(AXIS, state.getValue(AXIS))
-                    .setValue(ATTACHED, state.getValue(ATTACHED))
-                    .setValue(WATERLOGGED, state.getValue(WATERLOGGED));
-        }
-
-        return null;
-    }
+    //TODO
+//    @Override
+//    public BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility itemAbility, boolean simulate) {
+//        Identifier location = BuiltInRegistries.BLOCK.getKey(this);
+//
+//        if (!context.getItemInHand().canPerformAction(itemAbility) || Objects.requireNonNull(location).getPath().contains("stripped")) {
+//            return null;
+//        }
+//
+//        if (itemAbility == ItemAbilities.AXE_STRIP) {
+//            return BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(location.getNamespace(), "stripped_" + location.getPath())).defaultBlockState()
+//                    .setValue(AXIS, state.getValue(AXIS))
+//                    .setValue(ATTACHED, state.getValue(ATTACHED))
+//                    .setValue(WATERLOGGED, state.getValue(WATERLOGGED));
+//        }
+//
+//        return null;
+//    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

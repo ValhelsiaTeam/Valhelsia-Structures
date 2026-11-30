@@ -15,14 +15,11 @@ import com.stal111.valhelsia_structures.datagen.worldgen.structure.ModStructures
 import com.stal111.valhelsia_structures.datagen.worldgen.structure.pools.*
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.loot.LootTableProvider
-import net.minecraft.resources.ResourceKey
-import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import net.valhelsia.dataforge.DataCollector
 import net.valhelsia.dataforge.DataProviderContext
 import net.valhelsia.dataforge.model.DataForgeModelProvider
-import net.valhelsia.dataforge.recipe.DataForgeRecipeRunner
 
 class ProviderCollector : DataCollector() {
     override fun collectClientProviders(context: DataProviderContext.Client) {
@@ -31,24 +28,21 @@ class ProviderCollector : DataCollector() {
     }
 
     override fun collectServerProviders(context: DataProviderContext.Server) {
-        val blocks = ValhelsiaStructures.REGISTRY_MANAGER.blockHelper.registryEntries.map { { it.value() } }
-
         addServerProvider(ModBlockTagsProvider(context))
         addServerProvider(ModItemTagsProvider(context))
         addServerProvider(ModBiomeTagsProvider(context))
         addServerProvider(ModStructureTagsProvider(context))
-        addServerProvider(DataForgeRecipeRunner(context, ::ModRecipeProvider))
-        addServerProvider(
-            LootTableProvider(
-                context.packOutput, setOf<ResourceKey<LootTable>>(), listOf(
-                    LootTableProvider.SubProviderEntry({ ModBlockLoot(it, blocks) }, LootContextParamSets.BLOCK)
-                ),
-                context.lookupProvider
-            )
-        )
     }
 
     override fun collectRegistryProviders() {
+        val blocks = ValhelsiaStructures.REGISTRY_MANAGER.blockHelper.registryEntries.map { { it.value() } }
+
+        addRecipeProvider(::ModRecipeProvider)
+
+        addLootTableProvider(
+            LootTableProvider.SubProviderEntry({ ModBlockLoot(it, blocks) }, LootContextParamSets.BLOCK)
+        )
+
         addRegistryProvider(Registries.PROCESSOR_LIST, ModProcessorLists)
         addRegistryProvider(Registries.STRUCTURE, ModStructures)
         addRegistryProvider(Registries.STRUCTURE_SET, ModStructureSets)

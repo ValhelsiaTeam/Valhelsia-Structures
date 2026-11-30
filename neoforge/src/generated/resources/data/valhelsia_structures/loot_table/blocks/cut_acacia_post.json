@@ -5,64 +5,56 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "modifier": [
             {
-              "conditions": [
-                {
-                  "block": "valhelsia_structures:cut_acacia_post",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "parts": "1"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "valhelsia_structures:cut_acacia_post",
+                "state": {
+                  "parts": "1"
                 }
-              ],
-              "count": 1.0,
-              "function": "minecraft:set_count"
+              },
+              "count": 1
             },
             {
-              "conditions": [
-                {
-                  "block": "valhelsia_structures:cut_acacia_post",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "parts": "2"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "valhelsia_structures:cut_acacia_post",
+                "state": {
+                  "parts": "2"
                 }
-              ],
-              "count": 2.0,
-              "function": "minecraft:set_count"
+              },
+              "count": 2
             },
             {
-              "conditions": [
-                {
-                  "block": "valhelsia_structures:cut_acacia_post",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "parts": "3"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "valhelsia_structures:cut_acacia_post",
+                "state": {
+                  "parts": "3"
                 }
-              ],
-              "count": 3.0,
-              "function": "minecraft:set_count"
+              },
+              "count": 3
             },
             {
-              "conditions": [
-                {
-                  "block": "valhelsia_structures:cut_acacia_post",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "parts": "4"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "valhelsia_structures:cut_acacia_post",
+                "state": {
+                  "parts": "4"
                 }
-              ],
-              "count": 4.0,
-              "function": "minecraft:set_count"
+              },
+              "count": 4
             }
           ],
           "name": "valhelsia_structures:cut_acacia_post"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "valhelsia_structures:blocks/cut_acacia_post"

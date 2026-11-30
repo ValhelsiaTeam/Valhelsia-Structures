@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "valhelsia_structures:white_metal_framed_glass_pane"
+        "recipes": "valhelsia_structures:white_metal_framed_glass_pane"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

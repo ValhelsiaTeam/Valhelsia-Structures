@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "valhelsia_structures:white_sleeping_bag"
+        "recipes": "valhelsia_structures:white_sleeping_bag"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

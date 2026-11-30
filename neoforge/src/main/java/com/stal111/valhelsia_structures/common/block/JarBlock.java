@@ -10,6 +10,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -89,7 +90,7 @@ public class JarBlock extends Block implements SimpleWaterloggedBlock, EntityBlo
             if (stack.isEmpty()) {
                 player.setItemInHand(hand, flowerStack);
             } else if (!player.addItem(flowerStack)) {
-                player.drop(flowerStack, false);
+                player.drop(flowerStack, false, Prediction.PREDICTED);
             }
             jarBlockEntity.setPlant(ItemStack.EMPTY);
 

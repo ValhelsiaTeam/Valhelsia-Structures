@@ -60,13 +60,13 @@ public class DungeonDoorRenderer implements BlockEntityRenderer<DungeonDoorBlock
         poseStack.pushPose();
 
         poseStack.translate(0.5D, 1.5D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-renderState.facing.toYRot() + 180));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180));
+        poseStack.rotate(Axis.YP.rotationDegrees(-renderState.facing.toYRot() + 180));
+        poseStack.rotate(Axis.ZP.rotationDegrees(180));
 
         DungeonDoorModel.State state = new DungeonDoorModel.State(renderState.openness);
 
         this.model.setupAnim(state);
-        nodeCollector.submitModel(this.model, state, poseStack, TEXTURE_MATERIAL.renderType(RenderTypes::entityCutout), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(TEXTURE_MATERIAL), 0, renderState.breakProgress);
+        nodeCollector.submitModel(this.model, state, poseStack, TEXTURE_MATERIAL.renderType(RenderTypes::entityCutout), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(TEXTURE_MATERIAL), 0);
 
         poseStack.popPose();
     }

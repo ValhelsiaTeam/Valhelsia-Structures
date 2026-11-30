@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "valhelsia_structures:glazed_jar"
+        "recipes": "valhelsia_structures:glazed_jar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -5,77 +5,67 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "modifier": [
             {
-              "conditions": [
-                {
-                  "block": "valhelsia_structures:bone_pile",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "layers": "1"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "valhelsia_structures:bone_pile",
+                "state": {
+                  "layers": "1"
                 }
-              ],
-              "count": 1.0,
-              "function": "minecraft:set_count"
+              },
+              "count": 1
             },
             {
-              "conditions": [
-                {
-                  "block": "valhelsia_structures:bone_pile",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "layers": "2"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "valhelsia_structures:bone_pile",
+                "state": {
+                  "layers": "2"
                 }
-              ],
-              "count": 2.0,
-              "function": "minecraft:set_count"
+              },
+              "count": 2
             },
             {
-              "conditions": [
-                {
-                  "block": "valhelsia_structures:bone_pile",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "layers": "3"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "valhelsia_structures:bone_pile",
+                "state": {
+                  "layers": "3"
                 }
-              ],
-              "count": 3.0,
-              "function": "minecraft:set_count"
+              },
+              "count": 3
             },
             {
-              "conditions": [
-                {
-                  "block": "valhelsia_structures:bone_pile",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "layers": "4"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "valhelsia_structures:bone_pile",
+                "state": {
+                  "layers": "4"
                 }
-              ],
-              "count": 4.0,
-              "function": "minecraft:set_count"
+              },
+              "count": 4
             },
             {
-              "conditions": [
-                {
-                  "block": "valhelsia_structures:bone_pile",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "layers": "5"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "valhelsia_structures:bone_pile",
+                "state": {
+                  "layers": "5"
                 }
-              ],
-              "count": 5.0,
-              "function": "minecraft:set_count"
+              },
+              "count": 5
             }
           ],
           "name": "valhelsia_structures:bone_pile"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "valhelsia_structures:blocks/bone_pile"

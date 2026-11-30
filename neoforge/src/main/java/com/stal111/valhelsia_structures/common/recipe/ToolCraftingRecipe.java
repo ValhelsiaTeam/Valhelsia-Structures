@@ -5,7 +5,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -23,7 +22,7 @@ import java.util.List;
  * Axe Crafting Recipe <br>
  * Valhelsia Structures - com.stal111.valhelsia_structures.common.recipe.ToolCraftingRecipe
  * <p>
- * A crafting recipe that can use any axe (that extends {@link AxeItem}) and a number of other ingredients in a shapeless
+ * A crafting recipe that can use a tool and a number of other ingredients in a shapeless
  * form. The axe loses one durability per craft but is returned.
  *
  * @author Valhelsia Team
@@ -128,14 +127,15 @@ public class ToolCraftingRecipe extends NormalCraftingRecipe {
 
         for (int i = 0; i < itemStacks.size(); i++) {
             ItemStack stack = input.getItem(i);
-            if (stack.getItem() instanceof AxeItem) {
-                ItemStack stack1 = stack.copy();
-                stack1.setDamageValue(stack1.getDamageValue() + logCount);
-
-                if (!(stack1.getDamageValue() >= stack1.getMaxDamage())) {
-                    itemStacks.set(i, stack1);
-                }
-            }
+            //TODO
+//            if (stack.getItem() instanceof AxeItem) {
+//                ItemStack stack1 = stack.copy();
+//                stack1.setDamageValue(stack1.getDamageValue() + logCount);
+//
+//                if (!(stack1.getDamageValue() >= stack1.getMaxDamage())) {
+//                    itemStacks.set(i, stack1);
+//                }
+//            }
         }
 
         return itemStacks;

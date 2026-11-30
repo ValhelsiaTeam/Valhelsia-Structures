@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "valhelsia_structures:bundled_warped_posts"
+        "recipes": "valhelsia_structures:bundled_warped_posts"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

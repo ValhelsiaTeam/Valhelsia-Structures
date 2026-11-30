@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "valhelsia_structures:explorers_tent"
+        "recipes": "valhelsia_structures:explorers_tent"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

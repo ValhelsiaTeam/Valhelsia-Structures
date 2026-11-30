@@ -1,13 +1,11 @@
 {
   "processors": [
     {
-      "block": {
-        "Name": "minecraft:cobblestone"
-      },
+      "block": "minecraft:cobblestone",
       "processor_type": "valhelsia_structures:spawner_room_leg",
       "slab_block": {
-        "Name": "minecraft:cobblestone_slab",
-        "Properties": {
+        "id": "minecraft:cobblestone_slab",
+        "properties": {
           "type": "top",
           "waterlogged": "false"
         }

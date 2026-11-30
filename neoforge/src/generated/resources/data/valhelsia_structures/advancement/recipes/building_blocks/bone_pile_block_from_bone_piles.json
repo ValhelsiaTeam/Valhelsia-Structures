@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "valhelsia_structures:bone_pile_block_from_bone_piles"
+        "recipes": "valhelsia_structures:bone_pile_block_from_bone_piles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

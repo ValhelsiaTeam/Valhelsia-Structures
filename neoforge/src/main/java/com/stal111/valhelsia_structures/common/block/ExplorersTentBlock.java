@@ -6,13 +6,11 @@ import com.stal111.valhelsia_structures.utils.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.attribute.BedRule;
 import net.minecraft.world.attribute.EnvironmentAttributes;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -144,7 +142,7 @@ public class ExplorersTentBlock extends Block implements SimpleWaterloggedBlock,
 
             BedRule bedRule = level.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, pos);
 
-            if (bedRule.explodes()) {
+            if (bedRule.destroyOnUse()) {
                 level.removeBlock(pos, false);
 
                 pos = pos.relative(state.getValue(FACING).getOpposite());
@@ -166,11 +164,12 @@ public class ExplorersTentBlock extends Block implements SimpleWaterloggedBlock,
                 return InteractionResult.SUCCESS;
             }
 
-            player.startSleepInBed(pos).ifLeft((problem) -> {
-                if (problem.message() != null && problem.message().getContents() instanceof TranslatableContents contents) {
-                    player.sendOverlayMessage(Component.translatable("block.valhelsia_structures.sleeping_bag." + contents.getKey().split("\\.")[3]));
-                }
-            });
+            //TODO
+//            player.startSleepInBed(pos).ifLeft((problem) -> {
+//                if (problem.message() != null && problem.message().getContents() instanceof TranslatableContents contents) {
+//                    player.sendOverlayMessage(Component.translatable("block.valhelsia_structures.sleeping_bag." + contents.getKey().split("\\.")[3]));
+//                }
+//            });
 
             return InteractionResult.SUCCESS;
         }
@@ -199,10 +198,5 @@ public class ExplorersTentBlock extends Block implements SimpleWaterloggedBlock,
     @Override
     public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
-    }
-
-    @Override
-    public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, LivingEntity sleeper) {
-        return state.getValue(SLEEPING_BAG);
     }
 }

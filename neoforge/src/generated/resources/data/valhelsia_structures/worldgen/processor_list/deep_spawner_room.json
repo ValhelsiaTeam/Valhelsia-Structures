@@ -1,13 +1,11 @@
 {
   "processors": [
     {
-      "block": {
-        "Name": "minecraft:cobbled_deepslate"
-      },
+      "block": "minecraft:cobbled_deepslate",
       "processor_type": "valhelsia_structures:spawner_room_leg",
       "slab_block": {
-        "Name": "minecraft:cobbled_deepslate_slab",
-        "Properties": {
+        "id": "minecraft:cobbled_deepslate_slab",
+        "properties": {
           "type": "top",
           "waterlogged": "false"
         }

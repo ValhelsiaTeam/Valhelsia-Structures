@@ -8,7 +8,7 @@ import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.level.levelgen.structure.Structure
 import net.minecraft.world.level.levelgen.structure.StructureSet
-import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
+import net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement
 import net.valhelsia.dataforge.RegistryDataProvider
 
 object ModStructureSets : RegistryDataProvider<StructureSet> {
@@ -124,7 +124,7 @@ object ModStructureSets : RegistryDataProvider<StructureSet> {
         spacing,
         separation,
         exclusionZones.map {
-            StructurePlacement.ExclusionZone(context.lookup(Registries.STRUCTURE_SET).getOrThrow(it), 10)
+            AbstractSpreadingStructurePlacement.ExclusionZone(context.lookup(Registries.STRUCTURE_SET).getOrThrow(it), 10)
         }
     )
 }

@@ -2,11 +2,13 @@ package com.stal111.valhelsia_structures.datagen.recipes
 
 import com.stal111.valhelsia_structures.common.recipe.ToolCraftingRecipeBuilder
 import com.stal111.valhelsia_structures.core.init.ModBlocks
+import net.minecraft.advancements.Advancement
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.data.recipes.RecipeCategory
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder
+import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.resources.Identifier
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
@@ -16,6 +18,7 @@ import net.minecraft.world.item.ItemStackTemplate
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.CookingBookCategory
 import net.minecraft.world.item.crafting.Ingredient
+import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.level.ItemLike
 import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.common.Tags
@@ -25,9 +28,9 @@ import net.valhelsia.dataforge.recipe.define
 import net.valhelsia.dataforge.recipe.pattern
 
 class ModRecipeProvider(
-    lookupProvider: HolderLookup.Provider,
-    recipeOutput: RecipeOutput
-) : RecipeSubProvider(lookupProvider, recipeOutput) {
+    recipeOutput: BootstrapContext<Recipe<*>>,
+    advancementOutput: BootstrapContext<Advancement>
+) : RecipeSubProvider(recipeOutput, advancementOutput) {
     override fun buildRecipes() {
         // Crafting Recipes
         this.brazier(ModBlocks.BRAZIER.get(), ItemTags.COALS)

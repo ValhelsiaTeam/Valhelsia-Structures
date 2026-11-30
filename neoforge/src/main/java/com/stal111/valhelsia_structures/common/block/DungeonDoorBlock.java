@@ -323,7 +323,7 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
     @Nonnull
     @Override
     public PushReaction getPistonPushReaction(@Nonnull BlockState state) {
-        return PushReaction.BLOCK;
+        return PushReaction.IMMOVEABLE;
     }
 
     private BlockPos getMainBlock(BlockPos pos, BlockState state) {

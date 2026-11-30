@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "valhelsia_structures:magenta_sleeping_bag_from_white_sleeping_bag"
+        "recipes": "valhelsia_structures:magenta_sleeping_bag_from_white_sleeping_bag"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "valhelsia_structures:yellow_glazed_jar"
+        "recipes": "valhelsia_structures:yellow_glazed_jar"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

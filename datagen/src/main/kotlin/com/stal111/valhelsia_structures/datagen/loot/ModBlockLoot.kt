@@ -7,21 +7,22 @@ import com.stal111.valhelsia_structures.common.block.properties.DungeonDoorPart
 import com.stal111.valhelsia_structures.common.block.properties.ModBlockStateProperties
 import com.stal111.valhelsia_structures.core.init.ModBlocks
 import net.minecraft.advancements.predicates.StatePropertiesPredicate
-import net.minecraft.core.HolderLookup
 import net.minecraft.data.loot.BlockLootSubProvider
+import net.minecraft.data.loot.LootTableSubProvider
 import net.minecraft.world.flag.FeatureFlags
-import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.properties.BedPart
 import net.minecraft.world.level.storage.loot.LootPool
 import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.storage.loot.entries.LootItem
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders
 
-class ModBlockLoot(lookupProvider: HolderLookup.Provider, val blocks: List<() -> Block>) :
-    BlockLootSubProvider(setOf<Item>(), FeatureFlags.REGISTRY.allFlags(), lookupProvider) {
+class ModBlockLoot(
+    context: LootTableSubProvider.Context,
+    val blockList: List<() -> Block>
+) : BlockLootSubProvider(setOf(), FeatureFlags.REGISTRY.allFlags(), context) {
 
     override fun generate() {
         add(ModBlocks.SPECIAL_SPAWNER.get(), noDrop())
@@ -80,33 +81,39 @@ class ModBlockLoot(lookupProvider: HolderLookup.Provider, val blocks: List<() ->
 
     fun createCutPostDrops(block: Block) = LootTable.lootTable().withPool(
         LootPool.lootPool()
-            .setRolls(ConstantValue.exactly(1.0F))
-            .add(LootItem.lootTableItem(block).apply(
-                (1..4)
-            ) {
-                SetItemCountFunction.setCount(ConstantValue.exactly(it.toFloat()))
-                    .`when`(
-                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(
-                            StatePropertiesPredicate.Builder.properties().hasProperty(CutPostBlock.PARTS, it)
+            .setRolls(ContextIntProviders.exactly(1))
+            .add(
+                LootItem.lootTableItem(block).apply(
+                    (1..4)
+                ) {
+                    SetItemCountFunction.setCount(ContextIntProviders.exactly(it))
+                        .`when`(
+                            MatchBlock.blockMatches(
+                                blocks,
+                                block,
+                                StatePropertiesPredicate.Builder.properties().hasProperty(CutPostBlock.PARTS, it)
+                            )
                         )
-                    )
-            })
+                })
     )
 
     fun createBonePileDrops(block: Block) = LootTable.lootTable().withPool(
         LootPool.lootPool()
-            .setRolls(ConstantValue.exactly(1.0F))
-            .add(LootItem.lootTableItem(block).apply(
-                (1..5)
-            ) {
-                SetItemCountFunction.setCount(ConstantValue.exactly(it.toFloat()))
-                    .`when`(
-                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(
-                            StatePropertiesPredicate.Builder.properties().hasProperty(BonePileBlock.LAYERS, it)
+            .setRolls(ContextIntProviders.exactly(1))
+            .add(
+                LootItem.lootTableItem(block).apply(
+                    (1..5)
+                ) {
+                    SetItemCountFunction.setCount(ContextIntProviders.exactly(it))
+                        .`when`(
+                            MatchBlock.blockMatches(
+                                blocks,
+                                block,
+                                StatePropertiesPredicate.Builder.properties().hasProperty(BonePileBlock.LAYERS, it)
+                            )
                         )
-                    )
-            })
+                })
     )
 
-    override fun getKnownBlocks() = blocks.map { it() }
+    override fun getKnownBlocks() = blockList.map { it() }
 }
