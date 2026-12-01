@@ -3,9 +3,13 @@ package com.stal111.valhelsia_structures.common.block;
 import com.stal111.valhelsia_structures.common.block.properties.ModBlockStateProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.*;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
@@ -23,25 +27,14 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Bone Pile Block <br>
- * Valhelsia Structures - com.stal111.valhelsia_structures.common.block.BonePileBlock
- *
  * @author Valhelsia Team
- * @version 1.17.1-0.1.0
- * @since 2021-03-18
  */
 public class BonePileBlock extends Block implements SimpleWaterloggedBlock {
 
     public static final IntegerProperty LAYERS = ModBlockStateProperties.LAYERS_1_5;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    protected static final VoxelShape[] SHAPES = new VoxelShape[] {
-            Block.box(0.0D, 0.0D, 0.0D, 16.0D, 1.0D, 16.0D),
-            Block.box(0.0D, 0.0D, 0.0D, 16.0D, 2.0D, 16.0D),
-            Block.box(0.0D, 0.0D, 0.0D, 16.0D, 3.0D, 16.0D),
-            Block.box(0.0D, 0.0D, 0.0D, 16.0D, 4.0D, 16.0D),
-            Block.box(0.0D, 0.0D, 0.0D, 16.0D, 5.0D, 16.0D)
-    };
+    protected static final VoxelShape[] SHAPES = Block.boxes(5, height -> Block.column(16.0, 0.0, height));
 
     public BonePileBlock(Properties properties) {
         super(properties);
@@ -51,33 +44,36 @@ public class BonePileBlock extends Block implements SimpleWaterloggedBlock {
     @Nonnull
     @Override
     public VoxelShape getShape(BlockState state, @Nonnull BlockGetter level, @Nonnull BlockPos pos, @Nonnull CollisionContext context) {
-        return SHAPES[state.getValue(LAYERS) - 1];
+        return SHAPES[state.getValue(LAYERS)];
     }
 
     @Override
     protected boolean propagatesSkylightDown(BlockState state) {
-        return state.getValue(LAYERS) == 1;
+        return state.getValue(LAYERS) == 1 && !state.getValue(WATERLOGGED);
     }
 
     @Override
     public boolean canSurvive(@Nonnull BlockState state, @Nonnull LevelReader level, BlockPos pos) {
-        BlockState blockstate = level.getBlockState(pos.below());
-        if (blockstate.is(Blocks.BARRIER)) {
+        BlockPos belowPos = pos.below();
+        BlockState belowState = level.getBlockState(belowPos);
+
+        if (belowState.is(BlockTags.CANNOT_SUPPORT_SNOW_LAYER)) {
             return false;
         }
 
-        if (!blockstate.is(Blocks.HONEY_BLOCK) && !blockstate.is(Blocks.SOUL_SAND)) {
-            return Block.isFaceFull(blockstate.getCollisionShape(level, pos.below()), Direction.UP);
-        }
-
-        return true;
+        return belowState.is(BlockTags.SUPPORT_OVERRIDE_SNOW_LAYER) || Block.isFaceFull(belowState.getCollisionShape(level, belowPos), Direction.UP);
     }
 
     @Override
     protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess scheduledTickAccess, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
+        if (direction == Direction.DOWN && !state.canSurvive(level, pos)) {
+            return Blocks.AIR.defaultBlockState();
+        }
+
         if (state.getValue(WATERLOGGED)) {
             scheduledTickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
+
         return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
     }
 
@@ -89,13 +85,14 @@ public class BonePileBlock extends Block implements SimpleWaterloggedBlock {
     @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Level level = context.getLevel();
-        BlockState state = level.getBlockState(context.getClickedPos());
+        BlockPos pos = context.getClickedPos();
+        BlockState state = level.getBlockState(pos);
 
         if (state.is(this)) {
             return state.setValue(LAYERS, Math.min(5, state.getValue(LAYERS) + 1));
-        } else {
-            return super.defaultBlockState().setValue(WATERLOGGED, level.getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
         }
+
+        return this.defaultBlockState().setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
     }
 
     @Override
