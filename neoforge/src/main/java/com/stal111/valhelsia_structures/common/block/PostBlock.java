@@ -4,8 +4,6 @@ import com.stal111.valhelsia_structures.common.block.properties.ModBlockStatePro
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -27,48 +25,49 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 import java.util.Map;
-import java.util.Objects;
 
 /**
- * Post Block <br>
- * Valhelsia Structures - com.stal111.valhelsia_structures.common.block.PostBlock
- *
  * @author Valhelsia Team
- * @version 1.18.2 - 0.2.0
  */
 public class PostBlock extends RotatedPillarBlock implements SimpleWaterloggedBlock {
 
     public static final BooleanProperty ATTACHED = ModBlockStateProperties.ATTACHED;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    public static final Map<Direction.Axis, VoxelShape> SHAPES = Shapes.rotateAllAxis(Block.box(3.0D, 0.0D, 3.0D, 13.0D, 16.0D, 13.0D));
+    private static final Map<Direction.Axis, VoxelShape> SHAPES = Shapes.rotateAllAxis(Block.cube(10.0, 10.0, 16.0));
+    private static final Map<Direction.Axis, VoxelShape> ATTACHED_SHAPES = Shapes.rotateHorizontalAxis(Block.boxZ(10.0, 0.0, 10.0, 0.0, 16.0));
 
     public PostBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(ATTACHED, false).setValue(WATERLOGGED, false));
+        this.registerDefaultState(this.defaultBlockState()
+                .setValue(ATTACHED, false)
+                .setValue(WATERLOGGED, false)
+        );
     }
 
     @Nonnull
     @Override
     public VoxelShape getShape(@Nonnull BlockState state, @Nonnull BlockGetter level, @Nonnull BlockPos pos, @Nonnull CollisionContext context) {
-        VoxelShape shape = SHAPES.get(state.getValue(AXIS));
-        return state.getValue(ATTACHED) ? Shapes.box(shape.min(Direction.Axis.X), shape.min(Direction.Axis.Y) - 3, shape.min(Direction.Axis.Z), shape.max(Direction.Axis.X), shape.max(Direction.Axis.Y) - 3, shape.max(Direction.Axis.Z)) : shape;
-    }
+        Direction.Axis axis = state.getValue(AXIS);
 
-    @Override
-    public void setPlacedBy(@Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nullable LivingEntity placer, @Nonnull ItemStack stack) {
-        if (this.shouldAttach(level, pos)) {
-            level.setBlock(pos, state.setValue(ATTACHED, true), 2);
+        if (state.getValue(ATTACHED) && axis != Direction.Axis.Y) {
+            return ATTACHED_SHAPES.get(axis);
         }
-        super.setPlacedBy(level, pos, state, placer, stack);
+
+        return SHAPES.get(axis);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        boolean flag = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
-        return Objects.requireNonNull(super.getStateForPlacement(context)).setValue(WATERLOGGED, flag);
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        Direction.Axis axis = context.getClickedFace().getAxis();
+
+        return this.defaultBlockState()
+                .setValue(AXIS, axis)
+                .setValue(ATTACHED, this.shouldAttach(level, pos, axis))
+                .setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
     }
 
     @Override
@@ -80,8 +79,8 @@ public class PostBlock extends RotatedPillarBlock implements SimpleWaterloggedBl
         return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
     }
 
-    private boolean shouldAttach(Level world, BlockPos pos) {
-        return world.getBlockState(pos.below()).isFaceSturdy(world, pos.below(), Direction.UP) && world.getBlockState(pos).getValue(AXIS) != Direction.Axis.Y;
+    private boolean shouldAttach(LevelReader level, BlockPos pos, Direction.Axis axis) {
+        return axis != Direction.Axis.Y && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
     }
 
     @Override

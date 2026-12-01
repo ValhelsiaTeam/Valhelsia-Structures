@@ -1,12 +1,9 @@
 package com.stal111.valhelsia_structures.common.block;
 
-import com.google.common.collect.ImmutableMap;
 import com.stal111.valhelsia_structures.common.block.properties.ModBlockStateProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -28,16 +25,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.IntStream;
 
 /**
- * Cut Post Block <br>
- * Valhelsia Structures - com.stal111.valhelsia_structures.common.block.CutPostBlock
- *
  * @author Valhelsia Team
- * @version 1.19 - 0.2.0
  */
 public class CutPostBlock extends Block implements SimpleWaterloggedBlock {
 
@@ -46,51 +39,54 @@ public class CutPostBlock extends Block implements SimpleWaterloggedBlock {
     public static final IntegerProperty PARTS = ModBlockStateProperties.PARTS_1_4;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    protected static final Map<Direction, List<VoxelShape>> SHAPES = new ImmutableMap.Builder<Direction, List<VoxelShape>>()
-            .put(Direction.UP, List.of(Block.box(3.0D, 0.0D, 3.0D, 13.0D, 4.0D, 13.0D), Block.box(3.0D, 0.0D, 3.0D, 13.0D, 8.0D, 13.0D), Block.box(3.0D, 0.0D, 3.0D, 13.0D, 12.0D, 13.0D)))
-            .put(Direction.DOWN, List.of(Block.box(3.0D, 12.0D, 3.0D, 13.0D, 16.0D, 13.0D), Block.box(3.0D, 8.0D, 3.0D, 13.0D, 16.0D, 13.0D), Block.box(3.0D, 4.0D, 3.0D, 13.0D, 16.0D, 13.0D)))
-            .put(Direction.SOUTH, List.of(Block.box(3.0D, 3.0D, 0.0D, 13.0D, 13.0D, 4.0D), Block.box(3.0D, 3.0D, 0.0D, 13.0D, 13.0D, 8.0D), Block.box(3.0D, 3.0D, 0.0D, 13.0D, 13.0D, 12.0D)))
-            .put(Direction.NORTH, List.of(Block.box(3.0D, 3.0D, 12.0D, 13.0D, 13.0D, 16.0D), Block.box(3.0D, 3.0D, 8.0D, 13.0D, 13.0D, 16.0D), Block.box(3.0D, 3.0D, 4.0D, 13.0D, 13.0D, 16.0D)))
-            .put(Direction.EAST, List.of(Block.box(0.0D, 3.0D, 3.0D, 4.0D, 13.0D, 13.0D), Block.box(0.0D, 3.0D, 3.0D, 8.0D, 13.0D, 13.0D), Block.box(0.0D, 3.0D, 3.0D, 12.0D, 13.0D, 13.0D)))
-            .put(Direction.WEST, List.of(Block.box(12.0D, 3.0D, 3.0D, 16.0D, 13.0D, 13.0D), Block.box(8.0D, 3.0D, 3.0D, 16.0D, 13.0D, 13.0D), Block.box(4.0D, 3.0D, 3.0D, 16.0D, 13.0D, 13.0D)))
-            .build();
+    private static final List<Map<Direction, VoxelShape>> SHAPES = IntStream.rangeClosed(1, 4)
+            .mapToObj(parts -> Shapes.rotateAll(Block.boxZ(10.0, 16.0 - parts * 4.0, 16.0)))
+            .toList();
+
+    private static final List<Map<Direction, VoxelShape>> ATTACHED_SHAPES = IntStream.rangeClosed(1, 4)
+            .mapToObj(parts -> Shapes.rotateHorizontal(Block.boxZ(10.0, 0.0, 10.0, 16.0 - parts * 4.0, 16.0)))
+            .toList();
 
 
     public CutPostBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(ATTACHED, false).setValue(PARTS, 1).setValue(FACING, Direction.UP).setValue(WATERLOGGED, false));
+        this.registerDefaultState(this.getStateDefinition().any()
+                .setValue(ATTACHED, false)
+                .setValue(PARTS, 1)
+                .setValue(FACING, Direction.UP)
+                .setValue(WATERLOGGED, false)
+        );
     }
 
     @Nonnull
     @Override
     public VoxelShape getShape(BlockState state, @Nonnull BlockGetter level, @Nonnull BlockPos pos, @Nonnull CollisionContext context) {
-        int parts = state.getValue(PARTS);
+        int index = state.getValue(PARTS) - 1;
         Direction facing = state.getValue(FACING);
 
-        VoxelShape shape = parts == 4 ? PostBlock.SHAPES.get(facing.getAxis()) : SHAPES.get(facing).get(parts - 1);
-
-        return state.getValue(ATTACHED) ? Shapes.box(shape.min(Direction.Axis.X), shape.min(Direction.Axis.Y) - 3, shape.min(Direction.Axis.Z), shape.max(Direction.Axis.X), shape.max(Direction.Axis.Y) - 3, shape.max(Direction.Axis.Z)) : shape;
-    }
-
-    @Override
-    public void setPlacedBy(@Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nullable LivingEntity placer, @Nonnull ItemStack stack) {
-        if (this.shouldAttach(level, pos)) {
-            level.setBlock(pos, state.setValue(ATTACHED, true), 2);
+        if (state.getValue(ATTACHED) && facing.getAxis() != Direction.Axis.Y) {
+            return ATTACHED_SHAPES.get(index).get(facing);
         }
-        super.setPlacedBy(level, pos, state, placer, stack);
+
+        return SHAPES.get(index).get(facing);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Level level = context.getLevel();
-        BlockState state = level.getBlockState(context.getClickedPos());
+        BlockPos pos = context.getClickedPos();
+        BlockState state = level.getBlockState(pos);
 
         if (state.is(this)) {
             return state.setValue(PARTS, Math.min(4, state.getValue(PARTS) + 1));
         }
 
-        boolean flag = level.getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
-        return this.defaultBlockState().setValue(FACING, context.getClickedFace()).setValue(WATERLOGGED, flag);
+        Direction facing = context.getClickedFace();
+
+        return this.defaultBlockState()
+                .setValue(FACING, facing)
+                .setValue(ATTACHED, this.shouldAttach(level, pos, facing))
+                .setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
     }
 
     @Override
@@ -107,8 +103,8 @@ public class CutPostBlock extends Block implements SimpleWaterloggedBlock {
         return !context.isSecondaryUseActive() && context.getItemInHand().is(this.asItem()) && state.getValue(PARTS) < 4 || super.canBeReplaced(state, context);
     }
 
-    private boolean shouldAttach(Level world, BlockPos pos) {
-        return world.getBlockState(pos.below()).isFaceSturdy(world, pos.below(), Direction.UP) && world.getBlockState(pos).getValue(FACING).getAxis() != Direction.Axis.Y;
+    private boolean shouldAttach(LevelReader level, BlockPos pos, Direction facing) {
+        return facing.getAxis() != Direction.Axis.Y && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
     }
 
     @Nonnull
