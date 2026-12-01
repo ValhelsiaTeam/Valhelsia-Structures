@@ -84,25 +84,6 @@ public class PostBlock extends RotatedPillarBlock implements SimpleWaterloggedBl
         return world.getBlockState(pos.below()).isFaceSturdy(world, pos.below(), Direction.UP) && world.getBlockState(pos).getValue(AXIS) != Direction.Axis.Y;
     }
 
-    //TODO
-//    @Override
-//    public BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility itemAbility, boolean simulate) {
-//        Identifier location = BuiltInRegistries.BLOCK.getKey(this);
-//
-//        if (!context.getItemInHand().canPerformAction(itemAbility) || Objects.requireNonNull(location).getPath().contains("stripped")) {
-//            return null;
-//        }
-//
-//        if (itemAbility == ItemAbilities.AXE_STRIP) {
-//            return BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(location.getNamespace(), "stripped_" + location.getPath())).defaultBlockState()
-//                    .setValue(AXIS, state.getValue(AXIS))
-//                    .setValue(ATTACHED, state.getValue(ATTACHED))
-//                    .setValue(WATERLOGGED, state.getValue(WATERLOGGED));
-//        }
-//
-//        return null;
-//    }
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(ATTACHED, AXIS, WATERLOGGED);

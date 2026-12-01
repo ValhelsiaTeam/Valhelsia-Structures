@@ -111,26 +111,6 @@ public class CutPostBlock extends Block implements SimpleWaterloggedBlock {
         return world.getBlockState(pos.below()).isFaceSturdy(world, pos.below(), Direction.UP) && world.getBlockState(pos).getValue(FACING).getAxis() != Direction.Axis.Y;
     }
 
-    //TODO
-//    @Override
-//    public BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility itemAbility, boolean simulate) {
-//        Identifier location = BuiltInRegistries.BLOCK.getKey(this);
-//
-//        if (!context.getItemInHand().canPerformAction(itemAbility) || Objects.requireNonNull(location).getPath().contains("stripped")) {
-//            return null;
-//        }
-//
-//        if (itemAbility == ItemAbilities.AXE_STRIP) {
-//            return BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(location.getNamespace(), "cut_stripped_" + location.getPath().substring(4))).defaultBlockState()
-//                    .setValue(FACING, state.getValue(FACING))
-//                    .setValue(ATTACHED, state.getValue(ATTACHED))
-//                    .setValue(PARTS, state.getValue(PARTS))
-//                    .setValue(WATERLOGGED, state.getValue(WATERLOGGED));
-//        }
-//
-//        return null;
-//    }
-
     @Nonnull
     @Override
     public BlockState rotate(BlockState state, Rotation rot) {

@@ -41,37 +41,38 @@ public class ModBlocks {
             .withItem().toolType(ToolType.PICKAXE);
 
     public static final BlockEntrySet<PostBlock, WoodType> WOODEN_POSTS = HELPER.registerEntrySet(WoodType.class, "post",
-            (type) -> PostBlock::new,
+            _ -> PostBlock::new,
             (type) -> type.buildProperties(false, AXIS_COLOR_PROVIDER).noOcclusion(),
             registryObject -> registryObject.withItem().toolType(ToolType.AXE)
     );
 
     public static final BlockEntrySet<PostBlock, WoodType> STRIPPED_WOODEN_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "stripped_" + s + "_post",
-            type -> PostBlock::new,
+            _ -> PostBlock::new,
             type -> type.buildProperties(true, AXIS_COLOR_PROVIDER).noOcclusion(),
             registryObject -> registryObject.withItem().toolType(ToolType.AXE)
     );
 
     public static final BlockEntrySet<CutPostBlock, WoodType> CUT_WOODEN_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "cut_" + s + "_post",
-            type -> CutPostBlock::new,
+            _ -> CutPostBlock::new,
             type -> type.buildProperties(false, FACING_COLOR_PROVIDER).mapColor(type.getBarkColor()).noOcclusion(),
             registryObject -> registryObject.withItem().toolType(ToolType.AXE)
     );
 
     public static final BlockEntrySet<CutPostBlock, WoodType> CUT_STRIPPED_WOODEN_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "cut_stripped_" + s + "_post",
-            type -> CutPostBlock::new,
+            _ -> CutPostBlock::new,
             type -> type.buildProperties(true, FACING_COLOR_PROVIDER).mapColor(type.getBarkColor()).noOcclusion(),
             registryObject -> registryObject.withItem().toolType(ToolType.AXE)
     );
 
-    public static final BlockEntrySet<RotatedPillarBlock, WoodType> BUNDLED_STRIPPED_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "bundled_stripped_" + s + "_posts",
-            type -> RotatedPillarBlock::new,
-            type -> type.buildProperties(true, AXIS_COLOR_PROVIDER),
+    public static final BlockEntrySet<RotatedPillarBlock, WoodType> BUNDLED_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "bundled_" + s + "_posts",
+            _ -> RotatedPillarBlock::new,
+            type -> type.buildProperties(false, AXIS_COLOR_PROVIDER),
             registryObject -> registryObject.withItem().toolType(ToolType.AXE)
     );
-    public static final BlockEntrySet<RotatedPillarBlock, WoodType> BUNDLED_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "bundled_" + s + "_posts",
-            type -> RotatedPillarBlock::new,
-            type -> type.buildProperties(false, AXIS_COLOR_PROVIDER),
+
+    public static final BlockEntrySet<RotatedPillarBlock, WoodType> BUNDLED_STRIPPED_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "bundled_stripped_" + s + "_posts",
+            _ -> RotatedPillarBlock::new,
+            type -> type.buildProperties(true, AXIS_COLOR_PROVIDER),
             registryObject -> registryObject.withItem().toolType(ToolType.AXE)
     );
 
