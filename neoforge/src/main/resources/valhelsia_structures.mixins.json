@@ -11,8 +11,7 @@
     "PillagerEntityMixin"
   ],
   "client": [
-    "BlockModelRendererMixin",
-    "ModelBakerImplAccessor"
+    "BlockModelRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

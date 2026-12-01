@@ -1,5 +1,6 @@
 package com.stal111.valhelsia_structures.datagen.model
 
+import com.stal111.valhelsia_structures.common.block.BonePileBlock
 import com.stal111.valhelsia_structures.common.block.CutPostBlock
 import com.stal111.valhelsia_structures.common.block.PostBlock
 import com.stal111.valhelsia_structures.common.block.entity.ExplorersTentBlockEntity
@@ -22,6 +23,7 @@ import net.minecraft.client.data.models.model.ItemModelUtils
 import net.minecraft.client.data.models.model.ModelLocationUtils
 import net.minecraft.client.data.models.model.ModelTemplates
 import net.minecraft.client.data.models.model.TextureMapping
+import net.minecraft.client.data.models.model.TextureSlot
 import net.minecraft.client.renderer.block.dispatch.VariantMutator
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -32,6 +34,9 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.properties.BedPart
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
+import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder
+import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplateBuilder
+import net.neoforged.neoforge.common.util.TransformationHelper
 import net.valhelsia.dataforge.model.BlockModelGenerator
 import net.valhelsia.dataforge.model.createModel
 
@@ -294,18 +299,45 @@ class ModBlockModels(private val defaultGenerators: BlockModelGenerators) : Bloc
     }
 
     private fun createBonePile(block: Block) {
-        ModelTemplates.FLAT_ITEM.createModel(block, TextureMapping.layer0(block))
-        blockStateOutput.accept(
-            MultiVariantGenerator.dispatch(
-                block,
-                plainVariant(ModelLocationUtils.getModelLocation(block))
-            )
+        val baseModel = ModelTemplates.FLAT_ITEM.createModel(block, TextureMapping.layer0(block))
+        val particleMapping = TextureMapping.particle(block)
+
+        val layerModels = (0 until 5).map { layer ->
+            ExtendedModelTemplateBuilder.builder()
+                .parent(Identifier.withDefaultNamespace("block/thin_block"))
+                .requiredTextureSlot(TextureSlot.PARTICLE)
+                .rootTransforms { transform ->
+                    transform.origin(TransformationHelper.TransformOrigin.CENTER)
+                        .rotation(90f, 0f, 0f, true)
+                        .translation(0f, (layer - 7.5f) / 16f, 0f)
+                }
+                .customLoader(::CompositeModelBuilder) { composite ->
+                    composite.child("layer", baseModel)
+                }
+                .build()
+                .createWithSuffix(block, "_layer_${layer + 1}", particleMapping, this.modelOutput)
+        }
+
+        val rotations = listOf(
+            BlockModelGenerators.NOP,
+            BlockModelGenerators.Y_ROT_90,
+            BlockModelGenerators.Y_ROT_180,
+            BlockModelGenerators.Y_ROT_270,
+            BlockModelGenerators.NOP
         )
 
-        ModelTemplates.CARPET.createModel(
-            ModelLocationUtils.getModelLocation(block.asItem()),
-            TextureMapping.wool(block)
-        )
+        val multiPart = MultiPartGenerator.multiPart(block)
+            .with(plainVariant(layerModels[0]))
+
+        for (layer in 1 until 5) {
+            val activeLayers = ((layer + 1)..5).toList()
+            val condition = BlockModelGenerators.condition()
+                .term(BonePileBlock.LAYERS, activeLayers.first(), *activeLayers.drop(1).toTypedArray())
+            multiPart.with(condition, plainVariant(layerModels[layer]).with(rotations[layer]))
+        }
+
+        blockStateOutput.accept(multiPart)
+        defaultGenerators.registerSimpleItemModel(block, layerModels.first())
     }
 
     private fun createJar(block: Block) {

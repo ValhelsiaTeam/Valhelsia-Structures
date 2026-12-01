@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:block/thin_block",
+  "children": {
+    "layer": "valhelsia_structures:block/bone_pile"
+  },
+  "item_render_order": [
+    "layer"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "valhelsia_structures:block/bone_pile"
+  },
+  "transform": {
+    "origin": "center",
+    "rotation": [
+      0.70710677,
+      0.0,
+      0.0,
+      0.70710677
+    ],
+    "translation": [
+      0.0,
+      -0.40625,
+      0.0
+    ]
+  }
+}

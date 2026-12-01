@@ -1,7 +1,44 @@
 {
-  "variants": {
-    "": {
-      "model": "valhelsia_structures:block/bone_pile"
+  "multipart": [
+    {
+      "apply": {
+        "model": "valhelsia_structures:block/bone_pile_layer_1"
+      }
+    },
+    {
+      "apply": {
+        "model": "valhelsia_structures:block/bone_pile_layer_2",
+        "y": 90
+      },
+      "when": {
+        "layers": "2|3|4|5"
+      }
+    },
+    {
+      "apply": {
+        "model": "valhelsia_structures:block/bone_pile_layer_3",
+        "y": 180
+      },
+      "when": {
+        "layers": "3|4|5"
+      }
+    },
+    {
+      "apply": {
+        "model": "valhelsia_structures:block/bone_pile_layer_4",
+        "y": 270
+      },
+      "when": {
+        "layers": "4|5"
+      }
+    },
+    {
+      "apply": {
+        "model": "valhelsia_structures:block/bone_pile_layer_5"
+      },
+      "when": {
+        "layers": "5"
+      }
     }
-  }
+  ]
 }
