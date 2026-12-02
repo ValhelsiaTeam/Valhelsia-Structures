@@ -43,11 +43,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Sleeping Bag Block <br>
- * Valhelsia Structures - com.stal111.valhelsia_structures.common.block.SleepingBagBlock
- *
  * @author Valhelsia Team
- * @since 2022-04-02
  */
 public class SleepingBagBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
 
@@ -143,8 +139,10 @@ public class SleepingBagBlock extends HorizontalDirectionalBlock implements Simp
             scheduledTickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
-        if (direction == this.getNeighbourDirection(state.getValue(PART), state.getValue(FACING))) {
-            return neighborState.is(this) && neighborState.getValue(PART) != state.getValue(PART) ? state.setValue(OCCUPIED, neighborState.getValue(OCCUPIED)) : Blocks.AIR.defaultBlockState();
+        BedPart part = state.getValue(PART);
+
+        if (direction == this.getNeighbourDirection(part, state.getValue(FACING))) {
+            return neighborState.is(this) && neighborState.getValue(PART) != part ? state.setValue(OCCUPIED, neighborState.getValue(OCCUPIED)) : Blocks.AIR.defaultBlockState();
         }
 
         return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
@@ -156,13 +154,11 @@ public class SleepingBagBlock extends HorizontalDirectionalBlock implements Simp
 
     @Override
     public @NotNull BlockState playerWillDestroy(@Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nonnull Player player) {
-        BedPart part = state.getValue(PART);
-
-        if (level.isClientSide() || !player.isCreative() || part == BedPart.HEAD) {
+        if (level.isClientSide() || !player.isCreative() || state.getValue(PART) == BedPart.HEAD) {
             return super.playerWillDestroy(level, pos, state, player);
         }
 
-        BlockPos headPos = pos.relative(this.getNeighbourDirection(part, state.getValue(FACING)));
+        BlockPos headPos = pos.relative(state.getValue(FACING));
         BlockState headState = level.getBlockState(headPos);
 
         if (headState.is(this) && headState.getValue(PART) == BedPart.HEAD) {
@@ -174,6 +170,7 @@ public class SleepingBagBlock extends HorizontalDirectionalBlock implements Simp
     }
 
     @Nullable
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction direction = context.getHorizontalDirection();
         BlockPos pos = context.getClickedPos();
