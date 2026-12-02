@@ -65,16 +65,14 @@ public class BrazierBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier applier, boolean intersects) {
-        super.entityInside(state, level, pos, entity, applier, intersects);
-
-        if (!state.getValue(LIT) || !(entity instanceof LivingEntity)) {
+        if (level.isClientSide() || !state.getValue(LIT) || !(entity instanceof LivingEntity) || entity.fireImmune()) {
             return;
         }
 
-        if (entity.getX() >= pos.getX() + 0.1D && entity.getZ() >= pos.getZ() + 0.1D && entity.getX() <= pos.getX() + 0.9D && entity.getZ() <= pos.getZ() + 0.9D) {
-            if (entity.getY() >= pos.getY() + 0.5D) {
-                entity.hurt(level.damageSources().inFire(), this.fireDamage);
-            }
+        if (entity.getY() >= pos.getY() + 0.5D
+                && entity.getX() >= pos.getX() + 0.1D && entity.getX() <= pos.getX() + 0.9D
+                && entity.getZ() >= pos.getZ() + 0.1D && entity.getZ() <= pos.getZ() + 0.9D) {
+            entity.hurt(level.damageSources().inFire(), this.fireDamage);
         }
     }
 
@@ -102,13 +100,11 @@ public class BrazierBlock extends Block implements SimpleWaterloggedBlock {
         }
 
         if (random.nextInt(10) == 0) {
-            level.playLocalSound(pos.getX() + 0.5F, pos.getY() + 0.5F, pos.getZ() + 0.5F, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.5F + random.nextFloat(), random.nextFloat() * 0.7F + 0.6F, false);
+            level.playLocalSound(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.5F + random.nextFloat(), random.nextFloat() * 0.7F + 0.6F, false);
         }
 
         if (this.spawnParticles && random.nextInt(5) == 0) {
-            for (int i = 0; i < random.nextInt(1) + 1; i++) {
-                level.addParticle(ParticleTypes.LAVA, pos.getX() + 0.5F, pos.getY() + 0.5F, pos.getZ() + 0.5F, random.nextFloat() / 2.0F, 5.0E-5D, random.nextFloat() / 2.0F);
-            }
+            level.addParticle(ParticleTypes.LAVA, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, random.nextFloat() / 2.0F, 5.0E-5D, random.nextFloat() / 2.0F);
         }
     }
 
@@ -130,7 +126,7 @@ public class BrazierBlock extends Block implements SimpleWaterloggedBlock {
     @Override
     public void onProjectileHit(@Nonnull Level level, @Nonnull BlockState state, @Nonnull BlockHitResult hit, @Nonnull Projectile projectile) {
         BlockPos pos = hit.getBlockPos();
-        if (level instanceof ServerLevel serverLevel && projectile.isOnFire() && projectile.mayInteract(serverLevel, pos) && !state.getValue(LIT) && !state.getValue(WATERLOGGED)) {
+        if (level instanceof ServerLevel serverLevel && !state.getValue(LIT) && !state.getValue(WATERLOGGED) && projectile.isOnFire() && projectile.mayInteract(serverLevel, pos)) {
             level.setBlock(pos, state.setValue(BlockStateProperties.LIT, true), 11);
         }
     }
