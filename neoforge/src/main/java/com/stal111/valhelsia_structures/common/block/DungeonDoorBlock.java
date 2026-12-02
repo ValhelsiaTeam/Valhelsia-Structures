@@ -330,10 +330,10 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
         DungeonDoorPart part = state.getValue(PART);
 
         if (!part.isMiddle()) {
-            pos = Position.getPositionFromPart(part).offsetBlockPos(pos, state.getValue(BlockStateProperties.HORIZONTAL_FACING), true);
+            pos = Position.getPositionFromPart(part).offsetBlockPos(pos, state.getValue(FACING), true);
         }
 
-        return pos.below(Integer.parseInt(String.valueOf(part.getSerializedName().charAt(part.getSerializedName().length() - 1))) - 1);
+        return pos.below(part.getRow());
     }
 
     @Override
@@ -348,29 +348,20 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
     }
 
     private enum Position {
-        LEFT(Direction.WEST),
-        MIDDLE(null),
-        RIGHT(Direction.EAST);
-
-        private final Direction direction;
-
-        Position(Direction direction) {
-            this.direction = direction;
-        }
-
-        public Direction getDirection() {
-            return direction;
-        }
+        LEFT,
+        MIDDLE,
+        RIGHT;
 
         public static Position getPositionFromPart(DungeonDoorPart part) {
             return part.isLeft() ? Position.LEFT : part.isRight() ? Position.RIGHT : Position.MIDDLE;
         }
 
         public BlockPos offsetBlockPos(BlockPos pos, Direction direction, boolean opposite) {
-            if (opposite) {
-                return pos.relative(Direction.fromYRot(direction.toYRot() + this.getDirection().toYRot()).getOpposite());
+            if (this == MIDDLE) {
+                return pos;
             }
-            return pos.relative(Direction.fromYRot(direction.toYRot() + this.getDirection().toYRot()));
+            boolean clockWise = opposite ? (this == RIGHT) : (this == LEFT);
+            return pos.relative(clockWise ? direction.getClockWise() : direction.getCounterClockWise());
         }
     }
 }
