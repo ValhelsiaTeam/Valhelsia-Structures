@@ -1,56 +1,69 @@
 package com.stal111.valhelsia_structures.common.block.properties;
 
 import net.minecraft.util.StringRepresentable;
-
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
- * Dungeon Door Part <br>
- * Valhelsia Structures - com.stal111.valhelsia_structures.common.block.properties.DungeonDoorPart
- *
  * @author Valhelsia Team
- * @version 1.17.1-0.1.0
- * @since 2021-01-18
  */
 public enum DungeonDoorPart implements StringRepresentable {
-    LEFT_1("left_1"),
-    LEFT_2("left_2"),
-    LEFT_3("left_3"),
-    LEFT_4("left_4"),
-    MIDDLE_1("middle_1"),
-    MIDDLE_2("middle_2"),
-    MIDDLE_3("middle_3"),
-    MIDDLE_4("middle_4"),
-    RIGHT_1("right_1"),
-    RIGHT_2("right_2"),
-    RIGHT_3("right_3"),
-    RIGHT_4("right_4");
+    LEFT_1("left_1", Column.LEFT, 0),
+    LEFT_2("left_2", Column.LEFT, 1),
+    LEFT_3("left_3", Column.LEFT, 2),
+    LEFT_4("left_4", Column.LEFT, 3),
+    MIDDLE_1("middle_1", Column.MIDDLE, 0),
+    MIDDLE_2("middle_2", Column.MIDDLE, 1),
+    MIDDLE_3("middle_3", Column.MIDDLE, 2),
+    MIDDLE_4("middle_4", Column.MIDDLE, 3),
+    RIGHT_1("right_1", Column.RIGHT, 0),
+    RIGHT_2("right_2", Column.RIGHT, 1),
+    RIGHT_3("right_3", Column.RIGHT, 2),
+    RIGHT_4("right_4", Column.RIGHT, 3);
+
+    private static final DungeonDoorPart[] VALUES = values();
 
     private final String name;
+    private final Column column;
+    private final int row;
 
-    DungeonDoorPart(String name) {
+    DungeonDoorPart(String name, Column column, int row) {
         this.name = name;
+        this.column = column;
+        this.row = row;
     }
 
-    @Nonnull
     @Override
-    public String getSerializedName() {
+    public @NonNull String getSerializedName() {
         return this.name;
     }
 
+    public int getRow() {
+        return this.row;
+    }
+
     public boolean isBottom() {
-        return this.name.endsWith("1");
+        return this.row == 0;
     }
 
     public boolean isLeft() {
-        return this.name.startsWith("left");
+        return this.column == Column.LEFT;
     }
 
     public boolean isRight() {
-        return this.name.startsWith("right");
+        return this.column == Column.RIGHT;
     }
 
     public boolean isMiddle() {
-        return this.name.startsWith("middle");
+        return this.column == Column.MIDDLE;
+    }
+
+    public static DungeonDoorPart byColumnAndRow(int columnIndex, int row) {
+        return VALUES[columnIndex * 4 + row];
+    }
+
+    private enum Column {
+        LEFT,
+        MIDDLE,
+        RIGHT
     }
 }
