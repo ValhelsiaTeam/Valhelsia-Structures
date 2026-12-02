@@ -164,41 +164,42 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
     protected @NotNull InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         boolean open = !state.getValue(OPEN);
 
-        Map<BlockPos, BlockState> map = new HashMap<>();
-        boolean canOpen = true;
-
         if (!level.isClientSide()) {
+            BlockPos mainPos = this.getMainBlock(pos, state);
+            Direction facing = state.getValue(FACING);
+            BlockPlaceContext placeContext = open ? new BlockPlaceContext(player, InteractionHand.MAIN_HAND, new ItemStack(ModBlocks.DUNGEON_DOOR.get()), hitResult) : null;
+            BlockState baseLeafState = open ? ModBlocks.DUNGEON_DOOR_LEAF.get().defaultBlockState().setValue(FACING, facing) : null;
+            Map<BlockPos, BlockState> map = new HashMap<>(20);
+
             for (Position position : Position.values()) {
                 for (int i = 0; i < 4; i++) {
-                    BlockPos offsetPos = this.getMainBlock(pos, state).above(i);
+                    BlockPos offsetPos = mainPos.above(i);
 
                     if (position != Position.MIDDLE) {
-                        offsetPos = position.offsetBlockPos(offsetPos, state.getValue(FACING), false);
-                        BlockPos leafPos = offsetPos.relative(state.getValue(FACING));
+                        offsetPos = position.offsetBlockPos(offsetPos, facing, false);
+                        BlockPos leafPos = offsetPos.relative(facing);
+                        BlockState leafState = level.getBlockState(leafPos);
 
                         if (open) {
-                            if (!level.getBlockState(leafPos).canBeReplaced(new BlockPlaceContext(player, InteractionHand.MAIN_HAND, new ItemStack(ModBlocks.DUNGEON_DOOR.get()), hitResult))) {
-                                canOpen = false;
+                            if (!leafState.canBeReplaced(placeContext)) {
+                                return InteractionResult.SUCCESS;
                             }
-                            map.put(leafPos, ModBlocks.DUNGEON_DOOR_LEAF.get().defaultBlockState()
-                                    .setValue(FACING, state.getValue(FACING))
+                            map.put(leafPos, baseLeafState
                                     .setValue(ModBlockStateProperties.MIRRORED, position == Position.RIGHT)
-                                    .setValue(WATERLOGGED, level.getBlockState(leafPos).getBlock() == Blocks.WATER));
+                                    .setValue(WATERLOGGED, leafState.is(Blocks.WATER)));
                         } else {
-                            map.put(leafPos, level.getBlockState(leafPos).getValue(WATERLOGGED) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState());
+                            map.put(leafPos, leafState.getValue(WATERLOGGED) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState());
                         }
                     }
                     map.put(offsetPos, level.getBlockState(offsetPos).setValue(OPEN, open));
                 }
             }
-        }
-        if (canOpen) {
-            map.forEach((blockPos, blockState) -> level.setBlock(blockPos, blockState, blockState == Blocks.AIR.defaultBlockState() ? 35 : 10));
 
-            level.gameEvent(player, open ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
-
-            level.playSound(player, pos, open ? ModSoundEvents.DUNGEON_DOOR_OPEN.get() : ModSoundEvents.DUNGEON_DOOR_CLOSE.get(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
+            map.forEach((blockPos, blockState) -> level.setBlock(blockPos, blockState, blockState.isAir() ? 35 : 10));
         }
+
+        level.gameEvent(player, open ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
+        level.playSound(player, pos, open ? ModSoundEvents.DUNGEON_DOOR_OPEN.get() : ModSoundEvents.DUNGEON_DOOR_CLOSE.get(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
 
         return InteractionResult.SUCCESS;
     }
