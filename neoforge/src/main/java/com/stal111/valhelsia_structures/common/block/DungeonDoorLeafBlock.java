@@ -1,6 +1,5 @@
 package com.stal111.valhelsia_structures.common.block;
 
-import com.mojang.datafixers.util.Pair;
 import com.stal111.valhelsia_structures.common.block.properties.ModBlockStateProperties;
 import com.stal111.valhelsia_structures.core.init.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -26,15 +25,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.EnumMap;
+import java.util.Map;
 
 /**
- * Dungeon Door Leaf Block <br>
- * Valhelsia Structures - com.stal111.valhelsia_structures.common.block.DungeonDoorLeafBlock
- *
  * @author Valhelsia Team
- * @version 1.18.1-0.1.1
- * @since 2021-01-22
  */
 public class DungeonDoorLeafBlock extends Block implements SimpleWaterloggedBlock {
 
@@ -45,31 +39,18 @@ public class DungeonDoorLeafBlock extends Block implements SimpleWaterloggedBloc
     private static final VoxelShape SHAPE = Block.box(12.0D, 0.0D, 0.0D, 16.0D, 16.0D, 16.0D);
     private static final VoxelShape MIRRORED_SHAPE = Block.box(0.0D, 0.0D, 0.0D, 4.0D, 16.0D, 16.0D);
 
-    private final EnumMap<Direction, Pair<VoxelShape, VoxelShape>> shapesCache;
+    private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(SHAPE);
+    private static final Map<Direction, VoxelShape> MIRRORED_SHAPES = Shapes.rotateHorizontal(MIRRORED_SHAPE);
 
     public DungeonDoorLeafBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(MIRRORED, false).setValue(WATERLOGGED, false));
-        this.shapesCache = this.buildShapes();
     }
-
-    private EnumMap<Direction, Pair<VoxelShape, VoxelShape>> buildShapes() {
-        EnumMap<Direction, Pair<VoxelShape, VoxelShape>> map = new EnumMap<>(Direction.class);
-
-        Shapes.rotateHorizontal(SHAPE).forEach((direction, voxelShape) -> {
-            map.put(direction, Pair.of(voxelShape, Shapes.rotateHorizontal(MIRRORED_SHAPE).get(direction)));
-        });
-
-        return map;
-    }
-
 
     @Nonnull
     @Override
     public VoxelShape getShape(BlockState state, @Nonnull BlockGetter level, @Nonnull BlockPos pos, @Nonnull CollisionContext context) {
-        Pair<VoxelShape, VoxelShape> pair = this.shapesCache.get(state.getValue(FACING));
-
-        return state.getValue(MIRRORED) ? pair.getSecond() : pair.getFirst();
+        return (state.getValue(MIRRORED) ? MIRRORED_SHAPES : SHAPES).get(state.getValue(FACING));
     }
 
     @Nonnull
@@ -91,7 +72,7 @@ public class DungeonDoorLeafBlock extends Block implements SimpleWaterloggedBloc
             scheduledTickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
-        if (!level.getBlockState(pos.relative(Direction.fromYRot(state.getValue(FACING).toYRot()).getOpposite())).is(ModBlocks.DUNGEON_DOOR.get())) {
+        if (!level.getBlockState(pos.relative(state.getValue(FACING).getOpposite())).is(ModBlocks.DUNGEON_DOOR.get())) {
             return Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
@@ -100,17 +81,15 @@ public class DungeonDoorLeafBlock extends Block implements SimpleWaterloggedBloc
     @Nonnull
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, @Nonnull Player player, @Nonnull BlockHitResult hit) {
-        BlockPos offsetPos = pos.relative(Direction.fromYRot(state.getValue(FACING).toYRot()).getOpposite());
+        BlockPos offsetPos = pos.relative(state.getValue(FACING).getOpposite());
         BlockState offsetState = level.getBlockState(offsetPos);
 
-        offsetState.useWithoutItem(level, player, hit);
-
-        return InteractionResult.SUCCESS;
+        return offsetState.useWithoutItem(level, player, hit.withPosition(offsetPos));
     }
 
     @Override
     public void destroy(LevelAccessor level, BlockPos pos, BlockState state) {
-        BlockPos offsetPos = pos.relative(Direction.fromYRot(state.getValue(FACING).toYRot()).getOpposite());
+        BlockPos offsetPos = pos.relative(state.getValue(FACING).getOpposite());
         BlockState offsetState = level.getBlockState(offsetPos);
 
         level.levelEvent(null, 2001, offsetPos, Block.getId(offsetState));
