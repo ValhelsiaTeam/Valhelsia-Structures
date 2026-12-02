@@ -43,12 +43,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Dungeon Door Block <br>
- * Valhelsia Structures - com.stal111.valhelsia_structures.common.block.DungeonDoorBlock
- *
  * @author Valhelsia Team
- * @version 1.19 - 0.2.0
- * @since 2021-01-13
  */
 public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, EntityBlock {
 
@@ -102,25 +97,26 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockPos pos = context.getClickedPos();
-
         if (!canPlace(context)) {
             return null;
         }
+
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        Direction horizontalDir = context.getHorizontalDirection();
+
         for (Position position : Position.values()) {
             for (int i = 0; i < 4; i++) {
-                BlockPos offsetPos = pos.above(i);
-                if (position != Position.MIDDLE) {
-                    offsetPos = position.offsetBlockPos(offsetPos, context.getHorizontalDirection(), true);
-                }
-                if (!context.getLevel().getBlockState(offsetPos).canBeReplaced(context)) {
+                BlockPos offsetPos = position.offsetBlockPos(pos.above(i), horizontalDir, true);
+
+                if (!level.getBlockState(offsetPos).canBeReplaced(context)) {
                     return null;
                 }
             }
         }
-        boolean flag = context.getLevel().getFluidState(pos).getType() == Fluids.WATER;
+        boolean flag = level.getFluidState(pos).getType() == Fluids.WATER;
 
-        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(WATERLOGGED, flag);
+        return this.defaultBlockState().setValue(FACING, horizontalDir.getOpposite()).setValue(WATERLOGGED, flag);
     }
 
     @Override
@@ -139,14 +135,14 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
 
     @Override
     public void setPlacedBy(@Nonnull Level world, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nullable LivingEntity placer, @Nonnull ItemStack stack) {
+        Direction facing = state.getValue(FACING);
+
         for (Position position : Position.values()) {
             for (int i = 0; i < 4; i++) {
-                BlockPos offsetPos = pos.above(i);
-                if (position != Position.MIDDLE) {
-                    offsetPos = position.offsetBlockPos(offsetPos, state.getValue(FACING), false);
-                }
-                if (offsetPos != pos) {
-                    DungeonDoorPart part = DungeonDoorPart.valueOf(position + "_" + (i + 1));
+                BlockPos offsetPos = position.offsetBlockPos(pos.above(i), facing, false);
+
+                if (!offsetPos.equals(pos)) {
+                    DungeonDoorPart part = DungeonDoorPart.byColumnAndRow(position.ordinal(), i);
                     boolean flag = world.getFluidState(offsetPos).getType() == Fluids.WATER;
 
                     world.setBlock(offsetPos, state.setValue(PART, part).setValue(WATERLOGGED, flag), 3);
@@ -219,12 +215,12 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
 
         if (part.isBottom()) {
             if (part.isLeft() || part.isRight()) {
-                if (!level.getBlockState(Position.getPositionFromPart(part).offsetBlockPos(pos, state.getValue(BlockStateProperties.HORIZONTAL_FACING), true)).is(this)) {
+                if (!level.getBlockState(Position.getPositionFromPart(part).offsetBlockPos(pos, state.getValue(FACING), true)).is(this)) {
                     return false;
                 }
             }
             return stateDown.isFaceSturdy(level, posDown, Direction.UP);
-        } else if (state.getValue(PART).getSerializedName().endsWith("3") && !level.getBlockState(pos.above()).is(this)) {
+        } else if (part.getRow() == 2 && !level.getBlockState(pos.above()).is(this)) {
             return false;
         }
 
@@ -251,12 +247,13 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
             return false;
         }
 
+        BlockPos basePosDown = pos.below();
+        Direction horizontalDir = context.getHorizontalDirection();
+
         for (Position position : Position.values()) {
-            BlockPos posDown = pos.below();
-            if (position != Position.MIDDLE) {
-                posDown = position.offsetBlockPos(posDown, context.getHorizontalDirection(), true);
-            }
-            if (!level.getBlockState(posDown).isFaceSturdy(level, pos.below(), Direction.UP)) {
+            BlockPos posDown = position.offsetBlockPos(basePosDown, horizontalDir, true);
+
+            if (!level.getBlockState(posDown).isFaceSturdy(level, posDown, Direction.UP)) {
                 return false;
             }
         }
@@ -264,20 +261,22 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
     }
 
     private void breakDoor(LevelAccessor level, BlockPos pos, BlockState state, @Nullable Player player, boolean dropMainBlock) {
-        BlockPos mainPos = getMainBlock(pos, state);
-
         if (level.isClientSide() || (player != null && !player.isCreative())) {
             return;
         }
+
+        BlockPos mainPos = getMainBlock(pos, state);
+        Direction facing = state.getValue(FACING);
+        boolean open = state.getValue(OPEN);
 
         for (Position position : Position.values()) {
             for (int k = 0; k < 4; k++) {
                 BlockPos offsetPos = mainPos.above(k);
                 if (position != Position.MIDDLE) {
-                    offsetPos = position.offsetBlockPos(offsetPos, state.getValue(FACING), false);
+                    offsetPos = position.offsetBlockPos(offsetPos, facing, false);
 
-                    if (state.getValue(OPEN)) {
-                        BlockPos pos2 = offsetPos.relative(state.getValue(FACING));
+                    if (open) {
+                        BlockPos pos2 = offsetPos.relative(facing);
                         BlockState offsetState = level.getBlockState(pos2);
 
                         if (offsetState.getBlock() == ModBlocks.DUNGEON_DOOR_LEAF.get()) {
