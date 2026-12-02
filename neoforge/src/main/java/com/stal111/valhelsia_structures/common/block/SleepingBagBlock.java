@@ -3,9 +3,11 @@ package com.stal111.valhelsia_structures.common.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.attribute.BedRule;
+import net.minecraft.world.attribute.EnvironmentAttribute;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,16 +19,15 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
@@ -45,10 +46,8 @@ import java.util.Map;
 /**
  * @author Valhelsia Team
  */
-public class SleepingBagBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
+public class SleepingBagBlock extends AbstractBedBlock implements SimpleWaterloggedBlock {
 
-    public static final EnumProperty<BedPart> PART = BlockStateProperties.BED_PART;
-    public static final BooleanProperty OCCUPIED = BlockStateProperties.OCCUPIED;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     protected static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Block.box(1.0D, 0.0D, 1.0D, 15.0D, 4.0D, 16.0D));
@@ -65,54 +64,81 @@ public class SleepingBagBlock extends HorizontalDirectionalBlock implements Simp
         return state.getValue(PART) == BedPart.HEAD ? SHAPES.get(state.getValue(FACING)) : FEET_SHAPES.get(state.getValue(FACING));
     }
 
+    @Override
+    protected EnvironmentAttribute<BedRule> getBedEnvironmentAttribute() {
+        return EnvironmentAttributes.BED_RULE;
+    }
+
+    @Override
+    public BedRule getBedRule(Level level, BlockPos pos) {
+        BedRule base = super.getBedRule(level, pos);
+        return new BedRule(base.canSleep(), BedRule.Rule.NEVER, base.destroyOnUse(), base.destroyOnLeave(), base.errorMessage());
+    }
+
+    @Override
+    protected InteractionResult destroyOnUse(BlockState state, Level level, BlockPos pos, Player player) {
+        level.removeBlock(pos, false);
+
+        BlockPos otherPos = pos.relative(state.getValue(FACING).getOpposite());
+        if (level.getBlockState(otherPos).is(this)) {
+            level.removeBlock(otherPos, false);
+        }
+
+        Vec3 boomPos = Vec3.atCenterOf(pos);
+        level.explode(null, level.damageSources().badRespawnPointExplosion(boomPos), null, boomPos, 5.0F, true, Level.ExplosionInteraction.BLOCK);
+
+        return InteractionResult.SUCCESS_SERVER;
+    }
+
+    @Override
+    protected void destroyOnLeave(Level level, BlockPos pos) {
+    }
+
     @Nonnull
     @Override
     public InteractionResult useWithoutItem(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull Player player, @Nonnull BlockHitResult hit) {
         if (level.isClientSide()) {
+            return InteractionResult.SUCCESS_SERVER;
+        }
+
+        BedPart part = state.getValue(PART);
+        BlockState otherState = level.getBlockState(pos.relative(getConnectedDirection(state)));
+        if (!otherState.is(this) || otherState.getValue(PART) == part) {
             return InteractionResult.CONSUME;
         }
 
-        if (state.getValue(PART) != BedPart.HEAD) {
+        if (part != BedPart.HEAD) {
             pos = pos.relative(state.getValue(FACING));
             state = level.getBlockState(pos);
-
-            if (!state.is(this)) {
-                return InteractionResult.CONSUME;
-            }
         }
 
-        BedRule bedRule = level.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, pos);
-
+        BedRule bedRule = this.getBedRule(level, pos);
         if (bedRule.destroyOnUse()) {
-            level.removeBlock(pos, false);
-
-            pos = pos.relative(state.getValue(FACING).getOpposite());
-
-            if (level.getBlockState(pos).is(this)) {
-                level.removeBlock(pos, false);
-            }
-
-            level.explode(null, level.damageSources().badRespawnPointExplosion(Vec3.atCenterOf(pos)), null, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, 5.0F, true, Level.ExplosionInteraction.BLOCK);
-
-            return InteractionResult.SUCCESS;
+            bedRule.errorMessage().ifPresent(player::sendOverlayMessage);
+            return this.destroyOnUse(state, level, pos, player);
         }
 
         if (state.getValue(OCCUPIED)) {
             if (!kickVillagerOutOfBed(level, pos)) {
-                player.sendOverlayMessage(Component.translatable("block.minecraft.sleeping_bag.occupied"));
+                player.sendOverlayMessage(Component.translatable("block.valhelsia_structures.sleeping_bag.occupied"));
             }
 
-            return InteractionResult.SUCCESS;
+            return InteractionResult.SUCCESS_SERVER;
         }
 
-        //TODO
-//        player.startSleepInBed(pos).ifLeft(problem -> {
-//            if (problem.message() != null && problem.message().getContents() instanceof TranslatableContents contents) {
-//                player.sendOverlayMessage(Component.translatable("block.valhelsia_structures.sleeping_bag." + contents.getKey().split("\\.")[3]));
-//            }
-//        });
+        player.startSleepInBed(this, state, bedRule, pos).ifLeft(problem -> {
+            if (problem.message() != null) {
+                Component message = problem.message();
+                if (message.getContents() instanceof TranslatableContents contents
+                        && contents.getKey().startsWith("block.minecraft.bed.")) {
+                    String suffix = contents.getKey().substring("block.minecraft.bed.".length());
+                    message = Component.translatable("block.valhelsia_structures.sleeping_bag." + suffix);
+                }
+                player.sendOverlayMessage(message);
+            }
+        });
 
-        return InteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS_SERVER;
     }
 
 
@@ -123,7 +149,7 @@ public class SleepingBagBlock extends HorizontalDirectionalBlock implements Simp
             return false;
         }
 
-        list.get(0).stopSleeping();
+        list.getFirst().stopSleeping();
 
         return true;
     }
@@ -139,31 +165,20 @@ public class SleepingBagBlock extends HorizontalDirectionalBlock implements Simp
             scheduledTickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
-        BedPart part = state.getValue(PART);
-
-        if (direction == this.getNeighbourDirection(part, state.getValue(FACING))) {
-            return neighborState.is(this) && neighborState.getValue(PART) != part ? state.setValue(OCCUPIED, neighborState.getValue(OCCUPIED)) : Blocks.AIR.defaultBlockState();
-        }
-
-        return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
-    }
-
-    private Direction getNeighbourDirection(BedPart part, Direction direction) {
-        return part == BedPart.FOOT ? direction : direction.getOpposite();
+        BlockState updated = super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
+        return updated.isAir() && state.getValue(WATERLOGGED) ? Blocks.WATER.defaultBlockState() : updated;
     }
 
     @Override
     public @NotNull BlockState playerWillDestroy(@Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nonnull Player player) {
-        if (level.isClientSide() || !player.isCreative() || state.getValue(PART) == BedPart.HEAD) {
-            return super.playerWillDestroy(level, pos, state, player);
-        }
+        if (!level.isClientSide() && player.preventsBlockDrops() && state.getValue(PART) == BedPart.FOOT) {
+            BlockPos headPos = pos.relative(state.getValue(FACING));
+            BlockState headState = level.getBlockState(headPos);
 
-        BlockPos headPos = pos.relative(state.getValue(FACING));
-        BlockState headState = level.getBlockState(headPos);
-
-        if (headState.is(this) && headState.getValue(PART) == BedPart.HEAD) {
-            level.setBlock(headPos, headState.getValue(WATERLOGGED) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), 35);
-            level.levelEvent(player, 2001, headPos, Block.getId(headState));
+            if (headState.is(this) && headState.getValue(PART) == BedPart.HEAD) {
+                level.setBlock(headPos, headState.getValue(WATERLOGGED) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), 35);
+                level.levelEvent(player, 2001, headPos, Block.getId(headState));
+            }
         }
 
         return super.playerWillDestroy(level, pos, state, player);
@@ -172,22 +187,12 @@ public class SleepingBagBlock extends HorizontalDirectionalBlock implements Simp
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction direction = context.getHorizontalDirection();
-        BlockPos pos = context.getClickedPos();
-        BlockPos relativePos = pos.relative(direction);
-        Level level = context.getLevel();
-
-        if (level.getBlockState(relativePos).canBeReplaced(context) && level.getWorldBorder().isWithinBounds(relativePos)) {
-            return this.defaultBlockState().setValue(FACING, direction).setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
-        }
-
-        return null;
+        BlockState state = super.getStateForPlacement(context);
+        return state != null ? state.setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).is(Fluids.WATER)) : null;
     }
 
     @Override
     public void setPlacedBy(@Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nullable LivingEntity placer, @Nonnull ItemStack stack) {
-        super.setPlacedBy(level, pos, state, placer, stack);
-
         if (!level.isClientSide()) {
             BlockPos facingPos = pos.relative(state.getValue(FACING));
 
@@ -200,7 +205,8 @@ public class SleepingBagBlock extends HorizontalDirectionalBlock implements Simp
 
     @Override
     protected void createBlockStateDefinition(@Nonnull StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, PART, OCCUPIED, WATERLOGGED);
+        super.createBlockStateDefinition(builder);
+        builder.add(WATERLOGGED);
     }
 
     @Nonnull
