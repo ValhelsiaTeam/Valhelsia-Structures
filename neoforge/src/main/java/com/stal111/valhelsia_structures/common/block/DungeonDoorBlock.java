@@ -1,6 +1,5 @@
 package com.stal111.valhelsia_structures.common.block;
 
-import com.mojang.datafixers.util.Pair;
 import com.stal111.valhelsia_structures.common.block.entity.DungeonDoorBlockEntity;
 import com.stal111.valhelsia_structures.common.block.properties.DungeonDoorPart;
 import com.stal111.valhelsia_structures.common.block.properties.ModBlockStateProperties;
@@ -40,7 +39,6 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -63,23 +61,13 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
     private static final VoxelShape OPEN_SHAPE = Block.box(12.0D, 0.0D, 0.0D, 16.0D, 16.0D, 8.0D);
     private static final VoxelShape OPEN_SHAPE_MIRRORED = Block.box(0.0D, 0.0D, 0.0D, 4.0D, 16.0D, 8.0D);
 
-    private final Map<Direction, VoxelShape> shapesCache = Shapes.rotateHorizontal(SHAPE);
-    private final EnumMap<Direction, Pair<VoxelShape, VoxelShape>> openShapesCache;
+    private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(SHAPE);
+    private static final Map<Direction, VoxelShape> OPEN_SHAPES = Shapes.rotateHorizontal(OPEN_SHAPE);
+    private static final Map<Direction, VoxelShape> OPEN_SHAPES_MIRRORED = Shapes.rotateHorizontal(OPEN_SHAPE_MIRRORED);
 
     public DungeonDoorBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(PART, DungeonDoorPart.MIDDLE_1).setValue(OPEN, false).setValue(WATERLOGGED, false));
-        this.openShapesCache = this.buildOpenShapes();
-    }
-
-    private EnumMap<Direction, Pair<VoxelShape, VoxelShape>> buildOpenShapes() {
-        EnumMap<Direction, Pair<VoxelShape, VoxelShape>> map = new EnumMap<>(Direction.class);
-
-        Shapes.rotateHorizontal(OPEN_SHAPE).forEach((direction, shape) -> {
-            map.put(direction, Pair.of(shape, Shapes.rotateHorizontal(OPEN_SHAPE_MIRRORED).get(direction)));
-        });
-
-        return map;
     }
 
     @Nullable
@@ -92,18 +80,17 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
     @Override
     public VoxelShape getShape(BlockState state, @Nonnull BlockGetter level, @Nonnull BlockPos pos, @Nonnull CollisionContext context) {
         Direction direction = state.getValue(FACING);
-        DungeonDoorPart part = state.getValue(PART);
-        boolean open = state.getValue(OPEN);
 
-        if (open && part.isMiddle()) {
-            return Shapes.empty();
+        if (state.getValue(OPEN)) {
+            DungeonDoorPart part = state.getValue(PART);
+
+            if (part.isMiddle()) {
+                return Shapes.empty();
+            }
+            return (part.isRight() ? OPEN_SHAPES_MIRRORED : OPEN_SHAPES).get(direction);
         }
 
-        if (open) {
-            return part.isRight() ? this.openShapesCache.get(direction).getSecond() : this.openShapesCache.get(direction).getFirst();
-        }
-
-        return this.shapesCache.get(direction);
+        return SHAPES.get(direction);
     }
 
     @Nonnull
