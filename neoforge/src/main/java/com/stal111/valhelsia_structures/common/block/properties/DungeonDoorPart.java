@@ -1,5 +1,7 @@
 package com.stal111.valhelsia_structures.common.block.properties;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
 import org.jspecify.annotations.NonNull;
 
@@ -37,6 +39,10 @@ public enum DungeonDoorPart implements StringRepresentable {
         return this.name;
     }
 
+    public Column getColumn() {
+        return this.column;
+    }
+
     public int getRow() {
         return this.row;
     }
@@ -61,9 +67,19 @@ public enum DungeonDoorPart implements StringRepresentable {
         return VALUES[columnIndex * 4 + row];
     }
 
-    private enum Column {
+    public enum Column {
         LEFT,
         MIDDLE,
-        RIGHT
+        RIGHT;
+
+        public static final Column[] VALUES = values();
+
+        public BlockPos offsetBlockPos(BlockPos pos, Direction direction, boolean opposite) {
+            if (this == MIDDLE) {
+                return pos;
+            }
+            boolean clockWise = opposite ? (this == RIGHT) : (this == LEFT);
+            return pos.relative(clockWise ? direction.getClockWise() : direction.getCounterClockWise());
+        }
     }
 }
