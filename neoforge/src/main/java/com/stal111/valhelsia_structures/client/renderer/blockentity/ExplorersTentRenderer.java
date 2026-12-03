@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 import com.stal111.valhelsia_structures.client.model.ModModelLayers;
 import com.stal111.valhelsia_structures.client.renderer.blockentity.state.ExplorersTentRenderState;
 import com.stal111.valhelsia_structures.common.block.ExplorersTentBlock;
+import com.stal111.valhelsia_structures.common.block.SleepingBagBlock;
 import com.stal111.valhelsia_structures.common.block.entity.ExplorersTentBlockEntity;
 import com.stal111.valhelsia_structures.core.ValhelsiaStructures;
 import net.minecraft.client.model.Model;
@@ -13,8 +14,10 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.MovingBlockRenderState;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
@@ -23,8 +26,15 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.util.Unit;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -83,6 +93,40 @@ public class ExplorersTentRenderer implements BlockEntityRenderer<ExplorersTentB
 
         renderState.facing = blockEntity.getBlockState().getValue(ExplorersTentBlock.FACING);
         renderState.color = blockEntity.getColor();
+        renderState.sleepingBagFoot = null;
+        renderState.sleepingBagHead = null;
+
+        ItemStack sleepingBag = blockEntity.getSleepingBag();
+        if (!sleepingBag.isEmpty()
+                && Block.byItem(sleepingBag.getItem()) instanceof SleepingBagBlock sleepingBagBlock
+                && blockEntity.getLevel() instanceof ClientLevel level) {
+            Direction direction = renderState.facing.getClockWise();
+            Direction bagDirection = switch (direction) {
+                case DOWN, UP, NORTH -> direction;
+                case SOUTH -> direction.getOpposite();
+                case WEST -> direction.getClockWise();
+                case EAST -> direction.getCounterClockWise();
+            };
+
+            BlockState footState = sleepingBagBlock.defaultBlockState().setValue(SleepingBagBlock.FACING, bagDirection.getClockWise());
+            BlockState headState = footState.setValue(SleepingBagBlock.PART, BedPart.HEAD);
+
+            BlockPos pos = blockEntity.getBlockPos();
+            Holder<Biome> biome = level.getBiome(pos);
+            renderState.sleepingBagFoot = createMovingBlock(pos, footState, biome, level);
+            renderState.sleepingBagHead = createMovingBlock(pos, headState, biome, level);
+        }
+    }
+
+    private static MovingBlockRenderState createMovingBlock(BlockPos pos, BlockState blockState, Holder<Biome> biome, ClientLevel level) {
+        MovingBlockRenderState movingBlockRenderState = new MovingBlockRenderState();
+        movingBlockRenderState.randomSeedPos = pos;
+        movingBlockRenderState.blockPos = pos;
+        movingBlockRenderState.blockState = blockState;
+        movingBlockRenderState.biome = biome;
+        movingBlockRenderState.cardinalLighting = level.cardinalLighting();
+        movingBlockRenderState.lightEngine = level.getLightEngine();
+        return movingBlockRenderState;
     }
 
     @Override
@@ -99,37 +143,22 @@ public class ExplorersTentRenderer implements BlockEntityRenderer<ExplorersTentB
         nodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, TENT_MATERIAL.renderType(this.model::renderType), renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.color, this.sprites.get(TENT_MATERIAL), 0);
         nodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, TENT_STICKS_MATERIAL.renderType(this.model::renderType), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(TENT_STICKS_MATERIAL), 0);
 
-//        this.model.renderToBuffer(poseStack, bufferSource.getBuffer(this.model.renderType(TENT_TEXTURE)), packedLight, packedOverlay, blockEntity.getColor());
-//        this.model.renderSticksToBuffer(poseStack, bufferSource.getBuffer(this.model.renderType(TENT_STICKS_TEXTURE)), packedLight, packedOverlay);
-
         poseStack.popPose();
 
-        //TODO
-//        if (!blockEntity.getSleepingBag().isEmpty()) {
-//            poseStack.pushPose();
-//
-//            poseStack.translate(0.5D, 0.0D, 0.5D);
-//            poseStack.mulPose(Axis.YP.rotationDegrees(rotation + 180));
-//
-//            poseStack.translate(-1.0D, 0.0D, -0.5D);
-//
-//            Direction bagDirection = switch (direction) {
-//                case DOWN, UP, NORTH -> direction;
-//                case SOUTH -> direction.getOpposite();
-//                case WEST -> direction.getClockWise();
-//                case EAST -> direction.getCounterClockWise();
-//            };
-//
-//
-//            BlockState block = Block.byItem(blockEntity.getSleepingBag().getItem()).defaultBlockState().setValue(SleepingBagBlock.FACING, bagDirection.getClockWise());
-//
-//            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(block, poseStack, bufferSource, packedLight, OverlayTexture.NO_OVERLAY);
-//
-//            poseStack.translate(1.0D, 0.0D, 0.0D);
-//            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(block.setValue(SleepingBagBlock.PART, BedPart.HEAD), poseStack, bufferSource, packedLight, OverlayTexture.NO_OVERLAY);
-//
-//            poseStack.popPose();
-//        }
+        if (renderState.sleepingBagFoot != null && renderState.sleepingBagHead != null) {
+            poseStack.pushPose();
+
+            poseStack.translate(0.5D, 0.0D, 0.5D);
+            poseStack.rotate(Axis.YP.rotationDegrees(rotation + 180));
+            poseStack.translate(-1.0D, 0.0D, -0.5D);
+
+            nodeCollector.submitMovingBlock(poseStack, renderState.sleepingBagFoot, 0);
+
+            poseStack.translate(1.0D, 0.0D, 0.0D);
+            nodeCollector.submitMovingBlock(poseStack, renderState.sleepingBagHead, 0);
+
+            poseStack.popPose();
+        }
     }
 
     @Override

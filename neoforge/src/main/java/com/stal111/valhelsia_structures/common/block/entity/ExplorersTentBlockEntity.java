@@ -14,6 +14,7 @@ import net.minecraft.world.Clearable;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -51,6 +52,10 @@ public class ExplorersTentBlockEntity extends BlockEntity implements DyeableBloc
     public void setSleepingBag(ItemStack sleepingBag) {
         this.sleepingBag = sleepingBag;
         this.setChanged();
+        if (this.level != null && !this.level.isClientSide()) {
+            BlockState state = this.getBlockState();
+            this.level.sendBlockUpdated(this.getBlockPos(), state, state, Block.UPDATE_ALL);
+        }
     }
 
     public ItemStack getSleepingBag() {
@@ -75,6 +80,8 @@ public class ExplorersTentBlockEntity extends BlockEntity implements DyeableBloc
 
     @Override
     protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+
         if (this.color != DEFAULT_COLOR) {
             output.store("color", ExtraCodecs.RGB_COLOR_CODEC, this.getColor());
         }
@@ -122,7 +129,7 @@ public class ExplorersTentBlockEntity extends BlockEntity implements DyeableBloc
 
     @Override
     public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider lookupProvider) {
-        return super.getUpdateTag(lookupProvider);
+        return this.saveCustomOnly(lookupProvider);
     }
 
     @Override
