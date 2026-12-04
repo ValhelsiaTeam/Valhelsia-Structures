@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "result": {
+    "id": "valhelsia_structures:explorers_tent"
+  },
+  "target": "valhelsia_structures:explorers_tent"
+}

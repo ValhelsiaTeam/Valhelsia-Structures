@@ -5,6 +5,7 @@ import com.stal111.valhelsia_structures.core.init.ModBlocks
 import net.minecraft.advancements.Advancement
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.data.recipes.CustomCraftingRecipeBuilder
 import net.minecraft.data.recipes.RecipeCategory
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder
@@ -17,6 +18,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStackTemplate
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.CookingBookCategory
+import net.minecraft.world.item.crafting.DyeRecipe
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.level.ItemLike
@@ -121,6 +123,18 @@ class ModRecipeProvider(
             it.pattern(" # ", "#X#", "#X#").define('#' to Items.LEATHER, 'X' to Tags.Items.RODS_WOODEN)
                 .unlockedBy(Items.LEATHER)
         }
+
+        CustomCraftingRecipeBuilder.customCrafting(RecipeCategory.DECORATIONS) { commonInfo, bookInfo ->
+            DyeRecipe(
+                commonInfo,
+                bookInfo,
+                Ingredient.of(ModBlocks.EXPLORERS_TENT.get()),
+                this.tag(ItemTags.DYES),
+                ItemStackTemplate(ModBlocks.EXPLORERS_TENT.get().asItem())
+            )
+        }
+            .unlockedBy(getHasName(ModBlocks.EXPLORERS_TENT.get()), this.has(ModBlocks.EXPLORERS_TENT.get()))
+            .save(this.output, "valhelsia_structures:explorers_tent_dyed")
 
         this.glazedJar(ModBlocks.GLAZED_JAR.get(), Blocks.TERRACOTTA)
 
