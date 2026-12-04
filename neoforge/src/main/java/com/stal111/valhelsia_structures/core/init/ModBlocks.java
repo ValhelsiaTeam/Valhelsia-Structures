@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.block.BlockEntrySet;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.block.BlockRegistryEntry;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.block.BlockRegistryHelper;
@@ -43,37 +44,37 @@ public class ModBlocks {
     public static final BlockEntrySet<PostBlock, WoodType> WOODEN_POSTS = HELPER.registerEntrySet(WoodType.class, "post",
             _ -> PostBlock::new,
             (type) -> type.buildProperties(false, AXIS_COLOR_PROVIDER).noOcclusion(),
-            registryObject -> registryObject.withItem().toolType(ToolType.AXE)
+            registryObject -> registryObject.withItem(properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)).toolType(ToolType.AXE)
     );
 
     public static final BlockEntrySet<PostBlock, WoodType> STRIPPED_WOODEN_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "stripped_" + s + "_post",
             _ -> PostBlock::new,
             type -> type.buildProperties(true, AXIS_COLOR_PROVIDER).noOcclusion(),
-            registryObject -> registryObject.withItem().toolType(ToolType.AXE)
+            registryObject -> registryObject.withItem(properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)).toolType(ToolType.AXE)
     );
 
     public static final BlockEntrySet<CutPostBlock, WoodType> CUT_WOODEN_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "cut_" + s + "_post",
             _ -> CutPostBlock::new,
             type -> type.buildProperties(false, FACING_COLOR_PROVIDER).mapColor(type.getBarkColor()).noOcclusion(),
-            registryObject -> registryObject.withItem().toolType(ToolType.AXE)
+            registryObject -> registryObject.withItem(properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL)).toolType(ToolType.AXE)
     );
 
     public static final BlockEntrySet<CutPostBlock, WoodType> CUT_STRIPPED_WOODEN_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "cut_stripped_" + s + "_post",
             _ -> CutPostBlock::new,
             type -> type.buildProperties(true, FACING_COLOR_PROVIDER).mapColor(type.getBarkColor()).noOcclusion(),
-            registryObject -> registryObject.withItem().toolType(ToolType.AXE)
+            registryObject -> registryObject.withItem(properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL)).toolType(ToolType.AXE)
     );
 
     public static final BlockEntrySet<RotatedPillarBlock, WoodType> BUNDLED_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "bundled_" + s + "_posts",
             _ -> RotatedPillarBlock::new,
             type -> type.buildProperties(false, AXIS_COLOR_PROVIDER),
-            registryObject -> registryObject.withItem().toolType(ToolType.AXE)
+            registryObject -> registryObject.withItem(properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)).toolType(ToolType.AXE)
     );
 
     public static final BlockEntrySet<RotatedPillarBlock, WoodType> BUNDLED_STRIPPED_POSTS = HELPER.registerEntrySet(WoodType.class, s -> "bundled_stripped_" + s + "_posts",
             _ -> RotatedPillarBlock::new,
             type -> type.buildProperties(true, AXIS_COLOR_PROVIDER),
-            registryObject -> registryObject.withItem().toolType(ToolType.AXE)
+            registryObject -> registryObject.withItem(properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)).toolType(ToolType.AXE)
     );
 
     public static final BlockRegistryEntry<TransparentBlock> METAL_FRAMED_GLASS = HELPER.register("metal_framed_glass", TransparentBlock::new, () -> Block.Properties.ofLegacyCopy(Blocks.GLASS)).withItem();
@@ -89,7 +90,7 @@ public class ModBlocks {
             entry -> entry.withItem()
     );
 
-    public static final BlockRegistryEntry<IronBarsBlock> PAPER_WALL = HELPER.register("paper_wall", IronBarsBlock::new, () -> Block.Properties.of().strength(0.3F).sound(SoundType.WOOL).noOcclusion()).withItem();
+    public static final BlockRegistryEntry<IronBarsBlock> PAPER_WALL = HELPER.register("paper_wall", IronBarsBlock::new, () -> Block.Properties.of().strength(0.3F).sound(SoundType.WOOL).noOcclusion()).withItem(properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
     public static final BlockRegistryEntry<HangingVinesBlock> HANGING_VINES = HELPER.register("hanging_vines", HangingVinesBlock::new, () -> Block.Properties.of().randomTicks().noCollision().strength(0.2F).sound(SoundType.VINE)).withItem();
     public static final BlockRegistryEntry<HangingVinesBodyBlock> HANGING_VINES_BODY = HELPER.register("hanging_vines_body", HangingVinesBodyBlock::new, () -> Block.Properties.of().noCollision().strength(0.2F).sound(SoundType.VINE).overrideLootTable(ModBlocks.HANGING_VINES.get().getLootTable()));
     public static final BlockRegistryEntry<JarBlock> GLAZED_JAR = HELPER.register("glazed_jar", JarBlock::new, () -> Block.Properties.of().mapColor(MapColor.COLOR_BROWN).requiresCorrectToolForDrops().strength(1.4F).noOcclusion()).withItem();
