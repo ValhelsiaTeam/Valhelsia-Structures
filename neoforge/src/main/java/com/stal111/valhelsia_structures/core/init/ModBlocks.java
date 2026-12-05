@@ -91,7 +91,7 @@ public class ModBlocks {
     );
 
     public static final BlockRegistryEntry<IronBarsBlock> PAPER_WALL = HELPER.register("paper_wall", IronBarsBlock::new, () -> Block.Properties.of().strength(0.3F).sound(SoundType.WOOL).noOcclusion()).withItem(properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    public static final BlockRegistryEntry<HangingVinesBlock> HANGING_VINES = HELPER.register("hanging_vines", HangingVinesBlock::new, () -> Block.Properties.of().randomTicks().noCollision().strength(0.2F).sound(SoundType.VINE)).withItem();
+    public static final BlockRegistryEntry<HangingVinesBlock> HANGING_VINES = HELPER.register("hanging_vines", HangingVinesBlock::new, () -> Block.Properties.of().randomTicks().noCollision().strength(0.2F).sound(SoundType.VINE)).withItem(properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
     public static final BlockRegistryEntry<HangingVinesBodyBlock> HANGING_VINES_BODY = HELPER.register("hanging_vines_body", HangingVinesBodyBlock::new, () -> Block.Properties.of().noCollision().strength(0.2F).sound(SoundType.VINE).overrideLootTable(ModBlocks.HANGING_VINES.get().getLootTable()));
     public static final BlockRegistryEntry<JarBlock> GLAZED_JAR = HELPER.register("glazed_jar", JarBlock::new, () -> Block.Properties.of().mapColor(MapColor.COLOR_BROWN).requiresCorrectToolForDrops().strength(1.4F).noOcclusion()).withItem();
     public static final BlockRegistryEntry<JarBlock> CRACKED_GLAZED_JAR = HELPER.register("cracked_glazed_jar", JarBlock::new, () -> Block.Properties.of().mapColor(MapColor.COLOR_BROWN).requiresCorrectToolForDrops().strength(1.0F).noOcclusion()).withItem();
@@ -101,8 +101,7 @@ public class ModBlocks {
             BlockRegistryEntry::withItem
     );
     public static final BlockRegistryEntry<ExplorersTentBlock> EXPLORERS_TENT = HELPER.register("explorers_tent", ExplorersTentBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.WOOL.brown()).noOcclusion()).withItem();
-    //public static final BlockRegistryEntry<BushBlock> HIBISCUS = HELPER.register("hibiscus", () -> new BushBlock(Block.Properties.ofLegacyCopy(Blocks.POPPY))).withItem();
-    public static final BlockRegistryEntry<GiantFernBlock> GIANT_FERN = HELPER.register("giant_fern", GiantFernBlock::new, ()-> Block.Properties.ofLegacyCopy(Blocks.POPPY)).withItem();
+    public static final BlockRegistryEntry<GiantFernBlock> GIANT_FERN = HELPER.register("giant_fern", GiantFernBlock::new, ()-> Block.Properties.ofLegacyCopy(Blocks.POPPY)).withItem(properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final BlockRegistryEntry<UnlitTorchBlock> UNLIT_TORCH = HELPER.register("unlit_torch", (properties) -> new UnlitTorchBlock(Blocks.TORCH.defaultBlockState(), properties), () -> Block.Properties.of().noCollision().instabreak().sound(SoundType.WOOD));
     public static final BlockRegistryEntry<UnlitWallTorchBlock> UNLIT_WALL_TORCH = HELPER.register("unlit_wall_torch", (properties) -> new UnlitWallTorchBlock(Blocks.WALL_TORCH.defaultBlockState(), properties), () -> Block.Properties.of().noCollision().instabreak().sound(SoundType.WOOD).overrideLootTable(ModBlocks.UNLIT_TORCH.get().getLootTable()).overrideDescription(ModBlocks.UNLIT_TORCH.get().getDescriptionId()));
     public static final BlockRegistryEntry<UnlitTorchBlock> UNLIT_SOUL_TORCH = HELPER.register("unlit_soul_torch", (properties) -> new UnlitTorchBlock(Blocks.SOUL_TORCH.defaultBlockState(), properties), () -> Block.Properties.of().noCollision().instabreak().sound(SoundType.WOOD));
