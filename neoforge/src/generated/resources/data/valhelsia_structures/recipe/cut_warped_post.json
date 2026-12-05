@@ -1,7 +1,9 @@
 {
   "type": "valhelsia_structures:tool_crafting",
   "category": "building",
-  "ingredient": "valhelsia_structures:warped_post",
+  "ingredients": [
+    "valhelsia_structures:warped_post"
+  ],
   "result": {
     "count": 4,
     "id": "valhelsia_structures:cut_warped_post"

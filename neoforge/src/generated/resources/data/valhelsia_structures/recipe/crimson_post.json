@@ -1,7 +1,9 @@
 {
   "type": "valhelsia_structures:tool_crafting",
   "category": "building",
-  "ingredient": "minecraft:crimson_stem",
+  "ingredients": [
+    "minecraft:crimson_stem"
+  ],
   "result": {
     "count": 2,
     "id": "valhelsia_structures:crimson_post"

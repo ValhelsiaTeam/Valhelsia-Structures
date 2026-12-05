@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -15,15 +16,15 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nonnull;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Axe Crafting Recipe <br>
+ * Tool Crafting Recipe <br>
  * Valhelsia Structures - com.stal111.valhelsia_structures.common.recipe.ToolCraftingRecipe
  * <p>
- * A crafting recipe that can use a tool and a number of other ingredients in a shapeless
- * form. The axe loses one durability per craft but is returned.
+ * A shapeless crafting recipe that uses one or more ingredients together with a tool.
+ * If the tool is damageable, it loses one durability per craft and is returned.
  *
  * @author Valhelsia Team
  * @since 2020-06-01
@@ -33,7 +34,7 @@ public class ToolCraftingRecipe extends NormalCraftingRecipe {
     private static final MapCodec<ToolCraftingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Recipe.CommonInfo.MAP_CODEC.forGetter(o -> o.commonInfo),
             CraftingRecipe.CraftingBookInfo.MAP_CODEC.forGetter(o -> o.bookInfo),
-            Ingredient.CODEC.fieldOf("ingredient").forGetter(recipe -> recipe.ingredient),
+            Ingredient.CODEC.listOf(1, 8).fieldOf("ingredients").forGetter(recipe -> recipe.ingredients),
             Ingredient.CODEC.fieldOf("tool").forGetter(recipe -> recipe.tool),
             ItemStackTemplate.CODEC.fieldOf("result").forGetter(recipe -> recipe.result)
     ).apply(instance, ToolCraftingRecipe::new));
@@ -43,8 +44,8 @@ public class ToolCraftingRecipe extends NormalCraftingRecipe {
             recipe -> recipe.commonInfo,
             CraftingRecipe.CraftingBookInfo.STREAM_CODEC,
             recipe -> recipe.bookInfo,
-            Ingredient.CONTENTS_STREAM_CODEC,
-            recipe -> recipe.ingredient,
+            Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()),
+            recipe -> recipe.ingredients,
             Ingredient.CONTENTS_STREAM_CODEC,
             recipe -> recipe.tool,
             ItemStackTemplate.STREAM_CODEC,
@@ -54,107 +55,129 @@ public class ToolCraftingRecipe extends NormalCraftingRecipe {
 
     public static final RecipeSerializer<ToolCraftingRecipe> SERIALIZER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
 
-    private final Ingredient ingredient;
+    private final List<Ingredient> ingredients;
     private final Ingredient tool;
     private final ItemStackTemplate result;
 
-    public ToolCraftingRecipe(Recipe.CommonInfo commonInfo, CraftingRecipe.CraftingBookInfo bookInfo, Ingredient ingredient, Ingredient tool, ItemStackTemplate result) {
+    public ToolCraftingRecipe(Recipe.CommonInfo commonInfo, CraftingRecipe.CraftingBookInfo bookInfo, List<Ingredient> ingredients, Ingredient tool, ItemStackTemplate result) {
         super(commonInfo, bookInfo);
-        this.ingredient = ingredient;
+        this.ingredients = List.copyOf(ingredients);
         this.tool = tool;
         this.result = result;
     }
 
     @Override
-    public boolean matches(CraftingInput input, @Nonnull Level level) {
-        int axeSlot = -1;
-        ItemStack stack = null;
+    public boolean matches(CraftingInput input, @NotNull Level level) {
+        return input.ingredientCount() == this.ingredients.size() + 1 && this.findToolSlot(input) != -1;
+    }
 
-        for (int slot = 0; slot < input.size(); slot++) {
-            ItemStack item = input.getItem(slot);
+    @Override
+    public @NotNull ItemStack assemble(@NotNull CraftingInput input) {
+        return this.result.create();
+    }
 
-            if (this.tool.test(item)) {
-                axeSlot = slot;
-                break;
-            }
-        }
+    @Override
+    public @NotNull NonNullList<ItemStack> getRemainingItems(@NotNull CraftingInput input) {
+        NonNullList<ItemStack> remaining = NonNullList.withSize(input.size(), ItemStack.EMPTY);
+        int toolSlot = this.findToolSlot(input);
 
-        if (axeSlot == -1) {
-            return false;
-        }
+        if (toolSlot != -1) {
+            ItemStack toolCopy = input.getItem(toolSlot).copy();
 
-        for (int i = 0; i < input.size(); i++) {
-            ItemStack stack1 = input.getItem(i);
-            if (i != axeSlot && !stack1.isEmpty()) {
-                if (this.ingredient.test(stack1) && (stack == null || ItemStack.isSameItem(stack, stack1))) {
-                    stack = stack1;
-                } else {
-                    return false;
+            if (!toolCopy.isDamageableItem()) {
+                remaining.set(toolSlot, toolCopy);
+            } else {
+                toolCopy.setDamageValue(toolCopy.getDamageValue() + 1);
+
+                if (toolCopy.getDamageValue() < toolCopy.getMaxDamage()) {
+                    remaining.set(toolSlot, toolCopy);
                 }
             }
         }
 
-        return stack != null;
+        return remaining;
     }
 
-    @Nonnull
-    @Override
-    public ItemStack assemble(CraftingInput input) {
-        int logCount = 0;
+    private int findToolSlot(CraftingInput input) {
+        List<ItemStack> nonEmpty = new ArrayList<>(this.ingredients.size() + 1);
+        List<Integer> slots = new ArrayList<>(this.ingredients.size() + 1);
 
         for (int i = 0; i < input.size(); i++) {
             ItemStack stack = input.getItem(i);
-            if (this.ingredient.test(stack)) {
-                logCount++;
+
+            if (!stack.isEmpty()) {
+                nonEmpty.add(stack);
+                slots.add(i);
             }
         }
 
-        return this.result.withCount(logCount * this.result.count()).create();
-    }
+        if (nonEmpty.size() != this.ingredients.size() + 1) {
+            return -1;
+        }
 
-    @Nonnull
-    @Override
-    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
-        NonNullList<ItemStack> itemStacks = NonNullList.withSize(input.size(), ItemStack.EMPTY);
+        for (int t = 0; t < nonEmpty.size(); t++) {
+            if (this.tool.test(nonEmpty.get(t))) {
+                List<ItemStack> candidateInputs = new ArrayList<>(this.ingredients.size());
 
-        int logCount = 0;
+                for (int j = 0; j < nonEmpty.size(); j++) {
+                    if (j != t) {
+                        candidateInputs.add(nonEmpty.get(j));
+                    }
+                }
 
-        for (int i = 0; i < itemStacks.size(); i++) {
-            if (this.ingredient.test(input.getItem(i))) {
-                logCount++;
+                if (this.matchesIngredients(candidateInputs, new boolean[candidateInputs.size()], 0)) {
+                    return slots.get(t);
+                }
             }
         }
 
-        for (int i = 0; i < itemStacks.size(); i++) {
-            ItemStack stack = input.getItem(i);
-            //TODO
-//            if (stack.getItem() instanceof AxeItem) {
-//                ItemStack stack1 = stack.copy();
-//                stack1.setDamageValue(stack1.getDamageValue() + logCount);
-//
-//                if (!(stack1.getDamageValue() >= stack1.getMaxDamage())) {
-//                    itemStacks.set(i, stack1);
-//                }
-//            }
+        return -1;
+    }
+
+    private boolean matchesIngredients(List<ItemStack> inputs, boolean[] used, int index) {
+        if (index == this.ingredients.size()) {
+            return true;
         }
 
-        return itemStacks;
+        Ingredient ingredient = this.ingredients.get(index);
+        for (int i = 0; i < inputs.size(); i++) {
+            if (!used[i] && ingredient.test(inputs.get(i))) {
+                used[i] = true;
+                if (this.matchesIngredients(inputs, used, index + 1)) {
+                    return true;
+                }
+                used[i] = false;
+            }
+        }
+
+        return false;
     }
 
     @Override
-    public RecipeSerializer<? extends NormalCraftingRecipe> getSerializer() {
+    public @NotNull RecipeSerializer<? extends NormalCraftingRecipe> getSerializer() {
         return SERIALIZER;
     }
 
     @Override
-    protected PlacementInfo createPlacementInfo() {
-        return PlacementInfo.create(List.of(this.ingredient, this.tool));
+    protected @NotNull PlacementInfo createPlacementInfo() {
+        List<Ingredient> allIngredients = new ArrayList<>(this.ingredients.size() + 1);
+        allIngredients.addAll(this.ingredients);
+        allIngredients.add(this.tool);
+
+        return PlacementInfo.create(allIngredients);
     }
 
     @Override
     public @NotNull List<RecipeDisplay> display() {
+        List<SlotDisplay> ingredientDisplays = new ArrayList<>(this.ingredients.size() + 1);
+
+        for (Ingredient ingredient : this.ingredients) {
+            ingredientDisplays.add(ingredient.display());
+        }
+        ingredientDisplays.add(this.tool.display());
+
         return List.of(new ShapelessCraftingRecipeDisplay(
-                List.of(this.ingredient.display(), this.tool.display()),
+                ingredientDisplays,
                 new SlotDisplay.ItemStackSlotDisplay(this.result),
                 new SlotDisplay.ItemSlotDisplay(Items.CRAFTING_TABLE)
         ));

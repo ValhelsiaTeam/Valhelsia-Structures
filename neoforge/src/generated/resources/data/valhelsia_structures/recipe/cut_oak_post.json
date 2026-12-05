@@ -1,7 +1,9 @@
 {
   "type": "valhelsia_structures:tool_crafting",
   "category": "building",
-  "ingredient": "valhelsia_structures:oak_post",
+  "ingredients": [
+    "valhelsia_structures:oak_post"
+  ],
   "result": {
     "count": 4,
     "id": "valhelsia_structures:cut_oak_post"

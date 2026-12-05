@@ -10,9 +10,9 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import java.util.List;
 
 /**
  * @author Valhelsia Team
@@ -21,7 +21,7 @@ import javax.annotation.Nullable;
 public class ToolCraftingRecipeBuilder implements RecipeBuilder {
 
     private final RecipeCategory category;
-    private final Ingredient input;
+    private final List<Ingredient> inputs;
     private final Ingredient tool;
     private final ItemStackTemplate result;
     private final RecipeUnlockAdvancementBuilder advancementBuilder = new RecipeUnlockAdvancementBuilder();
@@ -29,8 +29,15 @@ public class ToolCraftingRecipeBuilder implements RecipeBuilder {
     private @Nullable String group;
 
     public ToolCraftingRecipeBuilder(RecipeCategory category, Ingredient input, Ingredient tool, ItemStackTemplate result) {
+        this(category, List.of(input), tool, result);
+    }
+
+    public ToolCraftingRecipeBuilder(RecipeCategory category, List<Ingredient> inputs, Ingredient tool, ItemStackTemplate result) {
+        if (inputs.isEmpty() || inputs.size() > 8) {
+            throw new IllegalArgumentException("ToolCraftingRecipe requires between 1 and 8 inputs, got " + inputs.size());
+        }
         this.category = category;
-        this.input = input;
+        this.inputs = List.copyOf(inputs);
         this.tool = tool;
         this.result = result;
     }
@@ -42,24 +49,23 @@ public class ToolCraftingRecipeBuilder implements RecipeBuilder {
         return this;
     }
 
-    @Nonnull
     @Override
-    public RecipeBuilder group(@Nullable String groupName) {
+    public @NotNull RecipeBuilder group(@Nullable String groupName) {
         this.group = groupName;
         return this;
     }
 
     @Override
-    public ResourceKey<Recipe<?>> defaultId() {
+    public @NotNull ResourceKey<Recipe<?>> defaultId() {
         return RecipeBuilder.getDefaultRecipeId(this.result);
     }
 
     @Override
-    public void save(RecipeOutput output, ResourceKey<Recipe<?>> resourceKey) {
+    public void save(RecipeOutput output, @NotNull ResourceKey<Recipe<?>> resourceKey) {
         ToolCraftingRecipe recipe = new ToolCraftingRecipe(
                 RecipeBuilder.createCraftingCommonInfo(true),
                 RecipeBuilder.createCraftingBookInfo(this.category, this.group),
-                this.input,
+                this.inputs,
                 this.tool,
                 this.result
         );
