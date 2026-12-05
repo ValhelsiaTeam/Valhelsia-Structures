@@ -1,13 +1,10 @@
 package com.stal111.valhelsia_structures.datagen.recipes
 
-import com.stal111.valhelsia_structures.common.recipe.ToolCraftingRecipeBuilder
 import com.stal111.valhelsia_structures.core.init.ModBlocks
 import net.minecraft.advancements.Advancement
-import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.data.recipes.CustomCraftingRecipeBuilder
 import net.minecraft.data.recipes.RecipeCategory
-import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.resources.Identifier
@@ -38,6 +35,8 @@ class ModRecipeProvider(
         this.brazier(ModBlocks.BRAZIER.get(), ItemTags.COALS)
         this.brazier(ModBlocks.SOUL_BRAZIER.get(), ItemTags.SOUL_FIRE_BASE_BLOCKS)
 
+        val axes = this.tag(ItemTags.AXES)
+
         for (woodType in ModBlocks.WoodType.entries) {
             val postBlock = ModBlocks.WOODEN_POSTS[woodType]!!.get()
             val strippedPostBlock = ModBlocks.STRIPPED_WOODEN_POSTS[woodType]!!.get()
@@ -45,39 +44,18 @@ class ModRecipeProvider(
             val logBlock = WOOD_TYPE_TO_LOG[woodType]!!
             val strippedLogBlock = WOOD_TYPE_TO_STRIPPED_LOG[woodType]!!
 
-            this.add(
-                ToolCraftingRecipeBuilder(
-                    RecipeCategory.BUILDING_BLOCKS,
-                    Ingredient.of(logBlock),
-                    Ingredient.of(this.items.getOrThrow(ItemTags.AXES)),
-                    ItemStackTemplate(postBlock.asItem(), 2),
-                ).unlockedBy(logBlock)
-            )
-            this.add(
-                ToolCraftingRecipeBuilder(
-                    RecipeCategory.BUILDING_BLOCKS,
-                    Ingredient.of(strippedLogBlock),
-                    Ingredient.of(this.items.getOrThrow(ItemTags.AXES)),
-                    ItemStackTemplate(strippedPostBlock.asItem(), 2),
-                ).unlockedBy(strippedLogBlock)
-            )
-
-            this.add(
-                ToolCraftingRecipeBuilder(
-                    RecipeCategory.BUILDING_BLOCKS,
-                    Ingredient.of(postBlock),
-                    Ingredient.of(this.items.getOrThrow(ItemTags.AXES)),
-                    ItemStackTemplate(ModBlocks.CUT_WOODEN_POSTS[woodType]!!.get().asItem(), 4),
-                ).unlockedBy(postBlock)
-            )
-            this.add(
-                ToolCraftingRecipeBuilder(
-                    RecipeCategory.BUILDING_BLOCKS,
-                    Ingredient.of(strippedPostBlock),
-                    Ingredient.of(this.items.getOrThrow(ItemTags.AXES)),
-                    ItemStackTemplate(ModBlocks.CUT_STRIPPED_WOODEN_POSTS[woodType]!!.get().asItem(), 4),
-                ).unlockedBy(strippedPostBlock)
-            )
+            this.toolCrafting(RecipeCategory.BUILDING_BLOCKS, postBlock, 2) {
+                it.requires(logBlock).tool(axes).unlockedBy(logBlock)
+            }
+            this.toolCrafting(RecipeCategory.BUILDING_BLOCKS, strippedPostBlock, 2) {
+                it.requires(strippedLogBlock).tool(axes).unlockedBy(strippedLogBlock)
+            }
+            this.toolCrafting(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_WOODEN_POSTS[woodType]!!.get(), 4) {
+                it.requires(postBlock).tool(axes).unlockedBy(postBlock)
+            }
+            this.toolCrafting(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_STRIPPED_WOODEN_POSTS[woodType]!!.get(), 4) {
+                it.requires(strippedPostBlock).tool(axes).unlockedBy(strippedPostBlock)
+            }
         }
 
         this.metalFramedGlass(ModBlocks.METAL_FRAMED_GLASS.get(), Tags.Items.GLASS_BLOCKS_COLORLESS)
