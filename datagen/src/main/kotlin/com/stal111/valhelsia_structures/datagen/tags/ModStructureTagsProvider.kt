@@ -8,7 +8,7 @@ import net.valhelsia.dataforge.tag.DataForgeStructureTagsProvider
 
 class ModStructureTagsProvider(context: DataProviderContext.Server) : DataForgeStructureTagsProvider(context) {
     override fun addTags(provider: HolderLookup.Provider) {
-        this.tag(ModTags.Structures.ON_SPAWNER_DUNGEON_EXPLORER_MAPS).add(BuiltInStructures.SPAWNER_DUNGEON)
-        this.tag(ModTags.Structures.ON_CASTLE_EXPLORER_MAPS).add(BuiltInStructures.CASTLE)
+        this.tag(ModTags.Structures.ON_SPAWNER_DUNGEON_MAPS).add(BuiltInStructures.SPAWNER_DUNGEON)
+        this.tag(ModTags.Structures.ON_CASTLE_MAPS).add(BuiltInStructures.CASTLE)
     }
 }

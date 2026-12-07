@@ -46,8 +46,8 @@ public class ModTags {
     }
 
     public static class Structures {
-        public static final TagKey<Structure> ON_SPAWNER_DUNGEON_EXPLORER_MAPS = modTag("on_spawner_dungeon_explorer_maps");
-        public static final TagKey<Structure> ON_CASTLE_EXPLORER_MAPS = modTag("on_castle_explorer_maps");
+        public static final TagKey<Structure> ON_SPAWNER_DUNGEON_MAPS = modTag("on_spawner_dungeon_maps");
+        public static final TagKey<Structure> ON_CASTLE_MAPS = modTag("on_castle_maps");
 
         private static TagKey<Structure> modTag(String name) {
             return TagKey.create(Registries.STRUCTURE, ValhelsiaStructures.identifier(name));
