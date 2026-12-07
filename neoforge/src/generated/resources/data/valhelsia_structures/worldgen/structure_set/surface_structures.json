@@ -1,0 +1,34 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 16987356,
+    "separation": 7,
+    "spacing": 15
+  },
+  "structures": [
+    {
+      "structure": "valhelsia_structures:castle",
+      "weight": 2
+    },
+    {
+      "structure": "valhelsia_structures:castle_ruin",
+      "weight": 3
+    },
+    {
+      "structure": "valhelsia_structures:big_tree",
+      "weight": 5
+    },
+    {
+      "structure": "valhelsia_structures:forge",
+      "weight": 6
+    },
+    {
+      "structure": "valhelsia_structures:player_house",
+      "weight": 6
+    },
+    {
+      "structure": "valhelsia_structures:tower_ruin",
+      "weight": 9
+    }
+  ]
+}

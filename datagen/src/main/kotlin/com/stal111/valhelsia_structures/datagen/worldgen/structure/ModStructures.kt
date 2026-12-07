@@ -50,38 +50,37 @@ object ModStructures : RegistryDataProvider<Structure> {
             castleBiomes,
             TerrainAdjustment.BEARD_THIN,
             BuiltInStructurePools.CASTLES
-        ) { chance(0.4) }
+        )
         surfaceStructure(
             BuiltInStructures.CASTLE_RUIN,
             castleRuinBiomes,
             TerrainAdjustment.BEARD_THIN,
             BuiltInStructurePools.CASTLE_RUINS
-        ) { chance(0.5) }
+        )
         surfaceStructure(
             BuiltInStructures.DESERT_HOUSE,
             desertHouseBiomes,
             TerrainAdjustment.BEARD_THIN,
             BuiltInStructurePools.DESERT_HOUSES
-        ) { chance(0.7) }
+        )
         surfaceStructure(
             BuiltInStructures.FORGE,
             forgeBiomes,
             TerrainAdjustment.BEARD_THIN,
             BuiltInStructurePools.FORGES
-        ) { chance(0.65) }
+        )
         surfaceStructure(
             BuiltInStructures.PLAYER_HOUSE,
             playerHouseBiomes,
             TerrainAdjustment.BEARD_THIN,
             BuiltInStructurePools.PLAYER_HOUSES
-        ) { chance(0.65) }
+        )
         surfaceStructure(
             BuiltInStructures.SPAWNER_DUNGEON,
             spawnerDungeonBiomes,
             TerrainAdjustment.NONE,
             BuiltInStructurePools.SPAWNER_DUNGEONS
         ) {
-            chance(0.7)
             startHeight(StructureHeightProvider.surfaceBetween(VerticalAnchor.absolute(0), VerticalAnchor.absolute(75)))
             individualTerrainAdjustment()
             ignoreWaterLogging()
@@ -91,14 +90,13 @@ object ModStructures : RegistryDataProvider<Structure> {
             towerRuinBiomes,
             TerrainAdjustment.BEARD_THIN,
             BuiltInStructurePools.TOWER_RUINS
-        ) { chance(0.7) }
+        )
         surfaceStructure(
             BuiltInStructures.WITCH_HUT,
             witchHutBiomes,
             TerrainAdjustment.BEARD_THIN,
             BuiltInStructurePools.WITCH_HUTS
         ) {
-            chance(0.85)
             margin(3)
             addSpawnOverride(
                 MobCategory.MONSTER,
@@ -120,7 +118,7 @@ object ModStructures : RegistryDataProvider<Structure> {
             bigTreeBiomes,
             TerrainAdjustment.BEARD_THIN,
             BuiltInStructurePools.BIG_TREES
-        ) { chance(0.6) }
+        )
 
         undergroundStructure(
             BuiltInStructures.SPAWNER_ROOM,
@@ -128,7 +126,6 @@ object ModStructures : RegistryDataProvider<Structure> {
             TerrainAdjustment.NONE,
             BuiltInStructurePools.SPAWNER_ROOMS
         ) {
-            chance(0.9)
             startHeight(StructureHeightProvider.spawnerRoom(VerticalAnchor.absolute(0)))
             ignoreWaterLogging()
         }
@@ -173,7 +170,7 @@ object ModStructures : RegistryDataProvider<Structure> {
         biomeHolderSet: HolderSet<Biome>,
         terrainAdjustment: TerrainAdjustment,
         startPool: StartPoolKeySet,
-        init: ValhelsiaStructureBuilder.() -> Unit
+        init: ValhelsiaStructureBuilder.() -> Unit = {}
     ) = structure(key, biomeHolderSet, GenerationStep.Decoration.FLUID_SPRINGS, terrainAdjustment, startPool, init)
 
     private fun BootstrapContext<Structure>.undergroundStructure(

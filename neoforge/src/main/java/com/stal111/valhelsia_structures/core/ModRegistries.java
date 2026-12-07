@@ -23,7 +23,6 @@ public class ModRegistries extends RegistryCollector {
         this.addHelper(Registries.RECIPE_SERIALIZER, ModRecipes.class);
         this.addHelper(Registries.STRUCTURE_TYPE, ModStructureTypes.class);
         this.addHelper(Registries.STRUCTURE_POOL_ELEMENT, ModStructurePoolElementTypes.class);
-        this.addHelper(Registries.STRUCTURE_PLACEMENT, ModStructurePlacementTypes.class);
         this.addHelper(Registries.STRUCTURE_PROCESSOR, ModStructureProcessors.class);
         this.addHelper(Registries.SOUND_EVENT, ModSoundEvents.class);
         this.addHelper(Registries.CREATIVE_MODE_TAB, ModCreativeModeTabs.class);

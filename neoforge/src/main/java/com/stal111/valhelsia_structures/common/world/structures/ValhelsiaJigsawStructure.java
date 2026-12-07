@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -84,7 +83,6 @@ public class ValhelsiaJigsawStructure extends Structure {
         ChunkPos chunkPos = context.chunkPos();
         BlockPos pos = chunkPos.getWorldPosition();
         ChunkGenerator generator = context.chunkGenerator();
-        WorldgenRandom random = context.random();
 
         // Check if the surface is flat
         if (this.step() == GenerationStep.Decoration.FLUID_SPRINGS && !StructureUtils.isSurfaceFlat(context, 15, this.settings.flatnessDelta())) {
@@ -103,8 +101,7 @@ public class ValhelsiaJigsawStructure extends Structure {
             }
         }
 
-        // Check the spawn chance
-        return random.nextDouble() < this.getStructureSettings().spawnChance();
+        return true;
     }
 
 

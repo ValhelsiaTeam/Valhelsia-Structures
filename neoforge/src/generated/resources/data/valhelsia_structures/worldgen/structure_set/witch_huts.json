@@ -1,7 +1,7 @@
 {
   "placement": {
-    "type": "valhelsia_structures:valhelsia_random_spread",
-    "exclusion_zones": [],
+    "type": "minecraft:random_spread",
+    "frequency": 0.85,
     "salt": 70882951,
     "separation": 6,
     "spacing": 23

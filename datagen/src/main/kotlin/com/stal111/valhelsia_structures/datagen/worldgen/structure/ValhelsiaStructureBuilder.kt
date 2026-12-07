@@ -58,10 +58,6 @@ class ValhelsiaStructureBuilder(
         structureSettings.enableIndividualTerrainAdjustment(true)
     }
 
-    fun chance(spawnChance: Double) = apply {
-        structureSettings.setSpawnChance(spawnChance)
-    }
-
     fun margin(customMargin: Int) = apply {
         structureSettings.setCustomMargin(customMargin)
     }
