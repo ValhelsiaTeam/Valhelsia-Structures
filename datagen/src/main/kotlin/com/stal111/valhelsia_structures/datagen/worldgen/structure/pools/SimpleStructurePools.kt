@@ -2,34 +2,32 @@ package com.stal111.valhelsia_structures.datagen.worldgen.structure.pools
 
 import com.stal111.valhelsia_structures.common.builtin.BuiltInProcessorLists
 import com.stal111.valhelsia_structures.common.builtin.BuiltInStructurePools
-import com.stal111.valhelsia_structures.utils.TemplatePoolHelper
-import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList
 import net.valhelsia.dataforge.RegistryDataProvider
 
 object SimpleStructurePools : RegistryDataProvider<StructureTemplatePool> {
 
-    val HELPER = TemplatePoolHelper.INSTANCE
-
-    override fun bootstrap(context: BootstrapContext<StructureTemplatePool>) {
-        context.lookup<StructureProcessorList>(Registries.PROCESSOR_LIST)
-
-        BuiltInStructurePools.CASTLES.create(HELPER, context) { it.element("castle") }
-        BuiltInStructurePools.CASTLE_RUINS.create(HELPER, context, "ruins") { it.element("castle_ruin") }
-        BuiltInStructurePools.FORGES.create(HELPER, context, "forge") { it.element("forge_1").element("forge_2") }
-        BuiltInStructurePools.TOWER_RUINS.create(HELPER, context, "ruins") {
-            it.element("tower_ruin_1").element("tower_ruin_2").element("tower_ruin_3")
+    override fun bootstrap(context: BootstrapContext<StructureTemplatePool>) = context.templatePools {
+        pool(BuiltInStructurePools.CASTLES) { element("castle") }
+        pool(BuiltInStructurePools.CASTLE_RUINS, folder = "ruins") { element("castle_ruin") }
+        pool(BuiltInStructurePools.FORGES, folder = "forge") {
+            elements("forge_1", "forge_2")
         }
-        BuiltInStructurePools.SPAWNER_ROOMS.create(HELPER, context, "spawner_room") {
-            it.element("spawner_room_1").element("spawner_room_2").processors(BuiltInProcessorLists.SPAWNER_ROOM)
+        pool(BuiltInStructurePools.TOWER_RUINS, folder = "ruins") {
+            elements("tower_ruin_1", "tower_ruin_2", "tower_ruin_3")
         }
-        BuiltInStructurePools.DEEP_SPAWNER_ROOMS.create(HELPER, context, "deep_spawner_room") {
-            it.element("deep_spawner_room_1").processors(BuiltInProcessorLists.DEEP_SPAWNER_ROOM)
+        pool(BuiltInStructurePools.SPAWNER_ROOMS, folder = "spawner_room") {
+            elements("spawner_room_1", "spawner_room_2")
+            processors(BuiltInProcessorLists.SPAWNER_ROOM)
         }
-        BuiltInStructurePools.WITCH_HUTS.create(HELPER, context, "witch_hut") {
-            it.element("witch_hut_1").element("witch_hut_2").processors(BuiltInProcessorLists.WITCH_HUT)
+        pool(BuiltInStructurePools.DEEP_SPAWNER_ROOMS, folder = "deep_spawner_room") {
+            element("deep_spawner_room_1")
+            processors(BuiltInProcessorLists.DEEP_SPAWNER_ROOM)
+        }
+        pool(BuiltInStructurePools.WITCH_HUTS, folder = "witch_hut") {
+            elements("witch_hut_1", "witch_hut_2")
+            processors(BuiltInProcessorLists.WITCH_HUT)
         }
     }
 }

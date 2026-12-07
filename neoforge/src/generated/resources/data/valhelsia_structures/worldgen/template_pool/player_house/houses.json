@@ -2,25 +2,19 @@
   "elements": [
     {
       "element": {
-        "element": {
-          "element_type": "valhelsia_structures:valhelsia_single_pool_element",
-          "location": "valhelsia_structures:player_house/house_1",
-          "processors": "minecraft:empty",
-          "projection": "rigid"
-        },
-        "element_type": "valhelsia_structures:valhelsia_pool_element_wrapper"
+        "element_type": "valhelsia_structures:valhelsia_single_pool_element",
+        "location": "valhelsia_structures:player_house/house_1",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
       },
       "weight": 1
     },
     {
       "element": {
-        "element": {
-          "element_type": "valhelsia_structures:valhelsia_single_pool_element",
-          "location": "valhelsia_structures:player_house/house_2",
-          "processors": "minecraft:empty",
-          "projection": "rigid"
-        },
-        "element_type": "valhelsia_structures:valhelsia_pool_element_wrapper"
+        "element_type": "valhelsia_structures:valhelsia_single_pool_element",
+        "location": "valhelsia_structures:player_house/house_2",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
       },
       "weight": 1
     }

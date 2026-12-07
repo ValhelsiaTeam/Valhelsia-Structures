@@ -2,13 +2,10 @@
   "elements": [
     {
       "element": {
-        "element": {
-          "element_type": "valhelsia_structures:valhelsia_single_pool_element",
-          "location": "valhelsia_structures:mobs/spawners/skeleton",
-          "processors": "minecraft:empty",
-          "projection": "rigid"
-        },
-        "element_type": "valhelsia_structures:valhelsia_pool_element_wrapper"
+        "element_type": "valhelsia_structures:valhelsia_single_pool_element",
+        "location": "valhelsia_structures:mobs/spawners/skeleton",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
       },
       "weight": 1
     }

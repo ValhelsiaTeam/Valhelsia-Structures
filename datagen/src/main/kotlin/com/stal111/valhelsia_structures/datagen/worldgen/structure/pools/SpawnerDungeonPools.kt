@@ -2,7 +2,6 @@ package com.stal111.valhelsia_structures.datagen.worldgen.structure.pools
 
 import com.stal111.valhelsia_structures.common.builtin.BuiltInProcessorLists
 import com.stal111.valhelsia_structures.common.builtin.BuiltInStructurePools
-import com.stal111.valhelsia_structures.utils.TemplatePoolHelper
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.world.level.levelgen.structure.TerrainAdjustment
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool
@@ -10,65 +9,47 @@ import net.valhelsia.dataforge.RegistryDataProvider
 
 object SpawnerDungeonPools : RegistryDataProvider<StructureTemplatePool> {
 
-    val HELPER: TemplatePoolHelper = TemplatePoolHelper.INSTANCE
-
-    override fun bootstrap(context: BootstrapContext<StructureTemplatePool>) {
-        BuiltInStructurePools.SPAWNER_DUNGEONS.create(
-            HELPER,
-            context,
-            "spawner_dungeon/cave_entrance",
-            {
-                it.element("large").element("small_1").element("small_2").element("small_3")
-                    .processors(BuiltInProcessorLists.SPAWNER_DUNGEON)
-            },
-            TerrainAdjustment.BEARD_THIN
-        )
-        HELPER.create(
-            "spawner_dungeon/cave_entrance/large_bottom",
-            context,
-            "spawner_dungeon/cave_entrance"
-        ) { it.element("large_bottom").processors(BuiltInProcessorLists.SPAWNER_DUNGEON) }
-        HELPER.create(
-            "spawner_dungeon/cave_entrance/small_1_bottom",
-            context,
-            "spawner_dungeon/cave_entrance"
-        ) { it.element("small_1_bottom").processors(BuiltInProcessorLists.SPAWNER_DUNGEON) }
-        HELPER.create(
-            "spawner_dungeon/cave_entrance/small_2_bottom",
-            context,
-            "spawner_dungeon/cave_entrance"
-        ) { it.element("small_2_bottom").processors(BuiltInProcessorLists.SPAWNER_DUNGEON) }
-        HELPER.create(
-            "spawner_dungeon/cave_entrance/small_3_bottom",
-            context,
-            "spawner_dungeon/cave_entrance"
-        ) { it.element("small_3_bottom").processors(BuiltInProcessorLists.SPAWNER_DUNGEON) }
-        HELPER.create("spawner_dungeon/caves", context, "spawner_dungeon/cave") {
-            it.element("cave_1").element("cave_2").processors(BuiltInProcessorLists.SPAWNER_DUNGEON)
+    override fun bootstrap(context: BootstrapContext<StructureTemplatePool>) =
+        context.templatePools(defaultProcessors = BuiltInProcessorLists.SPAWNER_DUNGEON) {
+            pool(
+                BuiltInStructurePools.SPAWNER_DUNGEONS,
+                folder = "spawner_dungeon/cave_entrance",
+                terrainAdjustment = TerrainAdjustment.BEARD_THIN
+            ) {
+                elements("large", "small_1", "small_2", "small_3")
+            }
+            pool("spawner_dungeon/cave_entrance/large_bottom", folder = "spawner_dungeon/cave_entrance") {
+                element("large_bottom")
+            }
+            pool("spawner_dungeon/cave_entrance/small_1_bottom", folder = "spawner_dungeon/cave_entrance") {
+                element("small_1_bottom")
+            }
+            pool("spawner_dungeon/cave_entrance/small_2_bottom", folder = "spawner_dungeon/cave_entrance") {
+                element("small_2_bottom")
+            }
+            pool("spawner_dungeon/cave_entrance/small_3_bottom", folder = "spawner_dungeon/cave_entrance") {
+                element("small_3_bottom")
+            }
+            pool("spawner_dungeon/caves", folder = "spawner_dungeon/cave") {
+                elements("cave_1", "cave_2")
+            }
+            pool("spawner_dungeon/entrances", folder = "spawner_dungeon/entrance") {
+                elements("entrance_1", "entrance_2")
+            }
+            pool("spawner_dungeon/main_rooms", folder = "spawner_dungeon/main_room") {
+                elements("main_room_1", "main_room_2", "main_room_3")
+            }
+            pool("spawner_dungeon/side_rooms", folder = "spawner_dungeon/side_room") {
+                elements("side_room_1", "side_room_2", "side_room_3", "side_room_4")
+            }
+            pool("spawner_dungeon/spawner_rooms", folder = "spawner_dungeon/spawner_room") {
+                elements("zombie_spawner_room", "skeleton_spawner_room", "spider_spawner_room")
+            }
+            pool("spawner_dungeon/stairs", folder = "spawner_dungeon/stairs") {
+                elements("stairs_1", "stairs_2", "stairs_3", "stairs_4", "stairs_5", "stairs_6")
+            }
+            pool("spawner_dungeon/passages", folder = "spawner_dungeon/passage") {
+                elements("passage_1", "passage_2", "passage_3", "passage_4", "passage_5", "passage_6")
+            }
         }
-        HELPER.create("spawner_dungeon/entrances", context, "spawner_dungeon/entrance") {
-            it.element("entrance_1").element("entrance_2").processors(BuiltInProcessorLists.SPAWNER_DUNGEON)
-        }
-        HELPER.create("spawner_dungeon/main_rooms", context, "spawner_dungeon/main_room") {
-            it.element("main_room_1").element("main_room_2").element("main_room_3")
-                .processors(BuiltInProcessorLists.SPAWNER_DUNGEON)
-        }
-        HELPER.create("spawner_dungeon/side_rooms", context, "spawner_dungeon/side_room") {
-            it.element("side_room_1").element("side_room_2").element("side_room_3").element("side_room_4")
-                .processors(BuiltInProcessorLists.SPAWNER_DUNGEON)
-        }
-        HELPER.create("spawner_dungeon/spawner_rooms", context, "spawner_dungeon/spawner_room") {
-            it.element("zombie_spawner_room").element("skeleton_spawner_room").element("spider_spawner_room")
-                .processors(BuiltInProcessorLists.SPAWNER_DUNGEON)
-        }
-
-        HELPER.create("spawner_dungeon/stairs", context, "spawner_dungeon/stairs") {
-            it.element("stairs_1").element("stairs_2").element("stairs_3").element("stairs_4").element("stairs_5")
-                .element("stairs_6").processors(BuiltInProcessorLists.SPAWNER_DUNGEON)
-        }
-        HELPER.create("spawner_dungeon/passages", context, "spawner_dungeon/passage") {
-            it.element("passage_1").element("passage_2").element("passage_3").element("passage_4").element("passage_5")
-                .element("passage_6").processors(BuiltInProcessorLists.SPAWNER_DUNGEON)
-        }
-    }
 }
