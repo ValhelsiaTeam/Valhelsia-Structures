@@ -34,7 +34,7 @@ public class BeardifierMixin {
             at = @At(value = "INVOKE", target = "Ljava/util/List;add(Ljava/lang/Object;)Z", ordinal = 1))
     private static <E> E valhelsia_forStructuresInChunk(E e, @Local StructureStart start, @Local StructurePiece structurePiece) {
         if (start.getStructure() instanceof ValhelsiaJigsawStructure valhelsiaJigsawStructure && valhelsiaJigsawStructure.hasIndividualTerrainAdjustment()) {
-            if (e instanceof Beardifier.Rigid rigid && structurePiece instanceof PoolElementStructurePiece piece && piece.getElement() instanceof ValhelsiaPoolElementWrapper wrapper && wrapper.getTerrainAdjustment() != null) {
+            if (e instanceof Beardifier.Rigid rigid && structurePiece instanceof PoolElementStructurePiece piece && piece.getElement() instanceof ValhelsiaPoolElementWrapper wrapper) {
                 return (E) new Beardifier.Rigid(rigid.box(), wrapper.getTerrainAdjustment(), rigid.groundLevelDelta());
             }
         }

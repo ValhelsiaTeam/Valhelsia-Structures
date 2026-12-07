@@ -116,11 +116,16 @@ class TemplatePoolBuilder(
 
     fun build(): StructureTemplatePool {
         val processorHolder = processorLookup.getOrThrow(processors)
+        val useCustomSingleElement = processors != EMPTY_PROCESSOR_LIST
         val poolElements: List<MojangPair<Function<StructureTemplatePool.Projection, out StructurePoolElement>, Int>> =
             elements.map { (name, weight) ->
                 val id = ValhelsiaStructures.identifier(if (folder != null) "$folder/$name" else name)
                 val factory = Function<StructureTemplatePool.Projection, StructurePoolElement> { proj ->
-                    val single = ValhelsiaSinglePoolElement(Either.left(id), processorHolder, proj, Optional.empty())
+                    val single: StructurePoolElement = if (useCustomSingleElement) {
+                        ValhelsiaSinglePoolElement(Either.left(id), processorHolder, proj, Optional.empty())
+                    } else {
+                        StructurePoolElement.single(id.toString(), processorHolder).apply(proj)
+                    }
                     if (terrainAdjustment != null) ValhelsiaPoolElementWrapper(single, terrainAdjustment) else single
                 }
                 MojangPair.of(factory, weight)
