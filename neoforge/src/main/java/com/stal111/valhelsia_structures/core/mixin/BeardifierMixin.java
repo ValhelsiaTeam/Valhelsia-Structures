@@ -9,7 +9,6 @@ import net.minecraft.world.level.levelgen.Beardifier;
 import net.minecraft.world.level.levelgen.structure.*;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 /**
  * @author Valhelsia Team
@@ -29,16 +28,25 @@ public class BeardifierMixin {
         return original.call(structure);
     }
 
-    @ModifyArg(
+    @WrapOperation(
             method = "forStructuresInChunk",
-            at = @At(value = "INVOKE", target = "Ljava/util/List;add(Ljava/lang/Object;)Z", ordinal = 1))
-    private static <E> E valhelsia_forStructuresInChunk(E e, @Local StructureStart start, @Local StructurePiece structurePiece) {
-        if (start.getStructure() instanceof ValhelsiaJigsawStructure valhelsiaJigsawStructure && valhelsiaJigsawStructure.hasIndividualTerrainAdjustment()) {
-            if (e instanceof Beardifier.Rigid rigid && structurePiece instanceof PoolElementStructurePiece piece && piece.getElement() instanceof ValhelsiaPoolElementWrapper wrapper) {
-                return (E) new Beardifier.Rigid(rigid.box(), wrapper.getTerrainAdjustment(), rigid.groundLevelDelta());
-            }
+            at = @At(
+                    value = "NEW",
+                    target = "(Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Lnet/minecraft/world/level/levelgen/structure/TerrainAdjustment;I)Lnet/minecraft/world/level/levelgen/Beardifier$Rigid;"))
+    private static Beardifier.Rigid valhelsia_overrideTerrainAdjustment(
+            BoundingBox box,
+            TerrainAdjustment terrainAdjustment,
+            int groundLevelDelta,
+            Operation<Beardifier.Rigid> original,
+            @Local StructureStart start,
+            @Local StructurePiece structurePiece) {
+        if (start.getStructure() instanceof ValhelsiaJigsawStructure valhelsiaJigsawStructure
+                && valhelsiaJigsawStructure.hasIndividualTerrainAdjustment()
+                && structurePiece instanceof PoolElementStructurePiece piece
+                && piece.getElement() instanceof ValhelsiaPoolElementWrapper wrapper) {
+            terrainAdjustment = wrapper.getTerrainAdjustment();
         }
 
-        return e;
+        return original.call(box, terrainAdjustment, groundLevelDelta);
     }
 }
