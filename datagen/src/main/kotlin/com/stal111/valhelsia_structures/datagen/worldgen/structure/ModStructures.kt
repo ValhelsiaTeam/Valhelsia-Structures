@@ -171,7 +171,10 @@ object ModStructures : RegistryDataProvider<Structure> {
         terrainAdjustment: TerrainAdjustment,
         startPool: ResourceKey<StructureTemplatePool>,
         init: ValhelsiaStructureBuilder.() -> Unit = {}
-    ) = structure(key, biomeHolderSet, GenerationStep.Decoration.FLUID_SPRINGS, terrainAdjustment, startPool, init)
+    ) = structure(key, biomeHolderSet, GenerationStep.Decoration.FLUID_SPRINGS, terrainAdjustment, startPool) {
+        flatnessDelta(4)
+        init()
+    }
 
     private fun BootstrapContext<Structure>.undergroundStructure(
         key: ResourceKey<Structure>,

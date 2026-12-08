@@ -91,7 +91,7 @@ public class ValhelsiaJigsawStructure extends Structure {
         ChunkGenerator generator = context.chunkGenerator();
 
         // Check if the surface is flat
-        if (this.step() == GenerationStep.Decoration.FLUID_SPRINGS && !StructureUtils.isSurfaceFlat(context, 15, this.settings.flatnessDelta())) {
+        if (this.settings.flatnessDelta().isPresent() && !StructureUtils.isSurfaceFlat(context, 15, this.settings.flatnessDelta().get())) {
             return false;
         }
 

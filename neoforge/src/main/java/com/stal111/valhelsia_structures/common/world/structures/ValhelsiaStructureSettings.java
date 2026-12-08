@@ -16,12 +16,12 @@ public record ValhelsiaStructureSettings(
         Optional<Integer> customMargin,
         boolean individualTerrainAdjustment,
         LiquidSettings liquidSettings,
-        int flatnessDelta) {
+        Optional<Integer> flatnessDelta) {
 
     public static final MapCodec<ValhelsiaStructureSettings> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("custom_margin").forGetter(ValhelsiaStructureSettings::customMargin),
             Codec.BOOL.optionalFieldOf("individual_terrain_adjustment", false).forGetter(ValhelsiaStructureSettings::individualTerrainAdjustment),
             LiquidSettings.CODEC.optionalFieldOf("liquid_settings", LiquidSettings.APPLY_WATERLOGGING).forGetter(ValhelsiaStructureSettings::liquidSettings),
-            ExtraCodecs.intRange(0, 64).optionalFieldOf("flatness_delta", 4).forGetter(ValhelsiaStructureSettings::flatnessDelta)
+            ExtraCodecs.intRange(0, 64).optionalFieldOf("flatness_delta").forGetter(ValhelsiaStructureSettings::flatnessDelta)
     ).apply(instance, ValhelsiaStructureSettings::new));
 }

@@ -38,7 +38,7 @@ class ValhelsiaStructureBuilder(
     private var customMargin: Int? = null
     private var individualTerrainAdjustment: Boolean = false
     private var liquidSettings: LiquidSettings = LiquidSettings.APPLY_WATERLOGGING
-    private var flatnessDelta: Int = 4
+    private var flatnessDelta: Int? = null
 
     fun addSpawnOverride(category: MobCategory, override: StructureSpawnOverride) = apply {
         spawnOverrides[category] = override
@@ -70,7 +70,7 @@ class ValhelsiaStructureBuilder(
         this.liquidSettings = LiquidSettings.IGNORE_WATERLOGGING
     }
 
-    fun flatnessDelta(flatnessDelta: Int) = apply {
+    fun flatnessDelta(flatnessDelta: Int?) = apply {
         this.flatnessDelta = flatnessDelta
     }
 
@@ -78,7 +78,7 @@ class ValhelsiaStructureBuilder(
         val settings = Structure.StructureSettings(biomeHolderSet, spawnOverrides, step, terrainAdjustment)
         return ValhelsiaJigsawStructure(
             settings,
-            ValhelsiaStructureSettings(Optional.ofNullable(customMargin), individualTerrainAdjustment, liquidSettings, flatnessDelta),
+            ValhelsiaStructureSettings(Optional.ofNullable(customMargin), individualTerrainAdjustment, liquidSettings, Optional.ofNullable(flatnessDelta)),
             context.lookup(Registries.TEMPLATE_POOL).getOrThrow(startPool),
             maxDepth,
             heightProvider,
