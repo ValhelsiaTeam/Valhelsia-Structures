@@ -17,6 +17,7 @@ import net.minecraft.world.level.levelgen.structure.TerrainAdjustment
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings
+import java.util.Optional
 
 @DslMarker
 annotation class ValhelsiaJigsawStructureDsl
@@ -34,7 +35,7 @@ class ValhelsiaStructureBuilder(
     private var projectStartToHeightmap: Heightmap.Types? = Heightmap.Types.WORLD_SURFACE_WG
     private var heightProvider: StructureHeightProvider? = null
     private var maxDistanceFromCenter: JigsawStructure.MaxDistance = JigsawStructure.MaxDistance(80)
-    private var customMargin: Int = 12
+    private var customMargin: Int? = null
     private var individualTerrainAdjustment: Boolean = false
     private var liquidSettings: LiquidSettings = LiquidSettings.APPLY_WATERLOGGING
     private var flatnessDelta: Int = 4
@@ -77,7 +78,7 @@ class ValhelsiaStructureBuilder(
         val settings = Structure.StructureSettings(biomeHolderSet, spawnOverrides, step, terrainAdjustment)
         return ValhelsiaJigsawStructure(
             settings,
-            ValhelsiaStructureSettings(customMargin, individualTerrainAdjustment, liquidSettings, flatnessDelta),
+            ValhelsiaStructureSettings(Optional.ofNullable(customMargin), individualTerrainAdjustment, liquidSettings, flatnessDelta),
             context.lookup(Registries.TEMPLATE_POOL).getOrThrow(startPool),
             maxDepth,
             heightProvider,

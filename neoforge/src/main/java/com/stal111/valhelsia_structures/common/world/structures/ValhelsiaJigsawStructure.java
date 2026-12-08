@@ -18,6 +18,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
 import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
@@ -73,12 +74,15 @@ public class ValhelsiaJigsawStructure extends Structure {
 
     private static Function<ValhelsiaJigsawStructure, DataResult<ValhelsiaJigsawStructure>> verifyRange() {
         return (structure) -> {
-            int i = switch (structure.terrainAdaptation()) {
-                case NONE -> 0;
-                case BURY, BEARD_THIN, BEARD_BOX, ENCAPSULATE -> 12;
-            };
-            return structure.maxDistanceFromCenter.horizontal() + i > 128 ? DataResult.error(() -> "Structure size including terrain adaptation must not exceed 128") : DataResult.success(structure);
+            int margin = structure.boundingBoxMargin();
+            return structure.maxDistanceFromCenter.horizontal() + margin > 128 ? DataResult.error(() -> "Structure size including terrain adaptation must not exceed 128") : DataResult.success(structure);
         };
+    }
+
+    private int boundingBoxMargin() {
+        return this.settings.customMargin().orElseGet(() ->
+                this.terrainAdaptation() != TerrainAdjustment.NONE || this.hasIndividualTerrainAdjustment() ? 12 : 0
+        );
     }
 
     private boolean canGenerate(Structure.GenerationContext context) {
@@ -156,7 +160,8 @@ public class ValhelsiaJigsawStructure extends Structure {
     @Nonnull
     @Override
     public BoundingBox adjustBoundingBox(@Nonnull BoundingBox boundingBox) {
-        return boundingBox.inflatedBy(this.settings.customMargin());
+        int margin = this.boundingBoxMargin();
+        return margin > 0 ? boundingBox.inflatedBy(margin) : boundingBox;
     }
 
     public boolean hasIndividualTerrainAdjustment() {
