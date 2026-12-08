@@ -15,9 +15,6 @@
       "absolute": 0
     }
   },
-  "start_pool": {
-    "default": "valhelsia_structures:spawner_dungeon/cave_entrances",
-    "furnished": "valhelsia_structures:furnished/spawner_dungeon/cave_entrances"
-  },
+  "start_pool": "valhelsia_structures:spawner_dungeon/cave_entrances",
   "step": "fluid_springs"
 }

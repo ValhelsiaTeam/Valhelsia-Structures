@@ -6,7 +6,6 @@ import com.stal111.valhelsia_structures.common.builtin.BuiltInStructurePools
 import com.stal111.valhelsia_structures.common.world.structures.pools.ValhelsiaPoolElementWrapper
 import com.stal111.valhelsia_structures.common.world.structures.pools.ValhelsiaSinglePoolElement
 import com.stal111.valhelsia_structures.core.ValhelsiaStructures
-import com.stal111.valhelsia_structures.utils.StartPoolKeySet
 import net.minecraft.core.HolderGetter
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
@@ -62,22 +61,6 @@ class TemplatePoolScope(
         block: TemplatePoolBuilder.() -> Unit
     ) {
         pool(BuiltInStructurePools.HELPER.createKey(name), folder, terrainAdjustment, block)
-    }
-
-    fun pool(
-        keySet: StartPoolKeySet,
-        folder: String? = defaultFolder,
-        terrainAdjustment: TerrainAdjustment? = null,
-        block: TemplatePoolBuilder.() -> Unit
-    ) {
-        keySet.forEachKey { key, furnished ->
-            val resolvedFolder = when {
-                furnished && folder != null -> "${StartPoolKeySet.FURNISHED_PREFIX}/$folder"
-                furnished -> StartPoolKeySet.FURNISHED_PREFIX
-                else -> folder
-            }
-            pool(key, resolvedFolder, terrainAdjustment, block)
-        }
     }
 }
 

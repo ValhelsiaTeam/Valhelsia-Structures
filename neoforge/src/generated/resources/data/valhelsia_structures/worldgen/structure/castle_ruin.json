@@ -5,9 +5,7 @@
   "project_start_to_heightmap": "WORLD_SURFACE_WG",
   "size": 7,
   "spawn_overrides": {},
-  "start_pool": {
-    "default": "valhelsia_structures:castle_ruins"
-  },
+  "start_pool": "valhelsia_structures:castle_ruins",
   "step": "fluid_springs",
   "terrain_adaptation": "beard_thin"
 }

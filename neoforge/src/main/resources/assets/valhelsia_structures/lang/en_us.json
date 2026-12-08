@@ -201,5 +201,8 @@
 
 
     "filled_map.valhelsia_structures.spawner_dungeon": "Spawner Dungeon Explorer Map",
-    "filled_map.valhelsia_structures.castle": "Castle Explorer Map"
+    "filled_map.valhelsia_structures.castle": "Castle Explorer Map",
+
+    "pack.valhelsia_structures.furnished.title": "Valhelsia Structures - Furnished",
+    "pack.valhelsia_structures.furnished.description": "Adds Valhelsia Furniture to Valhelsia Structures"
 }

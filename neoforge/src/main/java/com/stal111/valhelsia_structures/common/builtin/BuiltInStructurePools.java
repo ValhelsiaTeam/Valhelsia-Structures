@@ -1,23 +1,23 @@
 package com.stal111.valhelsia_structures.common.builtin;
 
-import com.stal111.valhelsia_structures.utils.StartPoolKeySet;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 
 public class BuiltInStructurePools {
 
     public static final ResourceKeyHelper<StructureTemplatePool> HELPER = ResourceKeyHelper.create(Registries.TEMPLATE_POOL);
 
-    public static final StartPoolKeySet CASTLES = StartPoolKeySet.withFurnishedVariant(HELPER, "castles");
-    public static final StartPoolKeySet CASTLE_RUINS = StartPoolKeySet.simple(HELPER, "castle_ruins");
-    public static final StartPoolKeySet FORGES = StartPoolKeySet.withFurnishedVariant(HELPER, "forges");
-    public static final StartPoolKeySet TOWER_RUINS = StartPoolKeySet.simple(HELPER, "tower_ruins");
-    public static final StartPoolKeySet SPAWNER_ROOMS = StartPoolKeySet.simple(HELPER, "spawner_rooms");
-    public static final StartPoolKeySet DEEP_SPAWNER_ROOMS = StartPoolKeySet.simple(HELPER, "deep_spawner_rooms");
-    public static final StartPoolKeySet WITCH_HUTS = StartPoolKeySet.withFurnishedVariant(HELPER, "witch_huts");
-    public static final StartPoolKeySet BIG_TREES = StartPoolKeySet.withFurnishedVariant(HELPER, "big_trees");
-    public static final StartPoolKeySet DESERT_HOUSES = StartPoolKeySet.withFurnishedVariant(HELPER, "desert_house/houses");
-    public static final StartPoolKeySet PLAYER_HOUSES = StartPoolKeySet.withFurnishedVariant(HELPER, "player_house/houses");
-    public static final StartPoolKeySet SPAWNER_DUNGEONS = StartPoolKeySet.withFurnishedVariant(HELPER, "spawner_dungeon/cave_entrances");
+    public static final ResourceKey<StructureTemplatePool> CASTLES = HELPER.createKey("castles");
+    public static final ResourceKey<StructureTemplatePool> CASTLE_RUINS = HELPER.createKey("castle_ruins");
+    public static final ResourceKey<StructureTemplatePool> FORGES = HELPER.createKey("forges");
+    public static final ResourceKey<StructureTemplatePool> TOWER_RUINS = HELPER.createKey("tower_ruins");
+    public static final ResourceKey<StructureTemplatePool> SPAWNER_ROOMS = HELPER.createKey("spawner_rooms");
+    public static final ResourceKey<StructureTemplatePool> DEEP_SPAWNER_ROOMS = HELPER.createKey("deep_spawner_rooms");
+    public static final ResourceKey<StructureTemplatePool> WITCH_HUTS = HELPER.createKey("witch_huts");
+    public static final ResourceKey<StructureTemplatePool> BIG_TREES = HELPER.createKey("big_trees");
+    public static final ResourceKey<StructureTemplatePool> DESERT_HOUSES = HELPER.createKey("desert_house/houses");
+    public static final ResourceKey<StructureTemplatePool> PLAYER_HOUSES = HELPER.createKey("player_house/houses");
+    public static final ResourceKey<StructureTemplatePool> SPAWNER_DUNGEONS = HELPER.createKey("spawner_dungeon/cave_entrances");
 
 }

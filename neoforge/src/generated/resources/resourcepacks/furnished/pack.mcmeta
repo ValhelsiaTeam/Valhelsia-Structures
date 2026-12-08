@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "description": {
+      "translate": "pack.valhelsia_structures.furnished.description"
+    },
+    "max_format": 121,
+    "min_format": 121
+  }
+}

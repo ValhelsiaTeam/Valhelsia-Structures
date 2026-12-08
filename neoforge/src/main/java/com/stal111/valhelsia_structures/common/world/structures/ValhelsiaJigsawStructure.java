@@ -8,6 +8,7 @@ import com.stal111.valhelsia_structures.common.world.structures.height.Structure
 import com.stal111.valhelsia_structures.core.init.world.ModStructureTypes;
 import com.stal111.valhelsia_structures.utils.StructureUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.state.BlockState;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
+import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import org.jetbrains.annotations.Nullable;
@@ -40,17 +42,17 @@ public class ValhelsiaJigsawStructure extends Structure {
     public static final MapCodec<ValhelsiaJigsawStructure> CODEC = RecordCodecBuilder.<ValhelsiaJigsawStructure>mapCodec(instance -> instance.group(
             settingsCodec(instance),
             ValhelsiaStructureSettings.CODEC.forGetter(structure -> structure.settings),
-            StartPoolDecider.CODEC.fieldOf("start_pool").forGetter(structure -> structure.startPoolDecider),
+            StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(structure -> structure.startPool),
             Codec.intRange(0, 7).fieldOf("size").forGetter(structure -> structure.maxDepth),
             StructureHeightProvider.CODEC.optionalFieldOf("start_height").forGetter(structure -> Optional.ofNullable(structure.startHeight)),
             Heightmap.Types.CODEC.optionalFieldOf("project_start_to_heightmap").forGetter(structure -> Optional.ofNullable(structure.projectStartToHeightmap)),
             JigsawStructure.MaxDistance.CODEC.fieldOf("max_distance_from_center").forGetter(structure -> structure.maxDistanceFromCenter)
-    ).apply(instance, (structureSettings, valhelsiaStructureSettings, startPoolDecider, integer, structureHeightProvider, types, integer2) -> {
-        return new ValhelsiaJigsawStructure(structureSettings, valhelsiaStructureSettings, startPoolDecider, integer, structureHeightProvider.orElse(null), types.orElse(null), integer2);
+    ).apply(instance, (structureSettings, valhelsiaStructureSettings, startPool, integer, structureHeightProvider, types, integer2) -> {
+        return new ValhelsiaJigsawStructure(structureSettings, valhelsiaStructureSettings, startPool, integer, structureHeightProvider.orElse(null), types.orElse(null), integer2);
     })).flatXmap(verifyRange(), verifyRange());
 
     private final ValhelsiaStructureSettings settings;
-    private final StartPoolDecider startPoolDecider;
+    private final Holder<StructureTemplatePool> startPool;
 
     private final int maxDepth;
     @Nullable
@@ -59,10 +61,10 @@ public class ValhelsiaJigsawStructure extends Structure {
     private final Heightmap.Types projectStartToHeightmap;
     private final JigsawStructure.MaxDistance maxDistanceFromCenter;
 
-    public ValhelsiaJigsawStructure(StructureSettings settings, ValhelsiaStructureSettings valhelsiaStructureSettings, StartPoolDecider startPoolDecider, int maxDepth, @Nullable StructureHeightProvider startHeight, @Nullable Heightmap.Types projectStartToHeightmap, JigsawStructure.MaxDistance maxDistanceFromCenter) {
+    public ValhelsiaJigsawStructure(StructureSettings settings, ValhelsiaStructureSettings valhelsiaStructureSettings, Holder<StructureTemplatePool> startPool, int maxDepth, @Nullable StructureHeightProvider startHeight, @Nullable Heightmap.Types projectStartToHeightmap, JigsawStructure.MaxDistance maxDistanceFromCenter) {
         super(settings);
         this.settings = valhelsiaStructureSettings;
-        this.startPoolDecider = startPoolDecider;
+        this.startPool = startPool;
         this.maxDepth = maxDepth;
         this.startHeight = startHeight;
         this.projectStartToHeightmap = projectStartToHeightmap;
@@ -128,7 +130,7 @@ public class ValhelsiaJigsawStructure extends Structure {
 
         return JigsawPlacement.addPieces(
                 context,
-                this.startPoolDecider.decide(),
+                this.startPool,
                 Optional.empty(),
                 this.maxDepth,
                 pos.atY(y.getAsInt()),

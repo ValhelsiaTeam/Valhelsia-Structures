@@ -5,10 +5,7 @@
   "project_start_to_heightmap": "WORLD_SURFACE_WG",
   "size": 7,
   "spawn_overrides": {},
-  "start_pool": {
-    "default": "valhelsia_structures:player_house/houses",
-    "furnished": "valhelsia_structures:furnished/player_house/houses"
-  },
+  "start_pool": "valhelsia_structures:player_house/houses",
   "step": "fluid_springs",
   "terrain_adaptation": "beard_thin"
 }

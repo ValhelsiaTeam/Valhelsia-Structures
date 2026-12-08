@@ -5,10 +5,7 @@
   "project_start_to_heightmap": "WORLD_SURFACE_WG",
   "size": 7,
   "spawn_overrides": {},
-  "start_pool": {
-    "default": "valhelsia_structures:forges",
-    "furnished": "valhelsia_structures:furnished/forges"
-  },
+  "start_pool": "valhelsia_structures:forges",
   "step": "fluid_springs",
   "terrain_adaptation": "beard_thin"
 }

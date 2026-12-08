@@ -27,10 +27,7 @@
       ]
     }
   },
-  "start_pool": {
-    "default": "valhelsia_structures:witch_huts",
-    "furnished": "valhelsia_structures:furnished/witch_huts"
-  },
+  "start_pool": "valhelsia_structures:witch_huts",
   "step": "fluid_springs",
   "terrain_adaptation": "beard_thin"
 }

@@ -4,7 +4,6 @@ import com.stal111.valhelsia_structures.common.builtin.BuiltInStructurePools
 import com.stal111.valhelsia_structures.common.builtin.BuiltInStructures
 import com.stal111.valhelsia_structures.common.world.structures.height.StructureHeightProvider
 import com.stal111.valhelsia_structures.utils.ModTags
-import com.stal111.valhelsia_structures.utils.StartPoolKeySet
 import net.minecraft.core.HolderGetter
 import net.minecraft.core.HolderSet
 import net.minecraft.core.registries.Registries
@@ -22,6 +21,7 @@ import net.minecraft.world.level.levelgen.VerticalAnchor
 import net.minecraft.world.level.levelgen.structure.Structure
 import net.minecraft.world.level.levelgen.structure.StructureSpawnOverride
 import net.minecraft.world.level.levelgen.structure.TerrainAdjustment
+import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool
 import net.neoforged.neoforge.registries.holdersets.AndHolderSet
 import net.valhelsia.dataforge.RegistryDataProvider
 
@@ -150,7 +150,7 @@ object ModStructures : RegistryDataProvider<Structure> {
         biomeHolderSet: HolderSet<Biome>,
         step: GenerationStep.Decoration,
         terrainAdjustment: TerrainAdjustment,
-        startPool: StartPoolKeySet,
+        startPool: ResourceKey<StructureTemplatePool>,
         init: ValhelsiaStructureBuilder.() -> Unit
     ) {
         this.register(
@@ -169,7 +169,7 @@ object ModStructures : RegistryDataProvider<Structure> {
         key: ResourceKey<Structure>,
         biomeHolderSet: HolderSet<Biome>,
         terrainAdjustment: TerrainAdjustment,
-        startPool: StartPoolKeySet,
+        startPool: ResourceKey<StructureTemplatePool>,
         init: ValhelsiaStructureBuilder.() -> Unit = {}
     ) = structure(key, biomeHolderSet, GenerationStep.Decoration.FLUID_SPRINGS, terrainAdjustment, startPool, init)
 
@@ -177,7 +177,7 @@ object ModStructures : RegistryDataProvider<Structure> {
         key: ResourceKey<Structure>,
         biomeHolderSet: HolderSet<Biome>,
         terrainAdjustment: TerrainAdjustment,
-        startPool: StartPoolKeySet,
+        startPool: ResourceKey<StructureTemplatePool>,
         init: ValhelsiaStructureBuilder.() -> Unit
     ) = structure(
         key,

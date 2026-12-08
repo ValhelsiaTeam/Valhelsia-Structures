@@ -16,8 +16,6 @@
       }
     }
   },
-  "start_pool": {
-    "default": "valhelsia_structures:deep_spawner_rooms"
-  },
+  "start_pool": "valhelsia_structures:deep_spawner_rooms",
   "step": "underground_structures"
 }
