@@ -149,10 +149,6 @@ public class ValhelsiaJigsawStructure extends Structure {
         return ModStructureTypes.VALHELSIA_JIGSAW_STRUCTURE.get();
     }
 
-    public ValhelsiaStructureSettings getStructureSettings() {
-        return this.settings;
-    }
-
     public boolean canGenerateOnWater() {
         return this.step() == GenerationStep.Decoration.UNDERGROUND_STRUCTURES;
     }

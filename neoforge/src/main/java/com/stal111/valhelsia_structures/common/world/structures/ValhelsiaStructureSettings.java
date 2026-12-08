@@ -22,37 +22,4 @@ public record ValhelsiaStructureSettings(
             LiquidSettings.CODEC.optionalFieldOf("liquid_settings", LiquidSettings.APPLY_WATERLOGGING).forGetter(ValhelsiaStructureSettings::liquidSettings),
             ExtraCodecs.intRange(0, 64).optionalFieldOf("flatness_delta", 4).forGetter(ValhelsiaStructureSettings::flatnessDelta)
     ).apply(instance, ValhelsiaStructureSettings::new));
-
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    public static final class Builder {
-
-        private int customMargin = 12;
-        private boolean individualTerrainAdjustment = false;
-        private LiquidSettings liquidSettings = LiquidSettings.APPLY_WATERLOGGING;
-        private int flatnessDelta = 4;
-
-        private Builder() {}
-
-        public Builder setCustomMargin(int customMargin) {
-            this.customMargin = customMargin;
-            return this;
-        }
-
-        public Builder enableIndividualTerrainAdjustment(boolean individualTerrainAdjustment) {
-            this.individualTerrainAdjustment = individualTerrainAdjustment;
-            return this;
-        }
-
-        public Builder setLiquidSettings(LiquidSettings liquidSettings) {
-            this.liquidSettings = liquidSettings;
-            return this;
-        }
-
-        public ValhelsiaStructureSettings build() {
-            return new ValhelsiaStructureSettings(this.customMargin, this.individualTerrainAdjustment, this.liquidSettings, this.flatnessDelta);
-        }
-    }
 }
