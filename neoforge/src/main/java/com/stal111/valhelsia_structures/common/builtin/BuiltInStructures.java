@@ -1,12 +1,14 @@
 package com.stal111.valhelsia_structures.common.builtin;
 
+import com.stal111.valhelsia_structures.core.ValhelsiaStructures;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.valhelsia.valhelsia_core.api.common.util.ResourceKeyHelper;
 
 public class BuiltInStructures {
 
-    public static final ResourceKeyHelper<Structure> HELPER = ResourceKeyHelper.create(Registries.STRUCTURE);
+    public static final ResourceKeyHelper<Structure> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.createKeyHelper(Registries.STRUCTURE);
 
     public static final ResourceKey<Structure> CASTLE = HELPER.createKey("castle");
     public static final ResourceKey<Structure> CASTLE_RUIN = HELPER.createKey("castle_ruin");

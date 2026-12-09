@@ -1,12 +1,14 @@
 package com.stal111.valhelsia_structures.common.builtin;
 
+import com.stal111.valhelsia_structures.core.ValhelsiaStructures;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+import net.valhelsia.valhelsia_core.api.common.util.ResourceKeyHelper;
 
 public class BuiltInStructurePools {
 
-    public static final ResourceKeyHelper<StructureTemplatePool> HELPER = ResourceKeyHelper.create(Registries.TEMPLATE_POOL);
+    public static final ResourceKeyHelper<StructureTemplatePool> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.createKeyHelper(Registries.TEMPLATE_POOL);
 
     public static final ResourceKey<StructureTemplatePool> CASTLES = HELPER.createKey("castles");
     public static final ResourceKey<StructureTemplatePool> CASTLE_RUINS = HELPER.createKey("castle_ruins");
