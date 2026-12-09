@@ -36,6 +36,10 @@ public interface StructureHeightProvider {
         return new BelowSurfaceHeightProvider(verticalAnchor, heightmapType);
     }
 
+    static BelowSurfaceHeightProvider belowSurface(VerticalAnchor verticalAnchor, int surfaceOffset, Heightmap.Types heightmapType) {
+        return new BelowSurfaceHeightProvider(verticalAnchor, surfaceOffset, heightmapType);
+    }
+
     static DefaultHeightProvider constant(VerticalAnchor verticalAnchor) {
         return StructureHeightProvider.of(ConstantHeight.of(verticalAnchor));
     }
