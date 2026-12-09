@@ -4,7 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.valhelsia_structures.core.init.world.ModStructureHeightProviderTypes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.WorldGenerationContext;
@@ -34,12 +34,14 @@ public record UniformHeightProvider(
     public OptionalInt sample(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
         WorldGenerationContext worldGenerationContext = StructureHeightProvider.getWorldGenerationContext(context);
 
-        int i = this.minInclusive.resolveY(worldGenerationContext);
-        int j = this.maxInclusive.resolveY(worldGenerationContext);
+        int min = this.minInclusive.resolveY(worldGenerationContext);
+        int max = this.maxInclusive.resolveY(worldGenerationContext);
 
-        UniformInt uniformInt = UniformInt.of(i, j);
+        if (min > max) {
+            return OptionalInt.empty();
+        }
 
-        return OptionalInt.of(uniformInt.sample(context.random()));
+        return OptionalInt.of(Mth.randomBetweenInclusive(context.random(), min, max));
     }
 
     @Override
