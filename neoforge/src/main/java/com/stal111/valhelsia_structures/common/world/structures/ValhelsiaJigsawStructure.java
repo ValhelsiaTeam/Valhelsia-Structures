@@ -30,7 +30,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
-import java.util.function.Function;
 
 /**
  * Base class for all structures added by the mod. Provides a few additional placement checks and configuration options over the {@link net.minecraft.world.level.levelgen.structure.structures.JigsawStructure}.
@@ -50,7 +49,7 @@ public class ValhelsiaJigsawStructure extends Structure {
             JigsawStructure.MaxDistance.CODEC.fieldOf("max_distance_from_center").forGetter(structure -> structure.maxDistanceFromCenter)
     ).apply(instance, (structureSettings, valhelsiaStructureSettings, startPool, integer, structureHeightProvider, types, integer2) -> {
         return new ValhelsiaJigsawStructure(structureSettings, valhelsiaStructureSettings, startPool, integer, structureHeightProvider.orElse(null), types.orElse(null), integer2);
-    })).flatXmap(verifyRange(), verifyRange());
+    })).flatXmap(ValhelsiaJigsawStructure::validate, ValhelsiaJigsawStructure::validate);
 
     private final ValhelsiaStructureSettings settings;
     private final Holder<StructureTemplatePool> startPool;
@@ -72,11 +71,21 @@ public class ValhelsiaJigsawStructure extends Structure {
         this.maxDistanceFromCenter = maxDistanceFromCenter;
     }
 
-    private static Function<ValhelsiaJigsawStructure, DataResult<ValhelsiaJigsawStructure>> verifyRange() {
-        return (structure) -> {
-            int margin = structure.boundingBoxMargin();
-            return structure.maxDistanceFromCenter.horizontal() + margin > 128 ? DataResult.error(() -> "Structure size including terrain adaptation must not exceed 128") : DataResult.success(structure);
-        };
+    private static DataResult<ValhelsiaJigsawStructure> validate(ValhelsiaJigsawStructure structure) {
+        int margin = structure.boundingBoxMargin();
+        if (structure.maxDistanceFromCenter.horizontal() + margin > 128) {
+            return DataResult.error(() -> "Structure size including terrain adaptation must not exceed 128");
+        }
+
+        if (structure.startHeight == null && structure.projectStartToHeightmap == null) {
+            return DataResult.error(() -> "Structure must specify either 'start_height' or 'project_start_to_heightmap'");
+        }
+
+        if (structure.startHeight != null && structure.projectStartToHeightmap != null) {
+            return DataResult.error(() -> "Structure cannot specify both 'start_height' and 'project_start_to_heightmap'");
+        }
+
+        return DataResult.success(structure);
     }
 
     private int boundingBoxMargin() {
