@@ -16,7 +16,7 @@ import java.util.OptionalInt;
  * @author Valhelsia Team
  * @since 2022-11-13
  */
-public class UniformHeightProvider implements StructureHeightProvider {
+public class UniformHeightProvider implements BoundedHeightProvider {
 
     public static final MapCodec<UniformHeightProvider> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             VerticalAnchor.CODEC.fieldOf("min_inclusive").forGetter(provider -> provider.minInclusive),

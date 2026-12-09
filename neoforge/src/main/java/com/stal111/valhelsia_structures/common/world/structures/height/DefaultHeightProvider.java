@@ -27,16 +27,6 @@ public record DefaultHeightProvider(HeightProvider heightProvider) implements St
     }
 
     @Override
-    public int minY(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
-        throw new UnsupportedOperationException("Cannot get minY on the default provider");
-    }
-
-    @Override
-    public int maxY(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
-        throw new UnsupportedOperationException("Cannot get maxY on the default provider");
-    }
-
-    @Override
     public StructureHeightProviderType<?> getType() {
         return ModStructureHeightProviderTypes.DEFAULT_HEIGHT.get();
     }

@@ -14,7 +14,7 @@ import java.util.OptionalInt;
  * @author Valhelsia Team
  * @since 2022-12-14
  */
-public record SurfaceHeightProvider(VerticalAnchor minInclusive, VerticalAnchor maxInclusive) implements StructureHeightProvider {
+public record SurfaceHeightProvider(VerticalAnchor minInclusive, VerticalAnchor maxInclusive) implements BoundedHeightProvider {
 
     public static final MapCodec<SurfaceHeightProvider> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             VerticalAnchor.CODEC.fieldOf("min_inclusive").forGetter(SurfaceHeightProvider::minInclusive),

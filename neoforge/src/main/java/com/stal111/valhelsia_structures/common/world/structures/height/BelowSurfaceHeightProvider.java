@@ -15,7 +15,7 @@ import java.util.OptionalInt;
  * @author Valhelsia Team
  * @since 2022-10-28
  */
-public class BelowSurfaceHeightProvider implements StructureHeightProvider {
+public class BelowSurfaceHeightProvider implements BoundedHeightProvider {
 
     public static final MapCodec<BelowSurfaceHeightProvider> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             VerticalAnchor.CODEC.fieldOf("min_inclusive").forGetter(provider -> provider.minInclusive)

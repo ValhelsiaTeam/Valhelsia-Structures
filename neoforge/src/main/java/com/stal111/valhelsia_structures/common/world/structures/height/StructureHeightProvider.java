@@ -21,8 +21,6 @@ public interface StructureHeightProvider {
     Codec<StructureHeightProvider> CODEC = Codec.lazyInitialized(ValhelsiaStructures.STRUCTURE_HEIGHT_PROVIDER_TYPES_REGISTRY::byNameCodec).dispatch(StructureHeightProvider::getType, StructureHeightProviderType::codec);
 
     OptionalInt sample(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType);
-    int minY(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType);
-    int maxY(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType);
 
     StructureHeightProviderType<?> getType();
 
