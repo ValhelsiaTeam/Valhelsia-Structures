@@ -126,7 +126,7 @@ object ModStructures : RegistryDataProvider<Structure> {
             TerrainAdjustment.NONE,
             BuiltInStructurePools.SPAWNER_ROOMS
         ) {
-            startHeight(StructureHeightProvider.spawnerRoom(VerticalAnchor.absolute(0)))
+            startHeight(StructureHeightProvider.airPocket(StructureHeightProvider.belowSurface(VerticalAnchor.absolute(0))))
             ignoreWaterLogging()
         }
         undergroundStructure(
@@ -136,9 +136,11 @@ object ModStructures : RegistryDataProvider<Structure> {
             BuiltInStructurePools.DEEP_SPAWNER_ROOMS
         ) {
             startHeight(
-                StructureHeightProvider.deepSpawnerRoom(
-                    VerticalAnchor.aboveBottom(6),
-                    VerticalAnchor.absolute(-1)
+                StructureHeightProvider.airPocket(
+                    StructureHeightProvider.uniform(
+                        VerticalAnchor.aboveBottom(6),
+                        VerticalAnchor.absolute(-1)
+                    )
                 )
             )
             ignoreWaterLogging()

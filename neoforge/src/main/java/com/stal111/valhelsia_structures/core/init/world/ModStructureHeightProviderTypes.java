@@ -17,8 +17,7 @@ public class ModStructureHeightProviderTypes {
     public static final RegistryEntry<StructureHeightProviderType<?>, StructureHeightProviderType<DefaultHeightProvider>> DEFAULT_HEIGHT = register("default_height", DefaultHeightProvider.CODEC);
     public static final RegistryEntry<StructureHeightProviderType<?>, StructureHeightProviderType<BelowSurfaceHeightProvider>> BELOW_SURFACE_HEIGHT = register("below_surface_height", BelowSurfaceHeightProvider.CODEC);
     public static final RegistryEntry<StructureHeightProviderType<?>, StructureHeightProviderType<UniformHeightProvider>> UNIFORM_HEIGHT = register("uniform_height", UniformHeightProvider.CODEC);
-    public static final RegistryEntry<StructureHeightProviderType<?>, StructureHeightProviderType<SpawnerRoomHeightProvider>> SPAWNER_ROOM_HEIGHT = register("spawner_room_height", SpawnerRoomHeightProvider.CODEC);
-    public static final RegistryEntry<StructureHeightProviderType<?>, StructureHeightProviderType<DeepSpawnerRoomHeightProvider>> DEEP_SPAWNER_ROOM_HEIGHT = register("deep_spawner_room_height", DeepSpawnerRoomHeightProvider.CODEC);
+    public static final RegistryEntry<StructureHeightProviderType<?>, StructureHeightProviderType<AirPocketHeightProvider>> AIR_POCKET_HEIGHT = register("air_pocket_height", AirPocketHeightProvider.CODEC);
     public static final RegistryEntry<StructureHeightProviderType<?>, StructureHeightProviderType<SurfaceHeightProvider>> SURFACE_HEIGHT = register("surface_height", SurfaceHeightProvider.CODEC);
 
     private static <P extends StructureHeightProvider> RegistryEntry<StructureHeightProviderType<?>, StructureHeightProviderType<P>> register(String name, MapCodec<P> codec) {

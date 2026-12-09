@@ -44,12 +44,12 @@ public interface StructureHeightProvider {
         return UniformHeightProvider.of(minInclusive, maxInclusive);
     }
 
-    static SpawnerRoomHeightProvider spawnerRoom(VerticalAnchor minInclusive) {
-        return new SpawnerRoomHeightProvider(minInclusive);
+    static AirPocketHeightProvider airPocket(BoundedHeightProvider range) {
+        return new AirPocketHeightProvider(range);
     }
 
-    static DeepSpawnerRoomHeightProvider deepSpawnerRoom(VerticalAnchor minInclusive, VerticalAnchor maxInclusive) {
-        return new DeepSpawnerRoomHeightProvider(minInclusive, maxInclusive);
+    static AirPocketHeightProvider airPocket(BoundedHeightProvider range, int maxAirHeight) {
+        return new AirPocketHeightProvider(range, maxAirHeight);
     }
 
     static SurfaceHeightProvider surfaceBetween(VerticalAnchor minInclusive, VerticalAnchor maxInclusive) {

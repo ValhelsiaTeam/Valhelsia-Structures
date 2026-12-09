@@ -6,8 +6,9 @@
   "size": 7,
   "spawn_overrides": {},
   "start_height": {
-    "type": "valhelsia_structures:spawner_room_height",
-    "height": {
+    "type": "valhelsia_structures:air_pocket_height",
+    "range": {
+      "type": "valhelsia_structures:below_surface_height",
       "min_inclusive": {
         "absolute": 0
       }
