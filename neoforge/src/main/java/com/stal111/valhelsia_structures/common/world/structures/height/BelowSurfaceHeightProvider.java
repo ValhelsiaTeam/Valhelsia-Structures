@@ -15,17 +15,11 @@ import java.util.OptionalInt;
  * @author Valhelsia Team
  * @since 2022-10-28
  */
-public class BelowSurfaceHeightProvider implements BoundedHeightProvider {
+public record BelowSurfaceHeightProvider(VerticalAnchor minInclusive) implements BoundedHeightProvider {
 
     public static final MapCodec<BelowSurfaceHeightProvider> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             VerticalAnchor.CODEC.fieldOf("min_inclusive").forGetter(provider -> provider.minInclusive)
     ).apply(instance, BelowSurfaceHeightProvider::new));
-
-    private final VerticalAnchor minInclusive;
-
-    public BelowSurfaceHeightProvider(VerticalAnchor minInclusive) {
-        this.minInclusive = minInclusive;
-    }
 
     @Override
     public OptionalInt sample(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
@@ -48,9 +42,5 @@ public class BelowSurfaceHeightProvider implements BoundedHeightProvider {
     @Override
     public StructureHeightProviderType<?> getType() {
         return ModStructureHeightProviderTypes.BELOW_SURFACE_HEIGHT.get();
-    }
-
-    public VerticalAnchor getMinInclusive() {
-        return this.minInclusive;
     }
 }

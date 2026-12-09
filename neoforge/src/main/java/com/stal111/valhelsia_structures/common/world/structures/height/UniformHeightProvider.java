@@ -16,20 +16,15 @@ import java.util.OptionalInt;
  * @author Valhelsia Team
  * @since 2022-11-13
  */
-public class UniformHeightProvider implements BoundedHeightProvider {
+public record UniformHeightProvider(
+        VerticalAnchor minInclusive,
+        VerticalAnchor maxInclusive
+) implements BoundedHeightProvider {
 
     public static final MapCodec<UniformHeightProvider> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             VerticalAnchor.CODEC.fieldOf("min_inclusive").forGetter(provider -> provider.minInclusive),
             VerticalAnchor.CODEC.fieldOf("max_inclusive").forGetter((provider) -> provider.maxInclusive)
     ).apply(instance, UniformHeightProvider::new));
-
-    private final VerticalAnchor minInclusive;
-    private final VerticalAnchor maxInclusive;
-
-    protected UniformHeightProvider(VerticalAnchor minInclusive, VerticalAnchor maxInclusive) {
-        this.minInclusive = minInclusive;
-        this.maxInclusive = maxInclusive;
-    }
 
     public static UniformHeightProvider of(VerticalAnchor minInclusive, VerticalAnchor maxInclusive) {
         return new UniformHeightProvider(minInclusive, maxInclusive);
@@ -60,13 +55,5 @@ public class UniformHeightProvider implements BoundedHeightProvider {
     @Override
     public StructureHeightProviderType<?> getType() {
         return ModStructureHeightProviderTypes.UNIFORM_HEIGHT.get();
-    }
-
-    public VerticalAnchor getMinInclusive() {
-        return this.minInclusive;
-    }
-
-    public VerticalAnchor getMaxInclusive() {
-        return this.maxInclusive;
     }
 }
