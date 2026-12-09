@@ -9,9 +9,6 @@
     "LakesFeatureMixin",
     "PillagerEntityMixin"
   ],
-  "client": [
-    "BlockModelRendererMixin"
-  ],
   "injectors": {
     "defaultRequire": 1
   }
