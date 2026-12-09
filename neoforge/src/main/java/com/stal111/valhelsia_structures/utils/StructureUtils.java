@@ -27,19 +27,26 @@ public class StructureUtils {
      */
     public static boolean isSurfaceFlat(Structure.GenerationContext context, int size, int flatnessDelta) {
         ChunkPos pos = context.chunkPos();
-        int[] cornerHeights = getCornerHeights(context, pos.getMiddleBlockX(), size, pos.getMiddleBlockZ(), size);
+        int startX = pos.getMiddleBlockX() - size / 2;
+        int startZ = pos.getMiddleBlockZ() - size / 2;
+        int[] cornerHeights = getCornerHeights(context, startX, size, startZ, size);
 
         int minHeight = Math.min(Math.min(cornerHeights[0], cornerHeights[1]), Math.min(cornerHeights[2], cornerHeights[3]));
         int maxHeight = Math.max(Math.max(cornerHeights[0], cornerHeights[1]), Math.max(cornerHeights[2], cornerHeights[3]));
 
-        return Math.abs(maxHeight - minHeight) <= flatnessDelta;
+        return maxHeight - minHeight <= flatnessDelta;
     }
 
-    public static int[] getCornerHeights(Structure.GenerationContext context, int middleBlockX, int xSize, int middleBlockZ, int zSize) {
+    public static int[] getCornerHeights(Structure.GenerationContext context, int startX, int xSize, int startZ, int zSize) {
         ChunkGenerator generator = context.chunkGenerator();
         LevelHeightAccessor heightAccessor = context.heightAccessor();
         RandomState randomState = context.randomState();
 
-        return new int[]{generator.getFirstOccupiedHeight(middleBlockX, middleBlockZ, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState), generator.getFirstOccupiedHeight(middleBlockX, middleBlockZ + zSize, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState), generator.getFirstOccupiedHeight(middleBlockX + xSize, middleBlockZ, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState), generator.getFirstOccupiedHeight(middleBlockX + xSize, middleBlockZ + zSize, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)};
+        return new int[]{
+                generator.getFirstOccupiedHeight(startX, startZ, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState),
+                generator.getFirstOccupiedHeight(startX, startZ + zSize, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState),
+                generator.getFirstOccupiedHeight(startX + xSize, startZ, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState),
+                generator.getFirstOccupiedHeight(startX + xSize, startZ + zSize, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
+        };
     }
 }
