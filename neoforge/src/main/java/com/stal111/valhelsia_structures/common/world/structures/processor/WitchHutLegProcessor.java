@@ -8,11 +8,13 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.StructureMode;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
 
 /**
  * @author Valhelsia Team
@@ -28,53 +30,57 @@ public class WitchHutLegProcessor implements StructureProcessor {
      * Use {@link WitchHutLegProcessor#INSTANCE} instead of creating a new processor instance.
      */
     private WitchHutLegProcessor() {
-
     }
 
     @Nullable
     @Override
     public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos targetPosition, BlockPos referencePos, BlockPos templateRelativePos, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings) {
-        if (processedBlockInfo.state().is(Blocks.STRUCTURE_BLOCK)) {
-            StructureMode mode = processedBlockInfo.nbt().read("mode", StructureMode.LEGACY_CODEC).orElseThrow();
+        Optional<String> metadata = ProcessorUtils.getDataMetadata(processedBlockInfo);
+        if (metadata.isEmpty()) {
+            return processedBlockInfo;
+        }
 
-            if (mode == StructureMode.DATA) {
-                String data = processedBlockInfo.nbt().getString("metadata").orElseThrow();
-
-                if (data.equals("support_leg")) {
-                    BlockPos.MutableBlockPos mutable = processedBlockInfo.pos().below().mutable();
-                    BlockState currentState = level.getBlockState(mutable);
-
-                    while (mutable.getY() > level.getMinY() && mutable.getY() < level.getMaxY() && (currentState.isAir() || !currentState.getFluidState().isEmpty())) {
-                        level.getChunk(mutable).setBlockState(mutable, ModBlocks.WOODEN_POSTS.get(ModBlocks.WoodType.OAK).get().defaultBlockState()
-                                        .setValue(BlockStateProperties.WATERLOGGED, currentState.hasProperty(BlockStateProperties.WATERLOGGED) && currentState.getValue(BlockStateProperties.WATERLOGGED))
-                                        .setValue(BlockStateProperties.AXIS, Direction.Axis.Y),
-                                3);
-
-                        mutable.move(Direction.DOWN);
-                        currentState = level.getBlockState(mutable);
-                    }
-
-                    return new StructureTemplate.StructureBlockInfo(processedBlockInfo.pos(), ModBlocks.WOODEN_POSTS.get(ModBlocks.WoodType.OAK).get().defaultBlockState()
-                            .setValue(BlockStateProperties.WATERLOGGED, level.getBlockState(processedBlockInfo.pos()).hasProperty(BlockStateProperties.WATERLOGGED) && level.getBlockState(processedBlockInfo.pos()).getValue(BlockStateProperties.WATERLOGGED))
-                            .setValue(BlockStateProperties.AXIS, Direction.Axis.Y),
-                            null);
-                } else if (data.equals("support_leg:log")) {
-                    BlockPos.MutableBlockPos mutable = processedBlockInfo.pos().below().mutable();
-                    BlockState currentState = level.getBlockState(mutable);
-
-                    while (mutable.getY() > level.getMinY() && mutable.getY() < level.getMaxY() && (currentState.isAir() || !currentState.getFluidState().isEmpty())) {
-                        level.getChunk(mutable).setBlockState(mutable, Blocks.OAK_LOG.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y), 3);
-
-                        mutable.move(Direction.DOWN);
-                        currentState = level.getBlockState(mutable);
-                    }
-
-                    return new StructureTemplate.StructureBlockInfo(processedBlockInfo.pos(), Blocks.OAK_LOG.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y), null);
-                }
-            }
+        String data = metadata.get();
+        if (data.equals("support_leg")) {
+            BlockState postState = ModBlocks.WOODEN_POSTS.get(ModBlocks.WoodType.OAK).get().defaultBlockState()
+                    .setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
+            return this.placeSupportLeg(level, processedBlockInfo.pos(), postState, true);
+        } else if (data.equals("support_leg:log")) {
+            BlockState logState = Blocks.OAK_LOG.defaultBlockState()
+                    .setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
+            return this.placeSupportLeg(level, processedBlockInfo.pos(), logState, false);
         }
 
         return processedBlockInfo;
+    }
+
+    private StructureTemplate.StructureBlockInfo placeSupportLeg(LevelReader level, BlockPos startPos, BlockState baseState, boolean waterloggable) {
+        if (ProcessorUtils.hasChunk(level, startPos)) {
+            BlockPos.MutableBlockPos mutable = startPos.below().mutable();
+
+            while (mutable.getY() > level.getMinY() && mutable.getY() < level.getMaxY()) {
+                BlockState currentState = level.getBlockState(mutable);
+
+                if (!ProcessorUtils.canReplaceWithLeg(currentState)) {
+                    break;
+                }
+
+                ProcessorUtils.setBlockInChunk(level, mutable, this.withWaterlogging(baseState, currentState, waterloggable));
+                mutable.move(Direction.DOWN);
+            }
+        }
+
+        BlockState existingAtStart = ProcessorUtils.hasChunk(level, startPos) ? level.getBlockState(startPos) : Blocks.AIR.defaultBlockState();
+
+        return new StructureTemplate.StructureBlockInfo(startPos, this.withWaterlogging(baseState, existingAtStart, waterloggable), null);
+    }
+
+    private BlockState withWaterlogging(BlockState baseState, BlockState existingState, boolean waterloggable) {
+        if (!waterloggable) {
+            return baseState;
+        }
+
+        return baseState.setValue(BlockStateProperties.WATERLOGGED, existingState.getFluidState().is(Fluids.WATER));
     }
 
     @Override
