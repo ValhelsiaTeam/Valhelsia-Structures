@@ -13,7 +13,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -96,7 +95,6 @@ public class ValhelsiaJigsawStructure extends Structure {
 
     private boolean canGenerate(Structure.GenerationContext context) {
         ChunkPos chunkPos = context.chunkPos();
-        BlockPos pos = chunkPos.getWorldPosition();
         ChunkGenerator generator = context.chunkGenerator();
 
         // Check if the surface is flat
@@ -106,14 +104,14 @@ public class ValhelsiaJigsawStructure extends Structure {
 
         // Check for water
         if (!this.canGenerateOnWater()) {
-            int landHeight = generator.getFirstOccupiedHeight(pos.getX(), pos.getZ(), Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
+            int centerX = chunkPos.getMiddleBlockX();
+            int centerZ = chunkPos.getMiddleBlockZ();
+            int landHeight = generator.getFirstOccupiedHeight(centerX, centerZ, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
 
-            NoiseColumn columnOfBlocks = generator.getBaseColumn(pos.getX(), pos.getZ(), context.heightAccessor(), context.randomState());
+            NoiseColumn columnOfBlocks = generator.getBaseColumn(centerX, centerZ, context.heightAccessor(), context.randomState());
             BlockState topBlock = columnOfBlocks.getBlock(landHeight);
 
-            if (!topBlock.getFluidState().isEmpty()) {
-                return false;
-            }
+            return topBlock.getFluidState().isEmpty();
         }
 
         return true;
@@ -163,7 +161,7 @@ public class ValhelsiaJigsawStructure extends Structure {
     }
 
     public boolean canGenerateOnWater() {
-        return this.step() == GenerationStep.Decoration.UNDERGROUND_STRUCTURES;
+        return this.settings.canGenerateOnWater();
     }
 
     @Nonnull

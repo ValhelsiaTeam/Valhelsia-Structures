@@ -105,6 +105,7 @@ object ModStructures : RegistryDataProvider<Structure> {
             BuiltInStructurePools.WITCH_HUTS
         ) {
             margin(3)
+            canGenerateOnWater()
             addSpawnOverride(
                 MobCategory.MONSTER,
                 StructureSpawnOverride(
@@ -203,9 +204,11 @@ object ModStructures : RegistryDataProvider<Structure> {
         biomeHolderSet,
         GenerationStep.Decoration.UNDERGROUND_STRUCTURES,
         terrainAdjustment,
-        startPool,
-        init
-    )
+        startPool
+    ) {
+        canGenerateOnWater()
+        init()
+    }
 
     private fun singleTag(biomeHolderGetter: HolderGetter<Biome>, tagKey: TagKey<Biome>) =
         biomeHolderGetter.getOrThrow(tagKey)
