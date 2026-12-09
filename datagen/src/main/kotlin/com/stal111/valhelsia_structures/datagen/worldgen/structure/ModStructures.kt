@@ -17,6 +17,7 @@ import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.level.biome.Biome
 import net.minecraft.world.level.biome.MobSpawnSettings
 import net.minecraft.world.level.levelgen.GenerationStep
+import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.VerticalAnchor
 import net.minecraft.world.level.levelgen.structure.Structure
 import net.minecraft.world.level.levelgen.structure.StructureSpawnOverride
@@ -81,7 +82,13 @@ object ModStructures : RegistryDataProvider<Structure> {
             TerrainAdjustment.NONE,
             BuiltInStructurePools.SPAWNER_DUNGEONS
         ) {
-            startHeight(StructureHeightProvider.surfaceBetween(VerticalAnchor.absolute(0), VerticalAnchor.absolute(75)))
+            startHeight(
+                StructureHeightProvider.surfaceBetween(
+                    VerticalAnchor.absolute(0),
+                    VerticalAnchor.absolute(75),
+                    Heightmap.Types.WORLD_SURFACE_WG
+                )
+            )
             individualTerrainAdjustment()
             ignoreWaterLogging()
         }
@@ -126,7 +133,14 @@ object ModStructures : RegistryDataProvider<Structure> {
             TerrainAdjustment.NONE,
             BuiltInStructurePools.SPAWNER_ROOMS
         ) {
-            startHeight(StructureHeightProvider.airPocket(StructureHeightProvider.belowSurface(VerticalAnchor.absolute(0))))
+            startHeight(
+                StructureHeightProvider.airPocket(
+                    StructureHeightProvider.belowSurface(
+                        VerticalAnchor.absolute(0),
+                        Heightmap.Types.WORLD_SURFACE_WG
+                    )
+                )
+            )
             ignoreWaterLogging()
         }
         undergroundStructure(

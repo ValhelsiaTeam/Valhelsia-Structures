@@ -15,28 +15,32 @@ import java.util.OptionalInt;
  * @author Valhelsia Team
  * @since 2022-10-28
  */
-public record BelowSurfaceHeightProvider(VerticalAnchor minInclusive) implements BoundedHeightProvider {
+public record BelowSurfaceHeightProvider(
+        VerticalAnchor minInclusive,
+        Heightmap.Types heightmapType
+) implements BoundedHeightProvider {
 
     public static final MapCodec<BelowSurfaceHeightProvider> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            VerticalAnchor.CODEC.fieldOf("min_inclusive").forGetter(provider -> provider.minInclusive)
+            VerticalAnchor.CODEC.fieldOf("min_inclusive").forGetter(BelowSurfaceHeightProvider::minInclusive),
+            Heightmap.Types.CODEC.optionalFieldOf("heightmap_type", Heightmap.Types.WORLD_SURFACE_WG).forGetter(BelowSurfaceHeightProvider::heightmapType)
     ).apply(instance, BelowSurfaceHeightProvider::new));
 
     @Override
-    public OptionalInt sample(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
-        int min = this.minY(pos, context, heightmapType);
-        int max = this.maxY(pos, context, heightmapType);
+    public OptionalInt sample(BlockPos pos, Structure.GenerationContext context) {
+        int min = this.minY(pos, context);
+        int max = this.maxY(pos, context);
 
         return OptionalInt.of(Mth.randomBetweenInclusive(context.random(), min, max));
     }
 
     @Override
-    public int minY(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
+    public int minY(BlockPos pos, Structure.GenerationContext context) {
         return this.minInclusive.resolveY(StructureHeightProvider.getWorldGenerationContext(context));
     }
 
     @Override
-    public int maxY(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
-        return Math.max(this.minY(pos, context, heightmapType), context.chunkGenerator().getFirstOccupiedHeight(pos.getX(), pos.getZ(), heightmapType, context.heightAccessor(), context.randomState()) - 12);
+    public int maxY(BlockPos pos, Structure.GenerationContext context) {
+        return Math.max(this.minY(pos, context), context.chunkGenerator().getFirstOccupiedHeight(pos.getX(), pos.getZ(), this.heightmapType, context.heightAccessor(), context.randomState()) - 12);
     }
 
     @Override

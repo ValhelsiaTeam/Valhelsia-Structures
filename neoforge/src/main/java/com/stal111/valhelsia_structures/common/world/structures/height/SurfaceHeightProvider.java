@@ -16,20 +16,22 @@ import java.util.OptionalInt;
  */
 public record SurfaceHeightProvider(
         VerticalAnchor minInclusive,
-        VerticalAnchor maxInclusive
+        VerticalAnchor maxInclusive,
+        Heightmap.Types heightmapType
 ) implements BoundedHeightProvider {
 
     public static final MapCodec<SurfaceHeightProvider> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             VerticalAnchor.CODEC.fieldOf("min_inclusive").forGetter(SurfaceHeightProvider::minInclusive),
-            VerticalAnchor.CODEC.fieldOf("max_inclusive").forGetter(SurfaceHeightProvider::maxInclusive)
+            VerticalAnchor.CODEC.fieldOf("max_inclusive").forGetter(SurfaceHeightProvider::maxInclusive),
+            Heightmap.Types.CODEC.optionalFieldOf("heightmap_type", Heightmap.Types.WORLD_SURFACE_WG).forGetter(SurfaceHeightProvider::heightmapType)
     ).apply(instance, SurfaceHeightProvider::new));
 
     @Override
-    public OptionalInt sample(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
-        int height = context.chunkGenerator().getFirstFreeHeight(pos.getX(), pos.getZ(), heightmapType, context.heightAccessor(), context.randomState());
+    public OptionalInt sample(BlockPos pos, Structure.GenerationContext context) {
+        int height = context.chunkGenerator().getFirstFreeHeight(pos.getX(), pos.getZ(), this.heightmapType, context.heightAccessor(), context.randomState());
 
-        int min = this.minY(pos, context, heightmapType);
-        int max = this.maxY(pos, context, heightmapType);
+        int min = this.minY(pos, context);
+        int max = this.maxY(pos, context);
 
         if (height < min || height > max) {
             return OptionalInt.empty();
@@ -39,12 +41,12 @@ public record SurfaceHeightProvider(
     }
 
     @Override
-    public int minY(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
+    public int minY(BlockPos pos, Structure.GenerationContext context) {
         return this.minInclusive.resolveY(StructureHeightProvider.getWorldGenerationContext(context));
     }
 
     @Override
-    public int maxY(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
+    public int maxY(BlockPos pos, Structure.GenerationContext context) {
         return this.maxInclusive.resolveY(StructureHeightProvider.getWorldGenerationContext(context));
     }
 

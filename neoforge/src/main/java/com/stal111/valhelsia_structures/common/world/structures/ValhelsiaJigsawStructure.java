@@ -125,7 +125,7 @@ public class ValhelsiaJigsawStructure extends Structure {
         OptionalInt y = OptionalInt.of(0);
 
         if (this.startHeight != null) {
-            y = this.startHeight.sample(pos, context, Heightmap.Types.WORLD_SURFACE);
+            y = this.startHeight.sample(pos, context);
         }
 
         if (y.isEmpty()) {

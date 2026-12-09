@@ -20,7 +20,7 @@ public interface StructureHeightProvider {
 
     Codec<StructureHeightProvider> CODEC = Codec.lazyInitialized(ValhelsiaStructures.STRUCTURE_HEIGHT_PROVIDER_TYPES_REGISTRY::byNameCodec).dispatch(StructureHeightProvider::getType, StructureHeightProviderType::codec);
 
-    OptionalInt sample(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType);
+    OptionalInt sample(BlockPos pos, Structure.GenerationContext context);
 
     StructureHeightProviderType<?> getType();
 
@@ -32,8 +32,8 @@ public interface StructureHeightProvider {
         return new DefaultHeightProvider(provider);
     }
 
-    static BelowSurfaceHeightProvider belowSurface(VerticalAnchor verticalAnchor) {
-        return new BelowSurfaceHeightProvider(verticalAnchor);
+    static BelowSurfaceHeightProvider belowSurface(VerticalAnchor verticalAnchor, Heightmap.Types heightmapType) {
+        return new BelowSurfaceHeightProvider(verticalAnchor, heightmapType);
     }
 
     static DefaultHeightProvider constant(VerticalAnchor verticalAnchor) {
@@ -52,7 +52,7 @@ public interface StructureHeightProvider {
         return new AirPocketHeightProvider(range, maxAirHeight);
     }
 
-    static SurfaceHeightProvider surfaceBetween(VerticalAnchor minInclusive, VerticalAnchor maxInclusive) {
-        return new SurfaceHeightProvider(minInclusive, maxInclusive);
+    static SurfaceHeightProvider surfaceBetween(VerticalAnchor minInclusive, VerticalAnchor maxInclusive, Heightmap.Types heightmapType) {
+        return new SurfaceHeightProvider(minInclusive, maxInclusive, heightmapType);
     }
 }

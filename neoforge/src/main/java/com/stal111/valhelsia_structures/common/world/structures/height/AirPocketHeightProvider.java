@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 import java.util.OptionalInt;
@@ -30,11 +29,11 @@ public record AirPocketHeightProvider(BoundedHeightProvider range, int maxAirHei
     }
 
     @Override
-    public OptionalInt sample(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
+    public OptionalInt sample(BlockPos pos, Structure.GenerationContext context) {
         NoiseColumn columnOfBlocks = context.chunkGenerator().getBaseColumn(pos.getX(), pos.getZ(), context.heightAccessor(), context.randomState());
 
-        int maxY = this.maxY(pos, context, heightmapType);
-        int minY = this.minY(pos, context, heightmapType);
+        int maxY = this.maxY(pos, context);
+        int minY = this.minY(pos, context);
 
         if (maxY < minY) {
             return OptionalInt.empty();
@@ -68,13 +67,13 @@ public record AirPocketHeightProvider(BoundedHeightProvider range, int maxAirHei
     }
 
     @Override
-    public int minY(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
-        return this.range.minY(pos, context, heightmapType);
+    public int minY(BlockPos pos, Structure.GenerationContext context) {
+        return this.range.minY(pos, context);
     }
 
     @Override
-    public int maxY(BlockPos pos, Structure.GenerationContext context, Heightmap.Types heightmapType) {
-        return this.range.maxY(pos, context, heightmapType);
+    public int maxY(BlockPos pos, Structure.GenerationContext context) {
+        return this.range.maxY(pos, context);
     }
 
     @Override
