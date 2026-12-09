@@ -23,10 +23,9 @@ import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nonnull;
-import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
 
@@ -42,13 +41,13 @@ public class ValhelsiaJigsawStructure extends Structure {
             settingsCodec(instance),
             ValhelsiaStructureSettings.CODEC.forGetter(structure -> structure.settings),
             StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(structure -> structure.startPool),
-            Codec.intRange(0, 7).fieldOf("size").forGetter(structure -> structure.maxDepth),
+            Codec.intRange(0, JigsawStructure.MAX_DEPTH).fieldOf("size").forGetter(structure -> structure.maxDepth),
             StructureHeightProvider.CODEC.optionalFieldOf("start_height").forGetter(structure -> Optional.ofNullable(structure.startHeight)),
             Heightmap.Types.CODEC.optionalFieldOf("project_start_to_heightmap").forGetter(structure -> Optional.ofNullable(structure.projectStartToHeightmap)),
             JigsawStructure.MaxDistance.CODEC.fieldOf("max_distance_from_center").forGetter(structure -> structure.maxDistanceFromCenter)
-    ).apply(instance, (structureSettings, valhelsiaStructureSettings, startPool, integer, structureHeightProvider, types, integer2) -> {
-        return new ValhelsiaJigsawStructure(structureSettings, valhelsiaStructureSettings, startPool, integer, structureHeightProvider.orElse(null), types.orElse(null), integer2);
-    })).flatXmap(ValhelsiaJigsawStructure::validate, ValhelsiaJigsawStructure::validate);
+    ).apply(instance, (structureSettings, valhelsiaStructureSettings, startPool, maxDepth, startHeight, projectStartToHeightmap, maxDistanceFromCenter) ->
+            new ValhelsiaJigsawStructure(structureSettings, valhelsiaStructureSettings, startPool, maxDepth, startHeight.orElse(null), projectStartToHeightmap.orElse(null), maxDistanceFromCenter)
+    )).flatXmap(ValhelsiaJigsawStructure::validate, ValhelsiaJigsawStructure::validate);
 
     private final ValhelsiaStructureSettings settings;
     private final Holder<StructureTemplatePool> startPool;
@@ -118,9 +117,9 @@ public class ValhelsiaJigsawStructure extends Structure {
     }
 
 
-    @Nonnull
+    @NotNull
     @Override
-    public Optional<GenerationStub> findGenerationPoint(@Nonnull GenerationContext context) {
+    public Optional<GenerationStub> findGenerationPoint(@NotNull GenerationContext context) {
         ChunkPos chunkPos = context.chunkPos();
 
         if (!this.canGenerate(context)) {
@@ -129,14 +128,14 @@ public class ValhelsiaJigsawStructure extends Structure {
 
         BlockPos pos = chunkPos.getWorldPosition();
 
-        OptionalInt y = OptionalInt.of(0);
-
+        int y = 0;
         if (this.startHeight != null) {
-            y = this.startHeight.sample(pos, context);
-        }
+            OptionalInt sampled = this.startHeight.sample(pos, context);
 
-        if (y.isEmpty()) {
-            return Optional.empty();
+            if (sampled.isEmpty()) {
+                return Optional.empty();
+            }
+            y = sampled.getAsInt();
         }
 
         return JigsawPlacement.addPieces(
@@ -144,17 +143,17 @@ public class ValhelsiaJigsawStructure extends Structure {
                 this.startPool,
                 Optional.empty(),
                 this.maxDepth,
-                pos.atY(y.getAsInt()),
+                pos.atY(y),
                 true,
                 Optional.ofNullable(this.projectStartToHeightmap),
                 this.maxDistanceFromCenter,
-                PoolAliasLookup.create(List.of(), pos, context.seed()),
+                PoolAliasLookup.EMPTY,
                 DimensionPadding.ZERO,
                 this.settings.liquidSettings()
         );
     }
 
-    @Nonnull
+    @NotNull
     @Override
     public StructureType<?> type() {
         return ModStructureTypes.VALHELSIA_JIGSAW_STRUCTURE.get();
@@ -164,9 +163,9 @@ public class ValhelsiaJigsawStructure extends Structure {
         return this.settings.canGenerateOnWater();
     }
 
-    @Nonnull
+    @NotNull
     @Override
-    public BoundingBox adjustBoundingBox(@Nonnull BoundingBox boundingBox) {
+    public BoundingBox adjustBoundingBox(@NotNull BoundingBox boundingBox) {
         int margin = this.boundingBoxMargin();
         return margin > 0 ? boundingBox.inflatedBy(margin) : boundingBox;
     }
