@@ -5,25 +5,21 @@ import com.stal111.valhelsia_structures.common.block.properties.ModBlockStatePro
 import com.stal111.valhelsia_structures.utils.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.stats.Stats;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -82,7 +78,7 @@ public class JarBlock extends Block implements SimpleWaterloggedBlock, EntityBlo
             return InteractionResult.FAIL;
         }
 
-        boolean canBePotted = this.canBePotted(Block.byItem(stack.getItem()));
+        boolean canBePotted = this.canBePotted(stack);
 
         if (!canBePotted && jarBlockEntity.hasPlant()) {
             ItemStack flowerStack = jarBlockEntity.getPlant();
@@ -109,17 +105,13 @@ public class JarBlock extends Block implements SimpleWaterloggedBlock, EntityBlo
         return InteractionResult.SUCCESS;
     }
 
-    private boolean canBePotted(Block block) {
-        Identifier registryName = BuiltInRegistries.BLOCK.getKey(block);
-        Identifier pottedName = Identifier.fromNamespaceAndPath(registryName.getNamespace(), "potted_" + registryName.getPath());
-
-        if (!BuiltInRegistries.BLOCK.containsKey(pottedName)) {
+    private boolean canBePotted(ItemStack stack) {
+        if (stack.is(ModTags.Items.JAR_BLACKLISTED) || !(stack.getItem() instanceof BlockItem blockItem)) {
             return false;
         }
 
-        boolean flag = BuiltInRegistries.BLOCK.getValue(pottedName).builtInRegistryHolder().is(BlockTags.FLOWER_POTS);
-
-        return flag && !block.asItem().builtInRegistryHolder().is(ModTags.Items.JAR_BLACKLISTED);
+        return Blocks.FLOWER_POT instanceof FlowerPotBlock flowerPotBlock
+                && flowerPotBlock.getFullPot(blockItem.getBlock()) != Blocks.AIR;
     }
 
     @Nullable
