@@ -11,6 +11,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegistryBuilder;
 import net.valhelsia.valhelsia_core.core.ModDefinition;
@@ -43,7 +44,7 @@ public class ValhelsiaStructures {
                 .register();
 
         // Event Listeners
-        eventBus.addListener(CommonSetup::setup);
+        eventBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(CommonSetup::setup));
         eventBus.addListener(NewRegistryEvent.class, event -> event.register(STRUCTURE_HEIGHT_PROVIDER_TYPES_REGISTRY));
 
         // Config
