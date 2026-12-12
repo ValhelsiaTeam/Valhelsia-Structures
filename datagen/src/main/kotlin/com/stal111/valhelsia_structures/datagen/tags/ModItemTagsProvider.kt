@@ -15,6 +15,7 @@ class ModItemTagsProvider(context: DataProviderContext.Server) : DataForgeItemTa
         copy(ModTags.BlockItems.POSTS)
         copy(ModTags.BlockItems.CUT_POSTS)
         copy(ModTags.BlockItems.NON_FLAMMABLE_POSTS)
+        copy(Tags.BlockItems.GLASS_BLOCKS)
         copy(Tags.BlockItems.GLASS_BLOCKS_COLORLESS)
         copy(Tags.BlockItems.GLASS_PANES)
         copy(Tags.BlockItems.GLASS_PANES_COLORLESS)

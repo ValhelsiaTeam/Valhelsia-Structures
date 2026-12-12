@@ -33,15 +33,13 @@ class ModBlockTagsProvider(context: DataProviderContext.Server) : DataForgeBlock
 
         ModBlocks.COLORED_METAL_FRAMED_GLASS.values().forEach {
             tag(BlockTags.IMPERMEABLE).add(it.key())
-            tag(Tags.BlockItems.GLASS_BLOCKS_TINTED.block).add(it.key())
+            tag(Tags.BlockItems.GLASS_BLOCKS.block).add(it.key())
         }
 
         tag(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.block).add(ModBlocks.METAL_FRAMED_GLASS.key())
-        tag(Tags.BlockItems.GLASS_PANES.block).add(ModBlocks.METAL_FRAMED_GLASS_PANE.key())
 
         ModBlocks.COLORED_METAL_FRAMED_GLASS_PANES.values().forEach {
             tag(Tags.BlockItems.GLASS_PANES.block).add(it.key())
-            tag(Tags.BlockItems.GLASS_BLOCKS_TINTED.block).add(it.key())
         }
 
         tag(Tags.BlockItems.GLASS_PANES_COLORLESS.block).add(ModBlocks.METAL_FRAMED_GLASS_PANE.key())
