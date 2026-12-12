@@ -76,10 +76,10 @@ public class ExplorersTentBlock extends AbstractBedBlock implements SimpleWaterl
     }
 
     @Override
-    public @NotNull ItemStack getCloneItemStack(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state, boolean includeData, @NotNull Player player) {
+    public @NotNull ItemStack getCloneItemStack(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state, boolean includeData) {
         return level.getBlockEntity(pos) instanceof ExplorersTentBlockEntity blockEntity
                 ? blockEntity.getAsItem()
-                : super.getCloneItemStack(level, pos, state, includeData, player);
+                : super.getCloneItemStack(level, pos, state, includeData);
     }
 
     @Nonnull
