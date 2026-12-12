@@ -12,20 +12,20 @@ class ModBlockTagsProvider(context: DataProviderContext.Server) : DataForgeBlock
     override fun addTags(provider: HolderLookup.Provider) {
         tag(ModTags.Blocks.BRAZIERS).add(ModBlocks.BRAZIER.key(), ModBlocks.SOUL_BRAZIER.key())
 
-        ModBlocks.WOODEN_POSTS.values().forEach { tag(ModTags.Blocks.POSTS).add(it.key()) }
-        ModBlocks.STRIPPED_WOODEN_POSTS.values().forEach { tag(ModTags.Blocks.POSTS).add(it.key()) }
-        ModBlocks.CUT_WOODEN_POSTS.values().forEach { tag(ModTags.Blocks.CUT_POSTS).add(it.key()) }
-        ModBlocks.CUT_STRIPPED_WOODEN_POSTS.values().forEach { tag(ModTags.Blocks.CUT_POSTS).add(it.key()) }
+        ModBlocks.WOODEN_POSTS.values().forEach { tag(ModTags.BlockItems.POSTS.block).add(it.key()) }
+        ModBlocks.STRIPPED_WOODEN_POSTS.values().forEach { tag(ModTags.BlockItems.POSTS.block).add(it.key()) }
+        ModBlocks.CUT_WOODEN_POSTS.values().forEach { tag(ModTags.BlockItems.CUT_POSTS.block).add(it.key()) }
+        ModBlocks.CUT_STRIPPED_WOODEN_POSTS.values().forEach { tag(ModTags.BlockItems.CUT_POSTS.block).add(it.key()) }
 
         ModBlocks.WOODEN_POSTS.forEach { woodType, entry ->
             if (!woodType.isFlammable) {
-                tag(ModTags.Blocks.NON_FLAMMABLE_POSTS).add(entry.key())
+                tag(ModTags.BlockItems.NON_FLAMMABLE_POSTS.block).add(entry.key())
             }
         }
 
         ModBlocks.STRIPPED_WOODEN_POSTS.forEach { woodType, entry ->
             if (!woodType.isFlammable) {
-                tag(ModTags.Blocks.NON_FLAMMABLE_POSTS).add(entry.key())
+                tag(ModTags.BlockItems.NON_FLAMMABLE_POSTS.block).add(entry.key())
             }
         }
 
@@ -46,22 +46,22 @@ class ModBlockTagsProvider(context: DataProviderContext.Server) : DataForgeBlock
 
         tag(Tags.BlockItems.GLASS_PANES_COLORLESS.block).add(ModBlocks.METAL_FRAMED_GLASS_PANE.key())
         tag(BlockTags.CLIMBABLE).add(ModBlocks.HANGING_VINES_BODY.key(), ModBlocks.HANGING_VINES.key())
-        ModBlocks.COLORED_GLAZED_JARS.values().forEach { tag(ModTags.Blocks.COLORED_JARS).add(it.key()) }
-        tag(ModTags.Blocks.JARS).add(ModBlocks.GLAZED_JAR.key(), ModBlocks.CRACKED_GLAZED_JAR.key())
-            .addTag(ModTags.Blocks.COLORED_JARS)
+        ModBlocks.COLORED_GLAZED_JARS.values().forEach { tag(ModTags.BlockItems.COLORED_JARS.block).add(it.key()) }
+        tag(ModTags.BlockItems.JARS.block).add(ModBlocks.GLAZED_JAR.key(), ModBlocks.CRACKED_GLAZED_JAR.key())
+            .addTag(ModTags.BlockItems.COLORED_JARS.block)
 
         //this.tag(BlockTags.FLOWERS).add(ModBlocks.HIBISCUS.get());
         tag(BlockTags.PIGLIN_REPELLENTS).add(ModBlocks.SOUL_BRAZIER.key())
         tag(BlockTags.WALL_POST_OVERRIDE).add(ModBlocks.UNLIT_TORCH.key(), ModBlocks.UNLIT_SOUL_TORCH.key())
 
-        ModBlocks.SLEEPING_BAGS.values().forEach { tag(ModTags.Blocks.SLEEPING_BAGS).add(it.key()) }
+        ModBlocks.SLEEPING_BAGS.values().forEach { tag(ModTags.BlockItems.SLEEPING_BAGS.block).add(it.key()) }
 
         tag(BlockTags.MINEABLE_WITH_AXE).add(
             ModBlocks.HANGING_VINES.key(),
             ModBlocks.HANGING_VINES_BODY.key(),
             ModBlocks.PAPER_WALL.key()
         )
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.Blocks.JARS).add(
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.BlockItems.JARS.block).add(
             ModBlocks.DUNGEON_DOOR.key(),
             ModBlocks.DUNGEON_DOOR_LEAF.key(),
             ModBlocks.BONE_PILE.key(),

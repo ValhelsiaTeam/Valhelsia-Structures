@@ -2,6 +2,8 @@ package com.stal111.valhelsia_structures.utils;
 
 import com.stal111.valhelsia_structures.core.ValhelsiaStructures;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTagId;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
@@ -17,14 +19,22 @@ import net.minecraft.world.level.levelgen.structure.Structure;
  */
 public class ModTags {
 
+    public static class BlockItems {
+        public static final BlockItemTagId POSTS = modTag("posts");
+        public static final BlockItemTagId CUT_POSTS = modTag("cut_posts");
+        public static final BlockItemTagId NON_FLAMMABLE_POSTS = modTag("non_flammable_posts");
+        public static final BlockItemTagId COLORED_JARS = modTag("colored_jars");
+        public static final BlockItemTagId JARS = modTag("jars");
+        public static final BlockItemTagId SLEEPING_BAGS = modTag("sleeping_bags");
+
+        private static BlockItemTagId modTag(String name) {
+            Identifier id = ValhelsiaStructures.identifier(name);
+            return BlockItemTagId.create(id, id);
+        }
+    }
+
     public static class Blocks {
         public static final TagKey<Block> BRAZIERS = modTag("braziers");
-        public static final TagKey<Block> POSTS = modTag("posts");
-        public static final TagKey<Block> CUT_POSTS = modTag("cut_posts");
-        public static final TagKey<Block> NON_FLAMMABLE_POSTS = modTag("non_flammable_posts");
-        public static final TagKey<Block> COLORED_JARS = modTag("colored_jars");
-        public static final TagKey<Block> JARS = modTag("jars");
-        public static final TagKey<Block> SLEEPING_BAGS = modTag("sleeping_bags");
 
         private static TagKey<Block> modTag(String name) {
             return TagKey.create(Registries.BLOCK, ValhelsiaStructures.identifier(name));
@@ -32,13 +42,7 @@ public class ModTags {
     }
 
     public static class Items {
-        public static final TagKey<Item> POSTS = modTag("posts");
-        public static final TagKey<Item> CUT_POSTS = modTag("cut_posts");
-        public static final TagKey<Item> NON_FLAMMABLE_POSTS = modTag("non_flammable_posts");
-        public static final TagKey<Item> COLORED_JARS = modTag("colored_jars");
-        public static final TagKey<Item> JARS = modTag("jars");
         public static final TagKey<Item> JAR_BLACKLISTED = modTag("jar_blacklisted");
-        public static final TagKey<Item> SLEEPING_BAGS = modTag("sleeping_bags");
 
         private static TagKey<Item> modTag(String name) {
             return TagKey.create(Registries.ITEM, ValhelsiaStructures.identifier(name));

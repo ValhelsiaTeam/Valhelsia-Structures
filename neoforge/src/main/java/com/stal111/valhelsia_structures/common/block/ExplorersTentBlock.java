@@ -159,7 +159,7 @@ public class ExplorersTentBlock extends AbstractBedBlock implements SimpleWaterl
             return InteractionResult.FAIL;
         }
 
-        if (stack.is(ModTags.Items.SLEEPING_BAGS) && blockEntity.getSleepingBag().isEmpty()) {
+        if (stack.is(ModTags.BlockItems.SLEEPING_BAGS.item()) && blockEntity.getSleepingBag().isEmpty()) {
             blockEntity.setSleepingBag(stack.copyWithCount(1));
 
             level.setBlockAndUpdate(pos, state.setValue(SLEEPING_BAG, true));
