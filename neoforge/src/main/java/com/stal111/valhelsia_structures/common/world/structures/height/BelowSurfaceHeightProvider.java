@@ -44,7 +44,7 @@ public record BelowSurfaceHeightProvider(
 
     @Override
     public int minY(BlockPos pos, Structure.GenerationContext context) {
-        return this.minInclusive.resolveY(StructureHeightProvider.getWorldGenerationContext(context));
+        return this.minInclusive.resolveY(StructureHeightProvider.getVerticalAnchorContext(context));
     }
 
     @Override

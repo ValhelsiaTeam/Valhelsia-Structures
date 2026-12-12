@@ -5,8 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.valhelsia_structures.core.init.world.ModStructureHeightProviderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ExtraCodecs;
-import net.minecraft.world.level.NoiseColumn;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 import java.util.OptionalInt;
@@ -39,26 +38,23 @@ public record AirPocketHeightProvider(BoundedHeightProvider range, int maxAirHei
             return OptionalInt.empty();
         }
 
-        BlockState aboveMax = columnOfBlocks.getBlock(maxY + 1);
-        boolean seenCeiling = !aboveMax.isAir() && aboveMax.getFluidState().isEmpty();
+        boolean seenCeiling = columnOfBlocks.isSolid(maxY + 1);
         int airCount = 0;
 
         for (int y = maxY; y >= minY; y--) {
-            BlockState state = columnOfBlocks.getBlock(y);
-
-            if (state.isAir()) {
+            if (columnOfBlocks.isEmpty(y)) {
                 if (seenCeiling) {
                     airCount++;
                 }
-            } else if (!state.getFluidState().isEmpty()) {
-                seenCeiling = false;
-                airCount = 0;
-            } else {
+            } else if (columnOfBlocks.isSolid(y)) {
                 if (airCount > 0 && airCount <= this.maxAirHeight) {
                     return OptionalInt.of(y);
                 }
 
                 seenCeiling = true;
+                airCount = 0;
+            } else {
+                seenCeiling = false;
                 airCount = 0;
             }
         }

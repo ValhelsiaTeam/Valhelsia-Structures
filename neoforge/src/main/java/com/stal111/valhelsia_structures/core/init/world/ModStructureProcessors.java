@@ -16,7 +16,7 @@ import net.valhelsia.valhelsia_core.api.common.registry.helper.RegistryHelper;
  */
 public class ModStructureProcessors {
 
-    public static final RegistryHelper<MapCodec<? extends StructureProcessor>> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.getHelper(Registries.STRUCTURE_PROCESSOR);
+    public static final RegistryHelper<MapCodec<? extends StructureProcessor>> HELPER = ValhelsiaStructures.MOD.getRegistryManager().getHelper(Registries.STRUCTURE_PROCESSOR);
 
     public static final RegistryEntry<MapCodec<? extends StructureProcessor>, MapCodec<SpawnerRoomLegProcessor>> SPAWNER_ROOM_LEG = HELPER.register("spawner_room_leg", () -> SpawnerRoomLegProcessor.CODEC);
     public static final RegistryEntry<MapCodec<? extends StructureProcessor>, MapCodec<WitchHutLegProcessor>> WITCH_HUT_LEG = HELPER.register("witch_hut_leg", () -> WitchHutLegProcessor.CODEC);

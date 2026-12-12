@@ -33,7 +33,7 @@ public class ValhelsiaPoolElementWrapper extends StructurePoolElement {
     private final TerrainAdjustment terrainAdjustment;
 
     public ValhelsiaPoolElementWrapper(StructurePoolElement element, TerrainAdjustment terrainAdjustment) {
-        super(element.getProjection());
+        super(element.getProjection(), element.getCornerConstraint());
         this.element = element;
         this.terrainAdjustment = terrainAdjustment;
     }

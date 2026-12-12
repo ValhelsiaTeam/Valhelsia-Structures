@@ -8,7 +8,7 @@ import net.valhelsia.valhelsia_core.api.common.util.ResourceKeyHelper;
 
 public class BuiltInStructurePools {
 
-    public static final ResourceKeyHelper<StructureTemplatePool> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.createKeyHelper(Registries.TEMPLATE_POOL);
+    public static final ResourceKeyHelper<StructureTemplatePool> HELPER = ValhelsiaStructures.MOD.getRegistryManager().createKeyHelper(Registries.TEMPLATE_POOL);
 
     public static final ResourceKey<StructureTemplatePool> CASTLES = HELPER.createKey("castles");
     public static final ResourceKey<StructureTemplatePool> CASTLE_RUINS = HELPER.createKey("castle_ruins");

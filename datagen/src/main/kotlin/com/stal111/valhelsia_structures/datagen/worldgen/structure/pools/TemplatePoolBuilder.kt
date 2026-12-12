@@ -1,7 +1,6 @@
 package com.stal111.valhelsia_structures.datagen.worldgen.structure.pools
 
 import com.mojang.datafixers.util.Either
-import com.mojang.datafixers.util.Pair as MojangPair
 import com.stal111.valhelsia_structures.common.builtin.BuiltInStructurePools
 import com.stal111.valhelsia_structures.common.world.structures.pools.ValhelsiaPoolElementWrapper
 import com.stal111.valhelsia_structures.common.world.structures.pools.ValhelsiaSinglePoolElement
@@ -16,8 +15,9 @@ import net.minecraft.world.level.levelgen.structure.TerrainAdjustment
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList
-import java.util.Optional
+import java.util.*
 import java.util.function.Function
+import com.mojang.datafixers.util.Pair as MojangPair
 
 private val EMPTY_PROCESSOR_LIST: ResourceKey<StructureProcessorList> =
     ResourceKey.create(Registries.PROCESSOR_LIST, Identifier.withDefaultNamespace("empty"))
@@ -105,7 +105,7 @@ class TemplatePoolBuilder(
                 val id = ValhelsiaStructures.identifier(if (folder != null) "$folder/$name" else name)
                 val factory = Function<StructureTemplatePool.Projection, StructurePoolElement> { proj ->
                     val single: StructurePoolElement = if (useCustomSingleElement) {
-                        ValhelsiaSinglePoolElement(Either.left(id), processorHolder, proj, Optional.empty())
+                        ValhelsiaSinglePoolElement(Either.left(id), processorHolder, proj, Optional.empty(), Optional.empty())
                     } else {
                         StructurePoolElement.single(id.toString(), processorHolder).apply(proj)
                     }

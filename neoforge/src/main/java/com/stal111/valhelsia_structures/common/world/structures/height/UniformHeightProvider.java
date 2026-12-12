@@ -6,7 +6,6 @@ import com.stal111.valhelsia_structures.core.init.world.ModStructureHeightProvid
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 import java.util.OptionalInt;
@@ -31,7 +30,7 @@ public record UniformHeightProvider(
 
     @Override
     public OptionalInt sample(BlockPos pos, Structure.GenerationContext context) {
-        WorldGenerationContext worldGenerationContext = StructureHeightProvider.getWorldGenerationContext(context);
+        VerticalAnchor.Context worldGenerationContext = StructureHeightProvider.getVerticalAnchorContext(context);
 
         int min = this.minInclusive.resolveY(worldGenerationContext);
         int max = this.maxInclusive.resolveY(worldGenerationContext);
@@ -45,12 +44,12 @@ public record UniformHeightProvider(
 
     @Override
     public int minY(BlockPos pos, Structure.GenerationContext context) {
-        return this.minInclusive.resolveY(StructureHeightProvider.getWorldGenerationContext(context));
+        return this.minInclusive.resolveY(StructureHeightProvider.getVerticalAnchorContext(context));
     }
 
     @Override
     public int maxY(BlockPos pos, Structure.GenerationContext context) {
-        return this.maxInclusive.resolveY(StructureHeightProvider.getWorldGenerationContext(context));
+        return this.maxInclusive.resolveY(StructureHeightProvider.getVerticalAnchorContext(context));
     }
 
     @Override

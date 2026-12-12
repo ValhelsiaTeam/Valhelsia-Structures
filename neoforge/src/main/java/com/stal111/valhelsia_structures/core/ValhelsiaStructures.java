@@ -1,7 +1,6 @@
 package com.stal111.valhelsia_structures.core;
 
 import com.mojang.logging.LogUtils;
-import com.stal111.valhelsia_structures.client.ClientSetup;
 import com.stal111.valhelsia_structures.common.CommonSetup;
 import com.stal111.valhelsia_structures.common.world.structures.height.StructureHeightProviderType;
 import com.stal111.valhelsia_structures.core.config.ModConfig;
@@ -14,7 +13,6 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegistryBuilder;
-import net.valhelsia.valhelsia_core.api.common.registry.RegistryManager;
 import net.valhelsia.valhelsia_core.core.ModDefinition;
 import org.slf4j.Logger;
 
@@ -36,14 +34,13 @@ public class ValhelsiaStructures {
     public static final ResourceKey<Registry<StructureHeightProviderType<?>>> STRUCTURE_HEIGHT_PROVIDER_TYPES = ResourceKey.createRegistryKey(ValhelsiaStructures.identifier("structure_height_provider_types"));
     public static final Registry<StructureHeightProviderType<?>> STRUCTURE_HEIGHT_PROVIDER_TYPES_REGISTRY = new RegistryBuilder<>(STRUCTURE_HEIGHT_PROVIDER_TYPES).create();
 
-    public static final RegistryManager REGISTRY_MANAGER = new RegistryManager(new ModRegistries(ValhelsiaStructures.MOD_ID));
+    public static final ModDefinition MOD = ModDefinition.of(MOD_ID);
 
     public ValhelsiaStructures(IEventBus eventBus, ModContainer modContainer) {
-        ModDefinition.of(ValhelsiaStructures.MOD_ID)
-                .withRegistryManager(ValhelsiaStructures.REGISTRY_MANAGER)
-                .withEventHandler(new ModEventHandler(eventBus))
-                .clientSetup(() -> helper -> new ClientSetup(helper, eventBus))
-                .create();
+        MOD.configure()
+                .addRegistryCollector(ModRegistries::new)
+                .addEventHandler(new ModEventHandler(eventBus))
+                .register();
 
         // Event Listeners
         eventBus.addListener(CommonSetup::setup);

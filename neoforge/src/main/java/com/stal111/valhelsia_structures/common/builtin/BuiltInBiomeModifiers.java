@@ -8,7 +8,7 @@ import net.valhelsia.valhelsia_core.api.common.util.ResourceKeyHelper;
 
 public class BuiltInBiomeModifiers {
 
-    public static final ResourceKeyHelper<BiomeModifier> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.createKeyHelper(NeoForgeRegistries.Keys.BIOME_MODIFIERS);
+    public static final ResourceKeyHelper<BiomeModifier> HELPER = ValhelsiaStructures.MOD.getRegistryManager().createKeyHelper(NeoForgeRegistries.Keys.BIOME_MODIFIERS);
 
     public static final ResourceKey<BiomeModifier> REMOVE_MONSTER_ROOM = HELPER.createKey("remove_monster_room");
 }

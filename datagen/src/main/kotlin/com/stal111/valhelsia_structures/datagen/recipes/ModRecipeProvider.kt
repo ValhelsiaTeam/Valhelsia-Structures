@@ -58,7 +58,7 @@ class ModRecipeProvider(
             }
         }
 
-        this.metalFramedGlass(ModBlocks.METAL_FRAMED_GLASS.get(), Tags.Items.GLASS_BLOCKS_COLORLESS)
+        this.metalFramedGlass(ModBlocks.METAL_FRAMED_GLASS.get(), Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item)
         this.glassPane(ModBlocks.METAL_FRAMED_GLASS_PANE.get(), ModBlocks.METAL_FRAMED_GLASS.get())
 
         ModBlocks.COLORED_METAL_FRAMED_GLASS.forEach { color, entry ->

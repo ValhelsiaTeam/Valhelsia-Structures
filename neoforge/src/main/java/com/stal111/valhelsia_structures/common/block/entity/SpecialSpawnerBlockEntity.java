@@ -4,7 +4,7 @@ import com.mojang.datafixers.util.Either;
 import com.stal111.valhelsia_structures.common.block.SpecialBaseSpawner;
 import com.stal111.valhelsia_structures.core.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -88,7 +88,7 @@ public class SpecialSpawnerBlockEntity extends BlockEntity implements Spawner {
 
     @Nonnull
     @Override
-    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider lookupProvider) {
+    public @NotNull CompoundTag getUpdateTag(HolderGetter.Provider lookupProvider) {
         CompoundTag tag = this.saveWithoutMetadata(lookupProvider);
         tag.remove("SpawnPotentials");
         return tag;

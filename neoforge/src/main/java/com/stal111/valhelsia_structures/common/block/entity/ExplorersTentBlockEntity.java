@@ -3,7 +3,7 @@ package com.stal111.valhelsia_structures.common.block.entity;
 import com.stal111.valhelsia_structures.core.init.ModBlockEntities;
 import com.stal111.valhelsia_structures.core.init.ModBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -128,7 +128,7 @@ public class ExplorersTentBlockEntity extends BlockEntity implements DyeableBloc
     }
 
     @Override
-    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider lookupProvider) {
+    public @NotNull CompoundTag getUpdateTag(HolderGetter.Provider lookupProvider) {
         return this.saveCustomOnly(lookupProvider);
     }
 

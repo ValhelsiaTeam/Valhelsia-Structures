@@ -8,7 +8,7 @@ import net.valhelsia.valhelsia_core.api.common.util.ResourceKeyHelper;
 
 public class BuiltInStructureSets {
 
-    public static final ResourceKeyHelper<StructureSet> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.createKeyHelper(Registries.STRUCTURE_SET);
+    public static final ResourceKeyHelper<StructureSet> HELPER = ValhelsiaStructures.MOD.getRegistryManager().createKeyHelper(Registries.STRUCTURE_SET);
 
     public static final ResourceKey<StructureSet> SURFACE_STRUCTURES = HELPER.createKey("surface_structures");
     public static final ResourceKey<StructureSet> DESERT_HOUSES = HELPER.createKey("desert_houses");

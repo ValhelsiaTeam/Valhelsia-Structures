@@ -8,7 +8,7 @@ import net.valhelsia.valhelsia_core.api.common.util.ResourceKeyHelper;
 
 public class BuiltInProcessorLists {
 
-    public static final ResourceKeyHelper<StructureProcessorList> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.createKeyHelper(Registries.PROCESSOR_LIST);
+    public static final ResourceKeyHelper<StructureProcessorList> HELPER = ValhelsiaStructures.MOD.getRegistryManager().createKeyHelper(Registries.PROCESSOR_LIST);
 
     public static final ResourceKey<StructureProcessorList> WITCH_HUT = HELPER.createKey("witch_hut");
     public static final ResourceKey<StructureProcessorList> SPAWNER_ROOM = HELPER.createKey("spawner_room");

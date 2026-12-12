@@ -15,7 +15,7 @@ import net.valhelsia.valhelsia_core.api.common.registry.helper.item.ItemRegistry
  */
 public class ModItems {
 
-    public static final ItemRegistryHelper HELPER = ValhelsiaStructures.REGISTRY_MANAGER.getItemHelper();
+    public static final ItemRegistryHelper HELPER = ValhelsiaStructures.MOD.getRegistryManager().getItemHelper();
 
     public static final RegistryEntry<Item, StandingAndWallBlockItem> DOUSED_TORCH = HELPER.register("doused_torch", (properties) -> new StandingAndWallBlockItem(ModBlocks.UNLIT_TORCH.get(), ModBlocks.UNLIT_WALL_TORCH.get(), Direction.DOWN, properties), () -> new Item.Properties().overrideDescription(ModBlocks.UNLIT_TORCH.get().getDescriptionId()));
     public static final RegistryEntry<Item, StandingAndWallBlockItem> DOUSED_SOUL_TORCH = HELPER.register("doused_soul_torch", (properties) -> new StandingAndWallBlockItem(ModBlocks.UNLIT_SOUL_TORCH.get(), ModBlocks.UNLIT_SOUL_WALL_TORCH.get(), Direction.DOWN, properties), () -> new Item.Properties().overrideDescription(ModBlocks.UNLIT_SOUL_TORCH.get().getDescriptionId()));

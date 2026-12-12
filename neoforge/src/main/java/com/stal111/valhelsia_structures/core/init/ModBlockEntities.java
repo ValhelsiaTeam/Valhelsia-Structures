@@ -19,7 +19,7 @@ import java.util.stream.Stream;
  */
 public class ModBlockEntities {
 
-    public static final RegistryHelper<BlockEntityType<?>> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.getHelper(Registries.BLOCK_ENTITY_TYPE);
+    public static final RegistryHelper<BlockEntityType<?>> HELPER = ValhelsiaStructures.MOD.getRegistryManager().getHelper(Registries.BLOCK_ENTITY_TYPE);
 
 
     public static final RegistryEntry<BlockEntityType<?>, BlockEntityType<SpecialSpawnerBlockEntity>> SPECIAL_SPAWNER = HELPER.register("special_spawner", () -> new BlockEntityType<>(SpecialSpawnerBlockEntity::new, ModBlocks.SPECIAL_SPAWNER.get()));

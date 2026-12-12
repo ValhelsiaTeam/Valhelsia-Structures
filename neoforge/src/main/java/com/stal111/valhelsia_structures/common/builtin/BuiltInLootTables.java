@@ -8,7 +8,7 @@ import net.valhelsia.valhelsia_core.api.common.util.ResourceKeyHelper;
 
 public class BuiltInLootTables {
 
-    public static final ResourceKeyHelper<LootTable> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.createKeyHelper(Registries.LOOT_TABLE);
+    public static final ResourceKeyHelper<LootTable> HELPER = ValhelsiaStructures.MOD.getRegistryManager().createKeyHelper(Registries.LOOT_TABLE);
     private static final ResourceKeyHelper<LootTable> CHEST_HELPER = HELPER.inFolder("chests");
 
     public static final ResourceKey<LootTable> CASTLE = CHEST_HELPER.createKey("castle");

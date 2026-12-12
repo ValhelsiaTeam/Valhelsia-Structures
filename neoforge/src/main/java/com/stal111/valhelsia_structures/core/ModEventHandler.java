@@ -9,13 +9,13 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
-import net.valhelsia.valhelsia_core.core.neoforge.ValhelsiaForgeEventHandler;
+import net.valhelsia.valhelsia_core.core.neoforge.ValhelsiaNeoForgeEventHandler;
 
 /**
  * @author Valhelsia Team
  * @since 2023-01-12
  */
-public class ModEventHandler extends ValhelsiaForgeEventHandler {
+public class ModEventHandler extends ValhelsiaNeoForgeEventHandler {
 
     public ModEventHandler(IEventBus modEventBus) {
         super(modEventBus);
@@ -27,7 +27,7 @@ public class ModEventHandler extends ValhelsiaForgeEventHandler {
     }
 
     @Override
-    public void registerForgeEvents(IEventBus eventBus) {
+    public void registerGameEvents(IEventBus eventBus) {
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             eventBus.register(new ScreenEvents());
         }

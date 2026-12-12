@@ -14,7 +14,7 @@ import net.valhelsia.valhelsia_core.api.common.registry.helper.RegistryHelper;
  */
 public class ModStructurePoolElementTypes {
 
-    public static final RegistryHelper<StructurePoolElementType<?>> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.getHelper(Registries.STRUCTURE_POOL_ELEMENT);
+    public static final RegistryHelper<StructurePoolElementType<?>> HELPER = ValhelsiaStructures.MOD.getRegistryManager().getHelper(Registries.STRUCTURE_POOL_ELEMENT);
 
     public static final RegistryEntry<StructurePoolElementType<?>, StructurePoolElementType<ValhelsiaPoolElementWrapper>> VALHELSIA_POOL_ELEMENT_WRAPPER = HELPER.register("valhelsia_pool_element_wrapper", () -> () -> ValhelsiaPoolElementWrapper.CODEC);
     public static final RegistryEntry<StructurePoolElementType<?>, StructurePoolElementType<ValhelsiaSinglePoolElement>> VALHELSIA_SINGLE_POOL_ELEMENT = HELPER.register("valhelsia_single_pool_element", () -> () -> ValhelsiaSinglePoolElement.CODEC);

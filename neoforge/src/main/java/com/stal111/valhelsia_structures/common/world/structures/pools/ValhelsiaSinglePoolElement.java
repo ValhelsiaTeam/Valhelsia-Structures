@@ -21,11 +21,12 @@ public class ValhelsiaSinglePoolElement extends SinglePoolElement {
             templateCodec(),
             processorsCodec(),
             projectionCodec(),
-            overrideLiquidSettingsCodec()
+            overrideLiquidSettingsCodec(),
+            cornerConstraintCodec()
     ).apply(instance, ValhelsiaSinglePoolElement::new));
 
-    public ValhelsiaSinglePoolElement(Either<Identifier, StructureTemplate> template, Holder<StructureProcessorList> processors, StructureTemplatePool.Projection projection, Optional<LiquidSettings> overrideLiquidSettings) {
-        super(template, processors, projection, overrideLiquidSettings);
+    public ValhelsiaSinglePoolElement(Either<Identifier, StructureTemplate> template, Holder<StructureProcessorList> processors, StructureTemplatePool.Projection projection, Optional<LiquidSettings> overrideLiquidSettings, Optional<CornerConstraint> cornerConstraint) {
+        super(template, processors, projection, overrideLiquidSettings, cornerConstraint);
     }
 
     @Override

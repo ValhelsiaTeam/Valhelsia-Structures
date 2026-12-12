@@ -33,18 +33,18 @@ class ModBlockTagsProvider(context: DataProviderContext.Server) : DataForgeBlock
 
         ModBlocks.COLORED_METAL_FRAMED_GLASS.values().forEach {
             tag(BlockTags.IMPERMEABLE).add(it.key())
-            tag(Tags.Blocks.GLASS_BLOCKS_TINTED).add(it.key())
+            tag(Tags.BlockItems.GLASS_BLOCKS_TINTED.block).add(it.key())
         }
 
-        tag(Tags.Blocks.GLASS_BLOCKS_COLORLESS).add(ModBlocks.METAL_FRAMED_GLASS.key())
-        tag(Tags.Blocks.GLASS_PANES).add(ModBlocks.METAL_FRAMED_GLASS_PANE.key())
+        tag(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.block).add(ModBlocks.METAL_FRAMED_GLASS.key())
+        tag(Tags.BlockItems.GLASS_PANES.block).add(ModBlocks.METAL_FRAMED_GLASS_PANE.key())
 
         ModBlocks.COLORED_METAL_FRAMED_GLASS_PANES.values().forEach {
-            tag(Tags.Blocks.GLASS_PANES).add(it.key())
-            tag(Tags.Blocks.GLASS_BLOCKS_TINTED).add(it.key())
+            tag(Tags.BlockItems.GLASS_PANES.block).add(it.key())
+            tag(Tags.BlockItems.GLASS_BLOCKS_TINTED.block).add(it.key())
         }
 
-        tag(Tags.Blocks.GLASS_PANES_COLORLESS).add(ModBlocks.METAL_FRAMED_GLASS_PANE.key())
+        tag(Tags.BlockItems.GLASS_PANES_COLORLESS.block).add(ModBlocks.METAL_FRAMED_GLASS_PANE.key())
         tag(BlockTags.CLIMBABLE).add(ModBlocks.HANGING_VINES_BODY.key(), ModBlocks.HANGING_VINES.key())
         ModBlocks.COLORED_GLAZED_JARS.values().forEach { tag(ModTags.Blocks.COLORED_JARS).add(it.key()) }
         tag(ModTags.Blocks.JARS).add(ModBlocks.GLAZED_JAR.key(), ModBlocks.CRACKED_GLAZED_JAR.key())

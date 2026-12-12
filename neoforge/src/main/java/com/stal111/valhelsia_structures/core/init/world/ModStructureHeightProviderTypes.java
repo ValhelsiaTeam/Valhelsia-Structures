@@ -12,7 +12,7 @@ import net.valhelsia.valhelsia_core.api.common.registry.helper.RegistryHelper;
  */
 public class ModStructureHeightProviderTypes {
 
-    public static final RegistryHelper<StructureHeightProviderType<?>> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.getHelper(ValhelsiaStructures.STRUCTURE_HEIGHT_PROVIDER_TYPES);
+    public static final RegistryHelper<StructureHeightProviderType<?>> HELPER = ValhelsiaStructures.MOD.getRegistryManager().getHelper(ValhelsiaStructures.STRUCTURE_HEIGHT_PROVIDER_TYPES);
 
     public static final RegistryEntry<StructureHeightProviderType<?>, StructureHeightProviderType<DefaultHeightProvider>> DEFAULT_HEIGHT = register("default_height", DefaultHeightProvider.CODEC);
     public static final RegistryEntry<StructureHeightProviderType<?>, StructureHeightProviderType<BelowSurfaceHeightProvider>> BELOW_SURFACE_HEIGHT = register("below_surface_height", BelowSurfaceHeightProvider.CODEC);

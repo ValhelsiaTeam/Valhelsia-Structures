@@ -13,7 +13,7 @@ import net.valhelsia.valhelsia_core.api.common.registry.helper.RegistryHelper;
  */
 public class ModStructureTypes {
 
-    public static final RegistryHelper<StructureType<?>> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.getHelper(Registries.STRUCTURE_TYPE);
+    public static final RegistryHelper<StructureType<?>> HELPER = ValhelsiaStructures.MOD.getRegistryManager().getHelper(Registries.STRUCTURE_TYPE);
 
     public static final RegistryEntry<StructureType<?>, StructureType<ValhelsiaJigsawStructure>> VALHELSIA_JIGSAW_STRUCTURE = HELPER.register("valhelsia_jigsaw_structure", () -> () -> ValhelsiaJigsawStructure.CODEC);
 }

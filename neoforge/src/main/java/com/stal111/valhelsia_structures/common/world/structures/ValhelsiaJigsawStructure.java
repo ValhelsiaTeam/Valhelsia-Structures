@@ -10,10 +10,10 @@ import com.stal111.valhelsia_structures.utils.StructureUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -110,7 +110,7 @@ public class ValhelsiaJigsawStructure extends Structure {
             NoiseColumn columnOfBlocks = generator.getBaseColumn(centerX, centerZ, context.heightAccessor(), context.randomState());
             BlockState topBlock = columnOfBlocks.getBlock(landHeight);
 
-            return topBlock.getFluidState().isEmpty();
+            return topBlock == null || topBlock.getFluidState().isEmpty();
         }
 
         return true;

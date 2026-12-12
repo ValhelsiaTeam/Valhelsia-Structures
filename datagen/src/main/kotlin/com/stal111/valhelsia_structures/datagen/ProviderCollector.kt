@@ -6,11 +6,7 @@ import com.stal111.valhelsia_structures.datagen.loot.ModChestLoot
 import com.stal111.valhelsia_structures.datagen.model.ModBlockModels
 import com.stal111.valhelsia_structures.datagen.model.ModItemModels
 import com.stal111.valhelsia_structures.datagen.recipes.ModRecipeProvider
-import com.stal111.valhelsia_structures.datagen.tags.ModBiomeTagsProvider
-import com.stal111.valhelsia_structures.datagen.tags.ModBlockTagsProvider
-import com.stal111.valhelsia_structures.datagen.tags.ModItemTagsProvider
-import com.stal111.valhelsia_structures.datagen.tags.ModStructureTagsProvider
-import com.stal111.valhelsia_structures.datagen.tags.ModVillagerTradesTagsProvider
+import com.stal111.valhelsia_structures.datagen.tags.*
 import com.stal111.valhelsia_structures.datagen.trades.ModVillagerTrades
 import com.stal111.valhelsia_structures.datagen.worldgen.modifier.ModBiomeModifiers
 import com.stal111.valhelsia_structures.datagen.worldgen.processors.ModProcessorLists
@@ -45,7 +41,7 @@ class ProviderCollector : DataCollector() {
     }
 
     override fun collectRegistryProviders() {
-        val blocks = ValhelsiaStructures.REGISTRY_MANAGER.blockHelper.registryEntries.map { { it.value() } }
+        val blocks = ValhelsiaStructures.MOD.registryManager.blockHelper.registryEntries.map { { it.value() } }
 
         addRecipeProvider(::ModRecipeProvider)
 

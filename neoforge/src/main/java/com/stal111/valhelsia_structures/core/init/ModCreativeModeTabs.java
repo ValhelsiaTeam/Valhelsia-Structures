@@ -21,7 +21,7 @@ import java.util.function.Supplier;
  */
 public class ModCreativeModeTabs {
 
-    public static final RegistryHelper<CreativeModeTab> HELPER = ValhelsiaStructures.REGISTRY_MANAGER.getHelper(Registries.CREATIVE_MODE_TAB);
+    public static final RegistryHelper<CreativeModeTab> HELPER = ValhelsiaStructures.MOD.getRegistryManager().getHelper(Registries.CREATIVE_MODE_TAB);
 
     public static final ImmutableList<Supplier<? extends ItemLike>> HIDDEN_ITEMS = ImmutableList.<Supplier<? extends ItemLike>>builder()
             //.add(ModBlocks.HIBISCUS)
@@ -34,7 +34,7 @@ public class ModCreativeModeTabs {
             .displayItems((parameters, output) -> {
                 List<Item> hiddenItems = HIDDEN_ITEMS.stream().map(supplier -> supplier.get().asItem()).toList();
 
-                ValhelsiaStructures.REGISTRY_MANAGER.getItemHelper().getRegistryEntries().forEach(entry -> {
+                ValhelsiaStructures.MOD.getRegistryManager().getItemHelper().getRegistryEntries().forEach(entry -> {
                     if (!hiddenItems.contains(entry.get())) {
                         output.accept(entry.get());
                     }

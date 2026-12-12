@@ -5,7 +5,6 @@ import com.stal111.valhelsia_structures.core.ValhelsiaStructures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.heightproviders.ConstantHeight;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -24,8 +23,8 @@ public interface StructureHeightProvider {
 
     StructureHeightProviderType<?> getType();
 
-    static WorldGenerationContext getWorldGenerationContext(Structure.GenerationContext context) {
-        return new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor());
+    static VerticalAnchor.Context getVerticalAnchorContext(Structure.GenerationContext context) {
+        return VerticalAnchor.Context.from(context.chunkGenerator(), context.heightAccessor());
     }
 
     static DefaultHeightProvider of(HeightProvider provider) {

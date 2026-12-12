@@ -42,12 +42,12 @@ public record SurfaceHeightProvider(
 
     @Override
     public int minY(BlockPos pos, Structure.GenerationContext context) {
-        return this.minInclusive.resolveY(StructureHeightProvider.getWorldGenerationContext(context));
+        return this.minInclusive.resolveY(StructureHeightProvider.getVerticalAnchorContext(context));
     }
 
     @Override
     public int maxY(BlockPos pos, Structure.GenerationContext context) {
-        return this.maxInclusive.resolveY(StructureHeightProvider.getWorldGenerationContext(context));
+        return this.maxInclusive.resolveY(StructureHeightProvider.getVerticalAnchorContext(context));
     }
 
     @Override
