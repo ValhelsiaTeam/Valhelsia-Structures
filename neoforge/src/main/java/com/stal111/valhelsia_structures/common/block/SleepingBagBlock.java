@@ -188,7 +188,7 @@ public class SleepingBagBlock extends AbstractBedBlock implements SimpleWaterlog
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = super.getStateForPlacement(context);
-        return state != null ? state.setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).is(Fluids.WATER)) : null;
+        return state != null ? state.setValue(WATERLOGGED, context.getClickedFluidState().isSourceOfType(Fluids.WATER)) : null;
     }
 
     @Override
@@ -196,7 +196,7 @@ public class SleepingBagBlock extends AbstractBedBlock implements SimpleWaterlog
         if (!level.isClientSide()) {
             BlockPos facingPos = pos.relative(state.getValue(FACING));
 
-            level.setBlockAndUpdate(facingPos, state.setValue(PART, BedPart.HEAD).setValue(WATERLOGGED, level.getFluidState(facingPos).is(Fluids.WATER)));
+            level.setBlockAndUpdate(facingPos, state.setValue(PART, BedPart.HEAD).setValue(WATERLOGGED, level.getFluidState(facingPos).isSourceOfType(Fluids.WATER)));
             level.updateNeighborsAt(pos, Blocks.AIR);
 
             state.updateNeighbourShapes(level, pos, 3);

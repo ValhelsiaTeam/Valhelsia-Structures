@@ -86,7 +86,7 @@ public class CutPostBlock extends Block implements SimpleWaterloggedBlock {
         return this.defaultBlockState()
                 .setValue(FACING, facing)
                 .setValue(ATTACHED, this.shouldAttach(level, pos, facing))
-                .setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
+                .setValue(WATERLOGGED, context.getClickedFluidState().isSourceOfType(Fluids.WATER));
     }
 
     @Override

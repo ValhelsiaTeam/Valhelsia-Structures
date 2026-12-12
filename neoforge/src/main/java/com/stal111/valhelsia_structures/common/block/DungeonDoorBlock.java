@@ -113,7 +113,7 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
                 }
             }
         }
-        boolean flag = level.getFluidState(pos).getType() == Fluids.WATER;
+        boolean flag = context.getClickedFluidState().isSourceOfType(Fluids.WATER);
 
         return this.defaultBlockState().setValue(FACING, horizontalDir.getOpposite()).setValue(WATERLOGGED, flag);
     }
@@ -142,7 +142,7 @@ public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, E
 
                 if (!offsetPos.equals(pos)) {
                     DungeonDoorPart part = DungeonDoorPart.byColumnAndRow(column.ordinal(), i);
-                    boolean flag = world.getFluidState(offsetPos).getType() == Fluids.WATER;
+                    boolean flag = world.getFluidState(offsetPos).isSourceOfType(Fluids.WATER);
 
                     world.setBlock(offsetPos, state.setValue(PART, part).setValue(WATERLOGGED, flag), 3);
                 }

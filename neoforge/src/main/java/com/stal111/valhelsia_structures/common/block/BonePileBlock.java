@@ -92,7 +92,7 @@ public class BonePileBlock extends Block implements SimpleWaterloggedBlock {
             return state.setValue(LAYERS, Math.min(5, state.getValue(LAYERS) + 1));
         }
 
-        return this.defaultBlockState().setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
+        return this.defaultBlockState().setValue(WATERLOGGED, context.getClickedFluidState().isSourceOfType(Fluids.WATER));
     }
 
     @Override

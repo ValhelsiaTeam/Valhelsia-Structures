@@ -136,7 +136,7 @@ public class ExplorersTentBlock extends AbstractBedBlock implements SimpleWaterl
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        boolean flag = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
+        boolean flag = context.getClickedFluidState().isSourceOfType(Fluids.WATER);
         return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(WATERLOGGED, flag);
     }
 

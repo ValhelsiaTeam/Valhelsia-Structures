@@ -80,7 +80,7 @@ public class WitchHutLegProcessor implements StructureProcessor {
             return baseState;
         }
 
-        return baseState.setValue(BlockStateProperties.WATERLOGGED, existingState.getFluidState().is(Fluids.WATER));
+        return baseState.setValue(BlockStateProperties.WATERLOGGED, existingState.getFluidState().isSourceOfType(Fluids.WATER));
     }
 
     @Override

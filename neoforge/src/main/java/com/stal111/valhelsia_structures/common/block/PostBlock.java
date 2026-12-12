@@ -67,7 +67,7 @@ public class PostBlock extends RotatedPillarBlock implements SimpleWaterloggedBl
         return this.defaultBlockState()
                 .setValue(AXIS, axis)
                 .setValue(ATTACHED, this.shouldAttach(level, pos, axis))
-                .setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
+                .setValue(WATERLOGGED, context.getClickedFluidState().isSourceOfType(Fluids.WATER));
     }
 
     @Override

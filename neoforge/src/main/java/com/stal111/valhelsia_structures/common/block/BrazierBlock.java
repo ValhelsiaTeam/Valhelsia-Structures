@@ -79,7 +79,7 @@ public class BrazierBlock extends Block implements SimpleWaterloggedBlock {
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        boolean flag = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
+        boolean flag = context.getClickedFluidState().isSourceOfType(Fluids.WATER);
 
         return this.defaultBlockState().setValue(WATERLOGGED, flag).setValue(LIT, !flag);
     }
