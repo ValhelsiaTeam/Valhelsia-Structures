@@ -3,10 +3,10 @@ package com.stal111.valhelsia_structures.common.block;
 import com.stal111.valhelsia_structures.common.block.entity.SpecialSpawnerBlockEntity;
 import com.stal111.valhelsia_structures.core.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -38,8 +38,12 @@ public class SpecialSpawnerBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public int getExpDrop(BlockState state, LevelAccessor level, BlockPos pos, @org.jetbrains.annotations.Nullable BlockEntity blockEntity, @org.jetbrains.annotations.Nullable Entity breaker, ItemStack tool) {
-        return 10 + level.getRandom().nextInt(15) + level.getRandom().nextInt(15);
+    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience, @Nullable Entity breaker) {
+        super.spawnAfterBreak(state, level, pos, tool, dropExperience, breaker);
+        if (dropExperience) {
+            int experience = 10 + level.getRandom().nextInt(15) + level.getRandom().nextInt(15);
+            this.popExperience(level, pos, experience);
+        }
     }
 
     @Nullable
