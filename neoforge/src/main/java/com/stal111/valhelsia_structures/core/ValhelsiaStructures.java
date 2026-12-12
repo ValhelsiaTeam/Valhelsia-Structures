@@ -1,6 +1,7 @@
 package com.stal111.valhelsia_structures.core;
 
 import com.mojang.logging.LogUtils;
+import com.stal111.valhelsia_structures.client.ModClientRegistryCollector;
 import com.stal111.valhelsia_structures.common.CommonSetup;
 import com.stal111.valhelsia_structures.common.world.structures.height.StructureHeightProviderType;
 import com.stal111.valhelsia_structures.core.config.ModConfig;
@@ -40,6 +41,7 @@ public class ValhelsiaStructures {
     public ValhelsiaStructures(IEventBus eventBus, ModContainer modContainer) {
         MOD.configure()
                 .addRegistryCollector(ModRegistries::new)
+                .addClientRegistryCollector(() -> ModClientRegistryCollector::new)
                 .addEventHandler(new ModEventHandler(eventBus))
                 .register();
 
