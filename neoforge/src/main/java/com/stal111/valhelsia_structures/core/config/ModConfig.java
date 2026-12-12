@@ -1,7 +1,6 @@
 package com.stal111.valhelsia_structures.core.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
-import org.apache.commons.lang3.tuple.Pair;
 
 /**
  * Mod Config <br>
@@ -13,11 +12,14 @@ import org.apache.commons.lang3.tuple.Pair;
 public class ModConfig {
 
     public static final ModConfigSpec CLIENT_SPEC;
-    public static final ClientConfig CLIENT;
 
     static {
-        final Pair<ClientConfig, ModConfigSpec> clientSpecPair = new ModConfigSpec.Builder().configure(ClientConfig::new);
-        CLIENT_SPEC = clientSpecPair.getRight();
-        CLIENT = clientSpecPair.getLeft();
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+
+        ClientConfig.FURNITURE_WARNING_ENABLED.setConfiguredValue(value -> builder
+                .comment("Show a warning if Valhelsia Furniture is not installed before world creation.")
+                .define("furniture_warning", value));
+
+        CLIENT_SPEC = builder.build();
     }
 }
