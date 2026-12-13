@@ -8,8 +8,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -25,7 +23,7 @@ import javax.annotation.Nullable;
  * @author Valhelsia Team
  * @version 1.19 - 0.2.0
  */
-public class SpecialSpawnerBlock extends Block implements EntityBlock {
+public class SpecialSpawnerBlock extends BaseEntityBlock {
 
     public SpecialSpawnerBlock(Properties properties) {
         super(properties);

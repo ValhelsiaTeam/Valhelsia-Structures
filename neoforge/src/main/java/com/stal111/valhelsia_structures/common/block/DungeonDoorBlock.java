@@ -44,7 +44,7 @@ import java.util.Map;
 /**
  * @author Valhelsia Team
  */
-public class DungeonDoorBlock extends Block implements SimpleWaterloggedBlock, EntityBlock {
+public class DungeonDoorBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
 
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<DungeonDoorPart> PART = ModBlockStateProperties.DUNGEON_DOOR_PART;

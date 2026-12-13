@@ -31,8 +31,6 @@ kotlin {
 neoForge {
     version = neo_version
 
-    accessTransformers.from(neoforgeProject.file("src/main/resources/META-INF/accesstransformer.cfg"))
-
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
