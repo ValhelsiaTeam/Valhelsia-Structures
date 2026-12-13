@@ -3,6 +3,7 @@ package com.stal111.valhelsia_structures.common.block.entity;
 import com.mojang.datafixers.util.Either;
 import com.stal111.valhelsia_structures.common.block.SpecialBaseSpawner;
 import com.stal111.valhelsia_structures.core.init.ModBlockEntities;
+import com.stal111.valhelsia_structures.core.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
@@ -15,7 +16,6 @@ import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.Spawner;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -38,7 +38,7 @@ public class SpecialSpawnerBlockEntity extends BlockEntity implements Spawner {
     private final SpecialBaseSpawner spawner = new SpecialBaseSpawner() {
         @Override
         public void broadcastEvent(Level level, @Nonnull BlockPos pos, int i) {
-            level.blockEvent(pos, Blocks.SPAWNER, i, 0);
+            level.blockEvent(pos, ModBlocks.SPECIAL_SPAWNER.get(), i, 0);
         }
 
         @Override
