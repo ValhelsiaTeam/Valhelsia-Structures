@@ -8,7 +8,6 @@ import com.stal111.valhelsia_structures.core.config.ModConfig;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.valhelsia.valhelsia_core.ValhelsiaCore;
@@ -28,11 +27,10 @@ public class ValhelsiaStructures {
 
     public static final ModDefinition MOD = ModDefinition.of(MOD_ID);
 
-    public ValhelsiaStructures(IEventBus eventBus, ModContainer modContainer) {
+    public ValhelsiaStructures(ModContainer modContainer) {
         MOD.configure()
                 .addRegistryCollector(ModRegistries::new)
                 .addClientRegistryCollector(() -> ModClientRegistryCollector::new)
-                .addEventHandler(new ModEventHandler(eventBus))
                 .addCommonSetup(CommonSetup::new)
                 .addClientSetup(() -> ClientSetup::new)
                 .addBuiltinPack(ValhelsiaStructures.identifier("resourcepacks/furnished"), PackType.SERVER_DATA, Component.translatable("pack.valhelsia_structures.furnished.title"), true, ValhelsiaStructures::isFurnitureInstalled)

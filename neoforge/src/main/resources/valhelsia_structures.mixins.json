@@ -8,6 +8,9 @@
     "LakesFeatureMixin",
     "PillagerEntityMixin"
   ],
+  "client": [
+    "CreateWorldScreenMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
