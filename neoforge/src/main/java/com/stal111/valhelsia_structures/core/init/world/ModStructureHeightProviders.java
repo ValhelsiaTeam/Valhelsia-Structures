@@ -2,6 +2,7 @@ package com.stal111.valhelsia_structures.core.init.world;
 
 import com.mojang.serialization.MapCodec;
 import com.stal111.valhelsia_structures.common.world.structures.height.*;
+import com.stal111.valhelsia_structures.core.ModRegistries;
 import com.stal111.valhelsia_structures.core.ValhelsiaStructures;
 import net.valhelsia.valhelsia_core.api.common.registry.RegistryEntry;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.RegistryHelper;
@@ -12,7 +13,7 @@ import net.valhelsia.valhelsia_core.api.common.registry.helper.RegistryHelper;
  */
 public class ModStructureHeightProviders {
 
-    public static final RegistryHelper<MapCodec<? extends StructureHeightProvider>> HELPER = ValhelsiaStructures.MOD.getRegistryManager().getHelper(ValhelsiaStructures.STRUCTURE_HEIGHT_PROVIDER);
+    public static final RegistryHelper<MapCodec<? extends StructureHeightProvider>> HELPER = ValhelsiaStructures.MOD.getRegistryManager().getHelper(ModRegistries.STRUCTURE_HEIGHT_PROVIDER);
 
     public static final RegistryEntry<MapCodec<? extends StructureHeightProvider>, MapCodec<DefaultHeightProvider>> DEFAULT_HEIGHT = register("default_height", DefaultHeightProvider.CODEC);
     public static final RegistryEntry<MapCodec<? extends StructureHeightProvider>, MapCodec<BelowSurfaceHeightProvider>> BELOW_SURFACE_HEIGHT = register("below_surface_height", BelowSurfaceHeightProvider.CODEC);

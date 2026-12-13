@@ -2,6 +2,7 @@ package com.stal111.valhelsia_structures.common.world.structures.height;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import com.stal111.valhelsia_structures.core.ModRegistries;
 import com.stal111.valhelsia_structures.core.ValhelsiaStructures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -19,7 +20,7 @@ import java.util.function.Function;
  */
 public interface StructureHeightProvider {
 
-    Codec<StructureHeightProvider> CODEC = ValhelsiaStructures.STRUCTURE_HEIGHT_PROVIDER_REGISTRY.byNameCodec().dispatch(StructureHeightProvider::codec, Function.identity());
+    Codec<StructureHeightProvider> CODEC = ModRegistries.STRUCTURE_HEIGHT_PROVIDER_REGISTRY.byNameCodec().dispatch(StructureHeightProvider::codec, Function.identity());
 
     OptionalInt sample(BlockPos pos, Structure.GenerationContext context);
 

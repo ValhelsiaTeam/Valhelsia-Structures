@@ -1,8 +1,15 @@
 package com.stal111.valhelsia_structures.core;
 
+import com.mojang.serialization.MapCodec;
+import com.stal111.valhelsia_structures.common.world.structures.height.StructureHeightProvider;
 import com.stal111.valhelsia_structures.core.init.*;
-import com.stal111.valhelsia_structures.core.init.world.*;
+import com.stal111.valhelsia_structures.core.init.world.ModStructureHeightProviders;
+import com.stal111.valhelsia_structures.core.init.world.ModStructurePoolElementTypes;
+import com.stal111.valhelsia_structures.core.init.world.ModStructureProcessors;
+import com.stal111.valhelsia_structures.core.init.world.ModStructureTypes;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.valhelsia.valhelsia_core.api.common.registry.RegistryCollector;
 
 /**
@@ -10,6 +17,9 @@ import net.valhelsia.valhelsia_core.api.common.registry.RegistryCollector;
  * @since 2022-12-19
  */
 public class ModRegistries extends RegistryCollector {
+
+    public static final ResourceKey<Registry<MapCodec<? extends StructureHeightProvider>>> STRUCTURE_HEIGHT_PROVIDER = ResourceKey.createRegistryKey(ValhelsiaStructures.identifier("worldgen/structure_height_provider"));
+    public static Registry<MapCodec<? extends StructureHeightProvider>> STRUCTURE_HEIGHT_PROVIDER_REGISTRY = createRegistry(STRUCTURE_HEIGHT_PROVIDER);
 
     public ModRegistries(String modId) {
         super(modId);
@@ -26,6 +36,6 @@ public class ModRegistries extends RegistryCollector {
         this.addHelper(Registries.STRUCTURE_PROCESSOR, ModStructureProcessors.class);
         this.addHelper(Registries.SOUND_EVENT, ModSoundEvents.class);
         this.addHelper(Registries.CREATIVE_MODE_TAB, ModCreativeModeTabs.class);
-        this.addHelper(ValhelsiaStructures.STRUCTURE_HEIGHT_PROVIDER, ModStructureHeightProviders.class);
+        this.addHelper(STRUCTURE_HEIGHT_PROVIDER, ModStructureHeightProviders.class);
     }
 }
