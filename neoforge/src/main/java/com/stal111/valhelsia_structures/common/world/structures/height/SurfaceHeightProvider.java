@@ -2,7 +2,6 @@ package com.stal111.valhelsia_structures.common.world.structures.height;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.stal111.valhelsia_structures.core.init.world.ModStructureHeightProviderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
@@ -51,7 +50,7 @@ public record SurfaceHeightProvider(
     }
 
     @Override
-    public StructureHeightProviderType<?> getType() {
-        return ModStructureHeightProviderTypes.SURFACE_HEIGHT.get();
+    public MapCodec<? extends StructureHeightProvider> codec() {
+        return CODEC;
     }
 }

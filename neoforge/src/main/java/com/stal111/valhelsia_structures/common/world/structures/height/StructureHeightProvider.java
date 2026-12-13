@@ -1,6 +1,7 @@
 package com.stal111.valhelsia_structures.common.world.structures.height;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.stal111.valhelsia_structures.core.ValhelsiaStructures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -10,6 +11,7 @@ import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 import java.util.OptionalInt;
+import java.util.function.Function;
 
 /**
  * @author Valhelsia Team
@@ -17,11 +19,11 @@ import java.util.OptionalInt;
  */
 public interface StructureHeightProvider {
 
-    Codec<StructureHeightProvider> CODEC = Codec.lazyInitialized(ValhelsiaStructures.STRUCTURE_HEIGHT_PROVIDER_TYPES_REGISTRY::byNameCodec).dispatch(StructureHeightProvider::getType, StructureHeightProviderType::codec);
+    Codec<StructureHeightProvider> CODEC = ValhelsiaStructures.STRUCTURE_HEIGHT_PROVIDER_REGISTRY.byNameCodec().dispatch(StructureHeightProvider::codec, Function.identity());
 
     OptionalInt sample(BlockPos pos, Structure.GenerationContext context);
 
-    StructureHeightProviderType<?> getType();
+    MapCodec<? extends StructureHeightProvider> codec();
 
     static VerticalAnchor.Context getVerticalAnchorContext(Structure.GenerationContext context) {
         return VerticalAnchor.Context.from(context.chunkGenerator(), context.heightAccessor());

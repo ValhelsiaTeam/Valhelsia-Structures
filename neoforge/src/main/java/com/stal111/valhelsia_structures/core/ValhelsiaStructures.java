@@ -1,10 +1,11 @@
 package com.stal111.valhelsia_structures.core;
 
 import com.mojang.logging.LogUtils;
+import com.mojang.serialization.MapCodec;
 import com.stal111.valhelsia_structures.client.ClientSetup;
 import com.stal111.valhelsia_structures.client.ModClientRegistryCollector;
 import com.stal111.valhelsia_structures.common.CommonSetup;
-import com.stal111.valhelsia_structures.common.world.structures.height.StructureHeightProviderType;
+import com.stal111.valhelsia_structures.common.world.structures.height.StructureHeightProvider;
 import com.stal111.valhelsia_structures.core.config.ModConfig;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
@@ -35,8 +36,8 @@ public class ValhelsiaStructures {
 
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public static final ResourceKey<Registry<StructureHeightProviderType<?>>> STRUCTURE_HEIGHT_PROVIDER_TYPES = ResourceKey.createRegistryKey(ValhelsiaStructures.identifier("structure_height_provider_types"));
-    public static final Registry<StructureHeightProviderType<?>> STRUCTURE_HEIGHT_PROVIDER_TYPES_REGISTRY = new RegistryBuilder<>(STRUCTURE_HEIGHT_PROVIDER_TYPES).create();
+    public static final ResourceKey<Registry<MapCodec<? extends StructureHeightProvider>>> STRUCTURE_HEIGHT_PROVIDER = ResourceKey.createRegistryKey(ValhelsiaStructures.identifier("worldgen/structure_height_provider"));
+    public static final Registry<MapCodec<? extends StructureHeightProvider>> STRUCTURE_HEIGHT_PROVIDER_REGISTRY = new RegistryBuilder<>(STRUCTURE_HEIGHT_PROVIDER).create();
 
     public static final ModDefinition MOD = ModDefinition.of(MOD_ID);
 
@@ -51,7 +52,7 @@ public class ValhelsiaStructures {
                 .register();
 
         // Event Listeners
-        eventBus.addListener(NewRegistryEvent.class, event -> event.register(STRUCTURE_HEIGHT_PROVIDER_TYPES_REGISTRY));
+        eventBus.addListener(NewRegistryEvent.class, event -> event.register(STRUCTURE_HEIGHT_PROVIDER_REGISTRY));
 
         // Config
         modContainer.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, ModConfig.CLIENT_SPEC);

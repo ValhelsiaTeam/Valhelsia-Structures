@@ -26,6 +26,6 @@ public class ModRegistries extends RegistryCollector {
         this.addHelper(Registries.STRUCTURE_PROCESSOR, ModStructureProcessors.class);
         this.addHelper(Registries.SOUND_EVENT, ModSoundEvents.class);
         this.addHelper(Registries.CREATIVE_MODE_TAB, ModCreativeModeTabs.class);
-        this.addHelper(ValhelsiaStructures.STRUCTURE_HEIGHT_PROVIDER_TYPES, ModStructureHeightProviderTypes.class);
+        this.addHelper(ValhelsiaStructures.STRUCTURE_HEIGHT_PROVIDER, ModStructureHeightProviders.class);
     }
 }

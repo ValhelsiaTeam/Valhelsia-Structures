@@ -2,7 +2,6 @@ package com.stal111.valhelsia_structures.common.world.structures.height;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.stal111.valhelsia_structures.core.init.world.ModStructureHeightProviderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.levelgen.NoiseColumn;
@@ -73,7 +72,7 @@ public record AirPocketHeightProvider(BoundedHeightProvider range, int maxAirHei
     }
 
     @Override
-    public StructureHeightProviderType<?> getType() {
-        return ModStructureHeightProviderTypes.AIR_POCKET_HEIGHT.get();
+    public MapCodec<? extends StructureHeightProvider> codec() {
+        return CODEC;
     }
 }
