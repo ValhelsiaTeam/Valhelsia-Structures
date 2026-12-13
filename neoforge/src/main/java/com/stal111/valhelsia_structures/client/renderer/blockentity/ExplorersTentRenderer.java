@@ -37,17 +37,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.valhelsia.valhelsia_core.api.client.CustomRenderBoundingBox;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Explorers Tent Renderer <br>
- * Valhelsia Structures - com.stal111.valhelsia_structures.client.renderer.entity.block.ExplorersTentRenderer
- *
  * @author Valhelsia Team
- * @version 1.18.2 - 0.2.0
- * @since 2021-10-03
  */
-public class ExplorersTentRenderer implements BlockEntityRenderer<ExplorersTentBlockEntity, ExplorersTentRenderState> {
+public class ExplorersTentRenderer implements BlockEntityRenderer<ExplorersTentBlockEntity, ExplorersTentRenderState>, CustomRenderBoundingBox<ExplorersTentBlockEntity> {
 
     public static final SpriteId TENT_MATERIAL = Sheets.BLOCKS_MAPPER.apply(ValhelsiaStructures.identifier("explorers_tent/explorers_tent"));
     public static final SpriteId TENT_STICKS_MATERIAL = Sheets.BLOCKS_MAPPER.apply(ValhelsiaStructures.identifier("explorers_tent/explorers_tent_sticks"));

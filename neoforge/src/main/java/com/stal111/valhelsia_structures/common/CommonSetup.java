@@ -6,15 +6,11 @@ import com.stal111.valhelsia_structures.core.init.other.FlintAndSteelRegistry;
 import com.stal111.valhelsia_structures.core.init.other.ModBlockTransformers;
 
 /**
- * Common Setup <br>
- * Valhelsia Structures - com.stal111.valhelsia_structures.common.CommonSetup
- *
  * @author Valhelsia Team
- * @since 2021-02-14
  */
 public class CommonSetup {
 
-    public static void setup() {
+    public CommonSetup() {
         FlammableRegistry.register();
 
         ModBlockTransformers.register();

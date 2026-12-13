@@ -1,20 +1,22 @@
 package com.stal111.valhelsia_structures.core;
 
 import com.mojang.logging.LogUtils;
+import com.stal111.valhelsia_structures.client.ClientSetup;
 import com.stal111.valhelsia_structures.client.ModClientRegistryCollector;
 import com.stal111.valhelsia_structures.common.CommonSetup;
 import com.stal111.valhelsia_structures.common.world.structures.height.StructureHeightProviderType;
 import com.stal111.valhelsia_structures.core.config.ModConfig;
 import net.minecraft.core.Registry;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.packs.PackType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegistryBuilder;
+import net.valhelsia.valhelsia_core.ValhelsiaCore;
 import net.valhelsia.valhelsia_core.core.ModDefinition;
 import org.slf4j.Logger;
 
@@ -43,10 +45,12 @@ public class ValhelsiaStructures {
                 .addRegistryCollector(ModRegistries::new)
                 .addClientRegistryCollector(() -> ModClientRegistryCollector::new)
                 .addEventHandler(new ModEventHandler(eventBus))
+                .addCommonSetup(CommonSetup::new)
+                .addClientSetup(() -> ClientSetup::new)
+                .addBuiltinPack(ValhelsiaStructures.identifier("resourcepacks/furnished"), PackType.SERVER_DATA, Component.translatable("pack.valhelsia_structures.furnished.title"), true, ValhelsiaStructures::isFurnitureInstalled)
                 .register();
 
         // Event Listeners
-        eventBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(CommonSetup::setup));
         eventBus.addListener(NewRegistryEvent.class, event -> event.register(STRUCTURE_HEIGHT_PROVIDER_TYPES_REGISTRY));
 
         // Config
@@ -54,7 +58,7 @@ public class ValhelsiaStructures {
     }
 
     public static boolean isFurnitureInstalled() {
-        return ModList.get().isLoaded("valhelsia_furniture");
+        return ValhelsiaCore.INSTANCE.getPlatform().isModLoaded("valhelsia_furniture");
     }
 
     public static Identifier identifier(String path) {
