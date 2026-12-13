@@ -7,16 +7,13 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.stal111.valhelsia_structures.common.world.structures.ValhelsiaJigsawStructure;
 import com.stal111.valhelsia_structures.common.world.structures.pools.ValhelsiaPoolElementWrapper;
 import net.minecraft.world.level.levelgen.Beardifier;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
-import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.world.level.levelgen.structure.StructureStart;
-import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
+import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Slice;
 
 import java.util.function.Predicate;
 
@@ -48,9 +45,9 @@ public class BeardifierMixin {
     )
     private static StructureTemplatePool.Projection valhelsia_skipNoneTerrainAdjustment(
             StructureTemplatePool.Projection original,
-            @Local StructureStart start,
-            @Local TerrainAdjustment terrainAdjustment,
-            @Local PoolElementStructurePiece poolPiece
+            @Local(name = "start") StructureStart start,
+            @Local(name = "terrainAdjustment") TerrainAdjustment terrainAdjustment,
+            @Local(name = "poolPiece") PoolElementStructurePiece poolPiece
     ) {
         if (original == StructureTemplatePool.Projection.RIGID && valhelsia_getEffectiveTerrainAdjustment(start, poolPiece, terrainAdjustment) == TerrainAdjustment.NONE) {
             return StructureTemplatePool.Projection.TERRAIN_MATCHING;
@@ -61,10 +58,19 @@ public class BeardifierMixin {
 
     @WrapOperation(
             method = "forStructuresInChunk",
+            slice = @Slice(
+                    from = @At(
+                            value = "INVOKE",
+                            target = "Lnet/minecraft/world/level/levelgen/structure/pools/StructurePoolElement;getProjection()Lnet/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool$Projection;"
+                    ),
+                    to = @At(
+                            value = "INVOKE",
+                            target = "Lnet/minecraft/world/level/levelgen/structure/PoolElementStructurePiece;getJunctions()Ljava/util/List;"
+                    )
+            ),
             at = @At(
                     value = "NEW",
-                    target = "(Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Lnet/minecraft/world/level/levelgen/structure/TerrainAdjustment;I)Lnet/minecraft/world/level/levelgen/Beardifier$Rigid;",
-                    ordinal = 1
+                    target = "(Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Lnet/minecraft/world/level/levelgen/structure/TerrainAdjustment;I)Lnet/minecraft/world/level/levelgen/Beardifier$Rigid;"
             )
     )
     private static Beardifier.Rigid valhelsia_overrideTerrainAdjustment(
@@ -72,8 +78,8 @@ public class BeardifierMixin {
             TerrainAdjustment terrainAdjustment,
             int groundLevelDelta,
             Operation<Beardifier.Rigid> original,
-            @Local StructureStart start,
-            @Local PoolElementStructurePiece poolPiece
+            @Local(name = "start") StructureStart start,
+            @Local(name = "poolPiece") PoolElementStructurePiece poolPiece
     ) {
         terrainAdjustment = valhelsia_getEffectiveTerrainAdjustment(start, poolPiece, terrainAdjustment);
         return original.call(box, terrainAdjustment, groundLevelDelta);
