@@ -16,6 +16,7 @@ import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.Spawner;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -46,7 +47,7 @@ public class SpecialSpawnerBlockEntity extends BlockEntity implements Spawner {
             super.setNextSpawnData(level, pos, spawnData);
             if (level != null) {
                 BlockState state = level.getBlockState(pos);
-                level.sendBlockUpdated(pos, state, state, 4);
+                level.sendBlockUpdated(pos, state, state, Block.UPDATE_NONE);
             }
         }
 
@@ -89,7 +90,7 @@ public class SpecialSpawnerBlockEntity extends BlockEntity implements Spawner {
     @Nonnull
     @Override
     public @NotNull CompoundTag getUpdateTag(HolderGetter.Provider lookupProvider) {
-        CompoundTag tag = this.saveWithoutMetadata(lookupProvider);
+        CompoundTag tag = this.saveCustomOnly(lookupProvider);
         tag.remove("SpawnPotentials");
         return tag;
     }

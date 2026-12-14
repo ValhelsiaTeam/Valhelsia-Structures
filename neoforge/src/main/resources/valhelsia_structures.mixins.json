@@ -4,6 +4,8 @@
   "compatibilityLevel": "JAVA_25",
   "package": "com.stal111.valhelsia_structures.core.mixin",
   "mixins": [
+    "BaseSpawnerAccessor",
+    "BaseSpawnerMixin",
     "BeardifierMixin",
     "LakesFeatureMixin",
     "PillagerEntityMixin"
