@@ -12,10 +12,6 @@ configurations {
 }
 
 loom {
-    mixin {
-        add sourceSets.main, "${mod_id}.refmap.json"
-    }
-
     mods {
         "${mod_id}" {
             sourceSet sourceSets.main
@@ -53,6 +49,7 @@ tasks.named("processResources", ProcessResources).configure {
     dependsOn(configurations.commonResources)
     from(configurations.commonResources) {
         exclude("META-INF/accesstransformer.cfg")
+        exclude("data/valhelsia_structures/neoforge/**")
         exclude(".cache/**")
     }
 
@@ -81,6 +78,7 @@ tasks.named("sourcesJar", Jar).configure {
     dependsOn(configurations.commonResources)
     from(configurations.commonResources) {
         exclude("META-INF/accesstransformer.cfg")
+        exclude("data/valhelsia_structures/neoforge/**")
         exclude(".cache/**")
     }
 }
