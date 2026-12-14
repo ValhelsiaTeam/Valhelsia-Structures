@@ -5,7 +5,7 @@ import com.stal111.valhelsia_structures.block.CutPostBlock
 import com.stal111.valhelsia_structures.block.PostBlock
 import com.stal111.valhelsia_structures.block.entity.ExplorersTentBlockEntity
 import com.stal111.valhelsia_structures.block.properties.ModBlockStateProperties
-import com.stal111.valhelsia_structures.core.init.ModBlocks
+import com.stal111.valhelsia_structures.init.ModBlocks
 import com.stal111.valhelsia_structures.datagen.model.ModTextureMapping.brazier
 import com.stal111.valhelsia_structures.datagen.model.ModTextureMapping.bundledPosts
 import com.stal111.valhelsia_structures.datagen.model.ModTextureMapping.jar

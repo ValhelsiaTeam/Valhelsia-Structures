@@ -1,7 +1,7 @@
 package com.stal111.valhelsia_structures.datagen.tags
 
-import com.stal111.valhelsia_structures.core.init.ModBlocks
-import com.stal111.valhelsia_structures.core.init.ModTags
+import com.stal111.valhelsia_structures.init.ModBlocks
+import com.stal111.valhelsia_structures.init.ModTags
 import net.minecraft.core.HolderLookup
 import net.minecraft.references.BlockItemIds
 import net.minecraft.tags.BlockTags

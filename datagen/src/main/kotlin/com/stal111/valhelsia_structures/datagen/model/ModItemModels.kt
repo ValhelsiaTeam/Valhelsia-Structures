@@ -1,6 +1,6 @@
 package com.stal111.valhelsia_structures.datagen.model
 
-import com.stal111.valhelsia_structures.core.init.ModItems
+import com.stal111.valhelsia_structures.init.ModItems
 import net.minecraft.client.data.models.ItemModelGenerators
 import net.minecraft.client.data.models.model.ModelTemplates
 import net.minecraft.world.item.Items

@@ -2,7 +2,7 @@ package com.stal111.valhelsia_structures.block;
 
 import com.stal111.valhelsia_structures.block.entity.ExplorersTentBlockEntity;
 import com.stal111.valhelsia_structures.block.properties.ModBlockStateProperties;
-import com.stal111.valhelsia_structures.core.init.ModTags;
+import com.stal111.valhelsia_structures.init.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;

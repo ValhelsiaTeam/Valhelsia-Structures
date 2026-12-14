@@ -1,6 +1,6 @@
 package com.stal111.valhelsia_structures.block;
 
-import com.stal111.valhelsia_structures.core.mixin.BaseSpawnerAccessor;
+import com.stal111.valhelsia_structures.mixin.BaseSpawnerAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.InclusiveRange;

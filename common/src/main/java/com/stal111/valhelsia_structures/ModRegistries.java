@@ -1,11 +1,11 @@
 package com.stal111.valhelsia_structures;
 
 import com.mojang.serialization.MapCodec;
-import com.stal111.valhelsia_structures.core.init.*;
-import com.stal111.valhelsia_structures.core.init.world.ModStructureHeightProviders;
-import com.stal111.valhelsia_structures.core.init.world.ModStructurePoolElementTypes;
-import com.stal111.valhelsia_structures.core.init.world.ModStructureProcessors;
-import com.stal111.valhelsia_structures.core.init.world.ModStructureTypes;
+import com.stal111.valhelsia_structures.init.*;
+import com.stal111.valhelsia_structures.init.world.ModStructureHeightProviders;
+import com.stal111.valhelsia_structures.init.world.ModStructurePoolElementTypes;
+import com.stal111.valhelsia_structures.init.world.ModStructureProcessors;
+import com.stal111.valhelsia_structures.init.world.ModStructureTypes;
 import com.stal111.valhelsia_structures.level.structure.heightprovider.StructureHeightProvider;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;

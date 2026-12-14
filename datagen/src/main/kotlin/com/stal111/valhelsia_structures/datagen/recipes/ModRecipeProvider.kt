@@ -1,6 +1,6 @@
 package com.stal111.valhelsia_structures.datagen.recipes
 
-import com.stal111.valhelsia_structures.core.init.ModBlocks
+import com.stal111.valhelsia_structures.init.ModBlocks
 import net.minecraft.advancements.Advancement
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.data.recipes.CustomCraftingRecipeBuilder

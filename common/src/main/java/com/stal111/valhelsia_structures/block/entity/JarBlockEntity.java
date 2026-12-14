@@ -1,6 +1,6 @@
 package com.stal111.valhelsia_structures.block.entity;
 
-import com.stal111.valhelsia_structures.core.init.ModBlockEntities;
+import com.stal111.valhelsia_structures.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Clearable;

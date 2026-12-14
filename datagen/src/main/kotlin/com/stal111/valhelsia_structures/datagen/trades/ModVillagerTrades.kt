@@ -1,8 +1,8 @@
 package com.stal111.valhelsia_structures.datagen.trades
 
 import com.stal111.valhelsia_structures.builtin.BuiltInVillagerTrades
-import com.stal111.valhelsia_structures.core.init.ModItems
-import com.stal111.valhelsia_structures.core.init.ModTags
+import com.stal111.valhelsia_structures.init.ModItems
+import com.stal111.valhelsia_structures.init.ModTags
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext

@@ -3,7 +3,7 @@ package com.stal111.valhelsia_structures.level.structure.pools;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.stal111.valhelsia_structures.core.init.world.ModStructurePoolElementTypes;
+import com.stal111.valhelsia_structures.init.world.ModStructurePoolElementTypes;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Rotation;

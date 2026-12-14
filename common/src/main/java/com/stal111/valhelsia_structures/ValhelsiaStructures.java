@@ -3,6 +3,7 @@ package com.stal111.valhelsia_structures;
 import com.mojang.logging.LogUtils;
 import com.stal111.valhelsia_structures.client.ClientSetup;
 import com.stal111.valhelsia_structures.client.ModClientRegistryCollector;
+import com.stal111.valhelsia_structures.setup.CommonSetup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;

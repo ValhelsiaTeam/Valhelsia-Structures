@@ -2,7 +2,7 @@ package com.stal111.valhelsia_structures.level.structure.pools;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.stal111.valhelsia_structures.core.init.world.ModStructurePoolElementTypes;
+import com.stal111.valhelsia_structures.init.world.ModStructurePoolElementTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.RandomSource;

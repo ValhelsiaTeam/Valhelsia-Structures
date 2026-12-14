@@ -1,7 +1,7 @@
 package com.stal111.valhelsia_structures.block;
 
 import com.stal111.valhelsia_structures.block.entity.SpecialSpawnerBlockEntity;
-import com.stal111.valhelsia_structures.core.init.ModBlockEntities;
+import com.stal111.valhelsia_structures.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;

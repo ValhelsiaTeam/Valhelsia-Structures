@@ -2,7 +2,7 @@ package com.stal111.valhelsia_structures.datagen.worldgen.structure
 
 import com.stal111.valhelsia_structures.builtin.BuiltInStructurePools
 import com.stal111.valhelsia_structures.builtin.BuiltInStructures
-import com.stal111.valhelsia_structures.core.init.ModTags
+import com.stal111.valhelsia_structures.init.ModTags
 import com.stal111.valhelsia_structures.level.structure.heightprovider.StructureHeightProvider
 import net.minecraft.core.HolderGetter
 import net.minecraft.core.HolderSet

@@ -1,8 +1,8 @@
 package com.stal111.valhelsia_structures.block.entity;
 
 import com.stal111.valhelsia_structures.block.SpecialBaseSpawner;
-import com.stal111.valhelsia_structures.core.init.ModBlockEntities;
-import com.stal111.valhelsia_structures.core.init.ModBlocks;
+import com.stal111.valhelsia_structures.init.ModBlockEntities;
+import com.stal111.valhelsia_structures.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;

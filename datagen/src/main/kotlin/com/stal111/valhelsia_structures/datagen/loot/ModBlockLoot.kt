@@ -5,7 +5,7 @@ import com.stal111.valhelsia_structures.block.CutPostBlock
 import com.stal111.valhelsia_structures.block.SleepingBagBlock
 import com.stal111.valhelsia_structures.block.properties.DungeonDoorPart
 import com.stal111.valhelsia_structures.block.properties.ModBlockStateProperties
-import com.stal111.valhelsia_structures.core.init.ModBlocks
+import com.stal111.valhelsia_structures.init.ModBlocks
 import net.minecraft.advancements.predicates.StatePropertiesPredicate
 import net.minecraft.data.loot.BlockLootSubProvider
 import net.minecraft.data.loot.LootTableSubProvider

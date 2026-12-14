@@ -7,7 +7,7 @@ import com.stal111.valhelsia_structures.client.renderer.blockentity.state.Dungeo
 import com.stal111.valhelsia_structures.client.renderer.blockentity.state.ExplorersTentRenderState;
 import com.stal111.valhelsia_structures.client.renderer.blockentity.state.GiantFernRenderState;
 import com.stal111.valhelsia_structures.client.renderer.blockentity.state.JarRenderState;
-import com.stal111.valhelsia_structures.core.init.ModBlockEntities;
+import com.stal111.valhelsia_structures.init.ModBlockEntities;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.SpawnerRenderState;

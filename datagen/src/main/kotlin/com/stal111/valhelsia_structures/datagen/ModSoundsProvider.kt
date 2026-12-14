@@ -1,7 +1,7 @@
 package com.stal111.valhelsia_structures.datagen
 
 import com.stal111.valhelsia_structures.ValhelsiaStructures
-import com.stal111.valhelsia_structures.core.init.ModSoundEvents
+import com.stal111.valhelsia_structures.init.ModSoundEvents
 import net.neoforged.neoforge.common.data.SoundDefinition
 import net.neoforged.neoforge.common.data.SoundDefinitionsProvider
 import net.valhelsia.dataforge.DataProviderContext
