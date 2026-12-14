@@ -45,6 +45,16 @@ subprojects {
                 includeGroup "curse.maven"
             }
         }
+        maven {
+            // location of the maven that hosts JEI files
+            name = "Jared's maven"
+            url = uri("https://maven.blamejared.com/")
+        }
+        maven {
+            // location of a maven mirror for JEI files, as a fallback
+            name = "ModMaven"
+            url = uri("https://modmaven.k-4u.nl")
+        }
     }
 
     tasks.withType(JavaCompile).configureEach {

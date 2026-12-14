@@ -1,10 +1,10 @@
 package com.stal111.valhelsia_structures.datagen.loot
 
-import com.stal111.valhelsia_structures.common.block.BonePileBlock
-import com.stal111.valhelsia_structures.common.block.CutPostBlock
-import com.stal111.valhelsia_structures.common.block.SleepingBagBlock
-import com.stal111.valhelsia_structures.common.block.properties.DungeonDoorPart
-import com.stal111.valhelsia_structures.common.block.properties.ModBlockStateProperties
+import com.stal111.valhelsia_structures.block.BonePileBlock
+import com.stal111.valhelsia_structures.block.CutPostBlock
+import com.stal111.valhelsia_structures.block.SleepingBagBlock
+import com.stal111.valhelsia_structures.block.properties.DungeonDoorPart
+import com.stal111.valhelsia_structures.block.properties.ModBlockStateProperties
 import com.stal111.valhelsia_structures.core.init.ModBlocks
 import net.minecraft.advancements.predicates.StatePropertiesPredicate
 import net.minecraft.data.loot.BlockLootSubProvider

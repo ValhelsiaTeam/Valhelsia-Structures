@@ -1,7 +1,7 @@
 package com.stal111.valhelsia_structures.datagen.worldgen.structure
 
-import com.stal111.valhelsia_structures.common.builtin.BuiltInStructureSets
-import com.stal111.valhelsia_structures.common.builtin.BuiltInStructures
+import com.stal111.valhelsia_structures.builtin.BuiltInStructureSets
+import com.stal111.valhelsia_structures.builtin.BuiltInStructures
 import net.minecraft.core.Vec3i
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
@@ -13,7 +13,7 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
 import net.valhelsia.dataforge.RegistryDataProvider
-import java.util.Optional
+import java.util.*
 
 object ModStructureSets : RegistryDataProvider<StructureSet> {
     override fun bootstrap(context: BootstrapContext<StructureSet>): Unit = context.run {

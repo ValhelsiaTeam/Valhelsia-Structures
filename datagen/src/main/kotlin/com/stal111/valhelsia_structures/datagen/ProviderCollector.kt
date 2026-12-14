@@ -1,6 +1,6 @@
 package com.stal111.valhelsia_structures.datagen
 
-import com.stal111.valhelsia_structures.core.ValhelsiaStructures
+import com.stal111.valhelsia_structures.ValhelsiaStructures
 import com.stal111.valhelsia_structures.datagen.loot.ModBlockLoot
 import com.stal111.valhelsia_structures.datagen.loot.ModChestLoot
 import com.stal111.valhelsia_structures.datagen.model.ModBlockModels

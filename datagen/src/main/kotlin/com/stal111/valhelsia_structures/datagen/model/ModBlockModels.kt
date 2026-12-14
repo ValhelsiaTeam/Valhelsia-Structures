@@ -1,10 +1,10 @@
 package com.stal111.valhelsia_structures.datagen.model
 
-import com.stal111.valhelsia_structures.common.block.BonePileBlock
-import com.stal111.valhelsia_structures.common.block.CutPostBlock
-import com.stal111.valhelsia_structures.common.block.PostBlock
-import com.stal111.valhelsia_structures.common.block.entity.ExplorersTentBlockEntity
-import com.stal111.valhelsia_structures.common.block.properties.ModBlockStateProperties
+import com.stal111.valhelsia_structures.block.BonePileBlock
+import com.stal111.valhelsia_structures.block.CutPostBlock
+import com.stal111.valhelsia_structures.block.PostBlock
+import com.stal111.valhelsia_structures.block.entity.ExplorersTentBlockEntity
+import com.stal111.valhelsia_structures.block.properties.ModBlockStateProperties
 import com.stal111.valhelsia_structures.core.init.ModBlocks
 import com.stal111.valhelsia_structures.datagen.model.ModTextureMapping.brazier
 import com.stal111.valhelsia_structures.datagen.model.ModTextureMapping.bundledPosts
@@ -19,11 +19,7 @@ import net.minecraft.client.data.models.MultiVariant
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator
 import net.minecraft.client.data.models.blockstates.PropertyDispatch
-import net.minecraft.client.data.models.model.ItemModelUtils
-import net.minecraft.client.data.models.model.ModelLocationUtils
-import net.minecraft.client.data.models.model.ModelTemplates
-import net.minecraft.client.data.models.model.TextureMapping
-import net.minecraft.client.data.models.model.TextureSlot
+import net.minecraft.client.data.models.model.*
 import net.minecraft.client.renderer.block.dispatch.VariantMutator
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries

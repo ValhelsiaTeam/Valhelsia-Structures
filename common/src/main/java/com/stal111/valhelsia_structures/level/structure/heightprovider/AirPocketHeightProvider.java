@@ -1,0 +1,78 @@
+package com.stal111.valhelsia_structures.level.structure.heightprovider;
+
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.level.levelgen.NoiseColumn;
+import net.minecraft.world.level.levelgen.structure.Structure;
+
+import java.util.OptionalInt;
+
+/**
+ * Scans downward within a {@link BoundedHeightProvider}'s vertical range for a solid floor
+ * directly beneath a vertical air pocket of at most {@code maxAirHeight} blocks.
+ */
+public record AirPocketHeightProvider(BoundedHeightProvider range, int maxAirHeight) implements BoundedHeightProvider {
+
+    public static final int DEFAULT_MAX_AIR_HEIGHT = 8;
+
+    public static final MapCodec<AirPocketHeightProvider> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            BoundedHeightProvider.CODEC.fieldOf("range").forGetter(AirPocketHeightProvider::range),
+            ExtraCodecs.POSITIVE_INT.optionalFieldOf("max_air_height", DEFAULT_MAX_AIR_HEIGHT).forGetter(AirPocketHeightProvider::maxAirHeight)
+    ).apply(instance, AirPocketHeightProvider::new));
+
+    public AirPocketHeightProvider(BoundedHeightProvider range) {
+        this(range, DEFAULT_MAX_AIR_HEIGHT);
+    }
+
+    @Override
+    public OptionalInt sample(BlockPos pos, Structure.GenerationContext context) {
+        NoiseColumn columnOfBlocks = context.chunkGenerator().getBaseColumn(pos.getX(), pos.getZ(), context.heightAccessor(), context.randomState());
+
+        int maxY = this.maxY(pos, context);
+        int minY = this.minY(pos, context);
+
+        if (maxY < minY) {
+            return OptionalInt.empty();
+        }
+
+        boolean seenCeiling = columnOfBlocks.isSolid(maxY + 1);
+        int airCount = 0;
+
+        for (int y = maxY; y >= minY; y--) {
+            if (columnOfBlocks.isEmpty(y)) {
+                if (seenCeiling) {
+                    airCount++;
+                }
+            } else if (columnOfBlocks.isSolid(y)) {
+                if (airCount > 0 && airCount <= this.maxAirHeight) {
+                    return OptionalInt.of(y);
+                }
+
+                seenCeiling = true;
+                airCount = 0;
+            } else {
+                seenCeiling = false;
+                airCount = 0;
+            }
+        }
+
+        return OptionalInt.empty();
+    }
+
+    @Override
+    public int minY(BlockPos pos, Structure.GenerationContext context) {
+        return this.range.minY(pos, context);
+    }
+
+    @Override
+    public int maxY(BlockPos pos, Structure.GenerationContext context) {
+        return this.range.maxY(pos, context);
+    }
+
+    @Override
+    public MapCodec<? extends StructureHeightProvider> codec() {
+        return CODEC;
+    }
+}

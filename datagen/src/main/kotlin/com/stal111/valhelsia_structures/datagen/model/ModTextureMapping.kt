@@ -1,6 +1,6 @@
 package com.stal111.valhelsia_structures.datagen.model
 
-import com.stal111.valhelsia_structures.core.ValhelsiaStructures
+import com.stal111.valhelsia_structures.ValhelsiaStructures
 import net.minecraft.client.data.models.model.TextureMapping
 import net.minecraft.client.data.models.model.TextureSlot
 import net.minecraft.client.resources.model.sprite.Material

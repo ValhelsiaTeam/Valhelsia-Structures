@@ -1,8 +1,8 @@
 package com.stal111.valhelsia_structures.datagen.worldgen.structure
 
-import com.stal111.valhelsia_structures.common.world.structures.ValhelsiaJigsawStructure
-import com.stal111.valhelsia_structures.common.world.structures.ValhelsiaStructureSettings
-import com.stal111.valhelsia_structures.common.world.structures.height.StructureHeightProvider
+import com.stal111.valhelsia_structures.level.structure.ValhelsiaJigsawStructure
+import com.stal111.valhelsia_structures.level.structure.ValhelsiaStructureSettings
+import com.stal111.valhelsia_structures.level.structure.heightprovider.StructureHeightProvider
 import net.minecraft.core.HolderSet
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
@@ -18,7 +18,7 @@ import net.minecraft.world.level.levelgen.structure.TerrainAdjustment
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings
-import java.util.Optional
+import java.util.*
 
 @DslMarker
 annotation class ValhelsiaJigsawStructureDsl

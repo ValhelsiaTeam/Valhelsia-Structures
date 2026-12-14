@@ -1,6 +1,6 @@
 package com.stal111.valhelsia_structures.datagen.worldgen.modifier
 
-import com.stal111.valhelsia_structures.common.builtin.BuiltInBiomeModifiers
+import com.stal111.valhelsia_structures.neoforge.builtin.BuiltInBiomeModifiers
 import net.minecraft.core.HolderSet
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.data.worldgen.placement.CavePlacements

@@ -1,6 +1,6 @@
 package com.stal111.valhelsia_structures.datagen.loot
 
-import com.stal111.valhelsia_structures.common.builtin.BuiltInLootTables
+import com.stal111.valhelsia_structures.builtin.BuiltInLootTables
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderGetter
 import net.minecraft.core.registries.Registries

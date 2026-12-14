@@ -1,6 +1,6 @@
 package com.stal111.valhelsia_structures.datagen
 
-import com.stal111.valhelsia_structures.core.ValhelsiaStructures
+import com.stal111.valhelsia_structures.ValhelsiaStructures
 import com.stal111.valhelsia_structures.datagen.worldgen.structure.pools.FurnishedStructurePools
 import net.minecraft.core.RegistrySetBuilder
 import net.minecraft.core.registries.Registries

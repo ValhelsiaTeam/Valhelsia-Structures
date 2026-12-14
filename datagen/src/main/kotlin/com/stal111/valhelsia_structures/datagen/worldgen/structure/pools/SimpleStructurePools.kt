@@ -1,7 +1,7 @@
 package com.stal111.valhelsia_structures.datagen.worldgen.structure.pools
 
-import com.stal111.valhelsia_structures.common.builtin.BuiltInProcessorLists
-import com.stal111.valhelsia_structures.common.builtin.BuiltInStructurePools
+import com.stal111.valhelsia_structures.builtin.BuiltInProcessorLists
+import com.stal111.valhelsia_structures.builtin.BuiltInStructurePools
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool
 import net.valhelsia.dataforge.RegistryDataProvider

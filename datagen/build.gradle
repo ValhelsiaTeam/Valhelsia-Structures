@@ -3,8 +3,10 @@ plugins {
     id("net.neoforged.moddev")
 }
 
+def commonProject = project(":common")
 def neoforgeProject = project(":neoforge")
 
+evaluationDependsOn(commonProject.path)
 evaluationDependsOn(neoforgeProject.path)
 
 repositories {
@@ -19,9 +21,6 @@ repositories {
             includeGroup "net.valhelsia"
         }
     }
-    flatDir {
-        dirs "libs"
-    }
 }
 
 kotlin {
@@ -34,6 +33,7 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(commonProject.sourceSets.main)
             sourceSet(neoforgeProject.sourceSets.main)
         }
     }
@@ -45,7 +45,8 @@ neoForge {
             programArguments.addAll(
                     "--mod", mod_id,
                     "--all",
-                    "--output", neoforgeProject.file("src/generated/resources/").absolutePath,
+                    "--output", commonProject.file("src/generated/resources/").absolutePath,
+                    "--existing", commonProject.file("src/main/resources/").absolutePath,
                     "--existing", neoforgeProject.file("src/main/resources/").absolutePath
             )
         }
@@ -58,6 +59,7 @@ neoForge {
 }
 
 dependencies {
+    compileOnly(commonProject)
     compileOnly(neoforgeProject)
 
     if (valhelsia_core_version?.trim()) {

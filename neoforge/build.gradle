@@ -2,6 +2,15 @@ plugins {
     id("net.neoforged.moddev")
 }
 
+configurations {
+    commonJava {
+        canBeResolved = true
+    }
+    commonResources {
+        canBeResolved = true
+    }
+}
+
 neoForge {
     version = neo_version
     
@@ -37,23 +46,11 @@ neoForge {
 
 sourceSets.main.resources { srcDir "src/generated/resources" }
 
-repositories {
-    maven {
-        // location of the maven that hosts JEI files
-        name = "Jared's maven"
-        url = uri("https://maven.blamejared.com/")
-    }
-    maven {
-        // location of a maven mirror for JEI files, as a fallback
-        name = "ModMaven"
-        url = uri("https://modmaven.k-4u.nl")
-    }
-    flatDir {
-        dirs "libs"
-    }
-}
-
 dependencies {
+    compileOnly(project(":common"))
+    commonJava project(path: ":common", configuration: "commonJava")
+    commonResources project(path: ":common", configuration: "commonResources")
+
     if (valhelsia_core_version?.trim()) {
         implementation "net.valhelsia:valhelsia_core-neoforge:${valhelsia_core_version}"
     }
@@ -64,7 +61,16 @@ dependencies {
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 }
 
+tasks.named("compileJava", JavaCompile).configure {
+    dependsOn(configurations.commonJava)
+    source(configurations.commonJava)
+}
+
 tasks.named("processResources", ProcessResources).configure {
+    dependsOn(configurations.commonResources)
+    from(configurations.commonResources) {
+        exclude(".cache/**")
+    }
     exclude(".cache/**")
 
     var replaceProperties = [
@@ -85,4 +91,14 @@ tasks.named("processResources", ProcessResources).configure {
     filesMatching(["META-INF/neoforge.mods.toml"]) {
         expand replaceProperties
     }
+}
+
+tasks.named("sourcesJar", Jar).configure {
+    dependsOn(configurations.commonJava)
+    from(configurations.commonJava)
+    dependsOn(configurations.commonResources)
+    from(configurations.commonResources) {
+        exclude(".cache/**")
+    }
+    exclude(".cache/**")
 }

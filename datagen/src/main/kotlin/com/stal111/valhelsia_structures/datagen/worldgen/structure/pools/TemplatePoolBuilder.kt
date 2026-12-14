@@ -1,10 +1,10 @@
 package com.stal111.valhelsia_structures.datagen.worldgen.structure.pools
 
 import com.mojang.datafixers.util.Either
-import com.stal111.valhelsia_structures.common.builtin.BuiltInStructurePools
-import com.stal111.valhelsia_structures.common.world.structures.pools.ValhelsiaPoolElementWrapper
-import com.stal111.valhelsia_structures.common.world.structures.pools.ValhelsiaSinglePoolElement
-import com.stal111.valhelsia_structures.core.ValhelsiaStructures
+import com.stal111.valhelsia_structures.ValhelsiaStructures
+import com.stal111.valhelsia_structures.builtin.BuiltInStructurePools
+import com.stal111.valhelsia_structures.level.structure.pools.ValhelsiaPoolElementWrapper
+import com.stal111.valhelsia_structures.level.structure.pools.ValhelsiaSinglePoolElement
 import net.minecraft.core.HolderGetter
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext

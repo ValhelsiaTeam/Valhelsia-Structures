@@ -1,9 +1,9 @@
 package com.stal111.valhelsia_structures.datagen.worldgen.processors
 
-import com.stal111.valhelsia_structures.common.builtin.BuiltInProcessorLists
-import com.stal111.valhelsia_structures.common.world.structures.processor.SpawnerRoomLegProcessor
-import com.stal111.valhelsia_structures.common.world.structures.processor.StructureDataProcessor
-import com.stal111.valhelsia_structures.common.world.structures.processor.WitchHutLegProcessor
+import com.stal111.valhelsia_structures.builtin.BuiltInProcessorLists
+import com.stal111.valhelsia_structures.level.structure.processor.SpawnerRoomLegProcessor
+import com.stal111.valhelsia_structures.level.structure.processor.StructureDataProcessor
+import com.stal111.valhelsia_structures.level.structure.processor.WitchHutLegProcessor
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.level.block.Blocks

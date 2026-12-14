@@ -1,7 +1,7 @@
 package com.stal111.valhelsia_structures.datagen.tags
 
-import com.stal111.valhelsia_structures.common.builtin.BuiltInVillagerTrades
-import com.stal111.valhelsia_structures.core.ValhelsiaStructures
+import com.stal111.valhelsia_structures.ValhelsiaStructures
+import com.stal111.valhelsia_structures.builtin.BuiltInVillagerTrades
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.tags.VillagerTradesTagsProvider
 import net.minecraft.tags.VillagerTradeTags

@@ -1,6 +1,6 @@
 package com.stal111.valhelsia_structures.datagen.recipes
 
-import com.stal111.valhelsia_structures.common.recipe.ToolCraftingRecipe
+import com.stal111.valhelsia_structures.recipe.ToolCraftingRecipe
 import net.minecraft.advancements.triggers.Criterion
 import net.minecraft.data.recipes.RecipeBuilder
 import net.minecraft.data.recipes.RecipeCategory

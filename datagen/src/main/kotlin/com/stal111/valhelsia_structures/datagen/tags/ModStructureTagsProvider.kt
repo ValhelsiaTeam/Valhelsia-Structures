@@ -1,7 +1,7 @@
 package com.stal111.valhelsia_structures.datagen.tags
 
-import com.stal111.valhelsia_structures.common.builtin.BuiltInStructures
-import com.stal111.valhelsia_structures.utils.ModTags
+import com.stal111.valhelsia_structures.builtin.BuiltInStructures
+import com.stal111.valhelsia_structures.core.init.ModTags
 import net.minecraft.core.HolderLookup
 import net.minecraft.tags.StructureTags
 import net.valhelsia.dataforge.DataProviderContext
