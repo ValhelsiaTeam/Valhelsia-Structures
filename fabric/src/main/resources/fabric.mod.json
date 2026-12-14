@@ -4,22 +4,31 @@
   "version": "${version}",
 
   "name": "Valhelsia Structures",
-  "description": "",
-  "authors": [],
+  "description": "${mod_description}",
+  "authors": ["Khytwel", "stal111", "Vaelzan"],
   "contact": {},
 
   "license": "All Rights Reserved",
-  "icon": "icon.png",
+  "icon": "logo.png",
 
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.stal111.valhelsia_structures.ValhelsiaStructuresFabric"
+      "com.stal111.valhelsia_structures.fabric.ValhelsiaStructuresFabric"
+    ],
+    "jei_mod_plugin": [
+      "com.stal111.valhelsia_structures.integration.ValhelsiaStructuresJEIPlugin"
     ]
   },
+  "mixins": [
+    "valhelsia_structures.mixins.json"
+  ],
   "depends": {
-    "fabricloader": ">=0.20.1",
-    "minecraft": ">=26.4",
+    "java": ">=25",
+    "fabric-api": "*",
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": ">=${minecraft_version}",
     "valhelsia_core": ">=1.4.1"
-  }
+  },
+  "suggests": { "valhelsia_furniture": ">=1.1.0" }
 }
