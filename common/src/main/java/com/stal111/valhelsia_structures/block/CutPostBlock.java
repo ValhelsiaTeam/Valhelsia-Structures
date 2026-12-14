@@ -24,7 +24,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nonnull;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
@@ -58,9 +57,8 @@ public class CutPostBlock extends Block implements SimpleWaterloggedBlock {
         );
     }
 
-    @Nonnull
     @Override
-    public VoxelShape getShape(BlockState state, @Nonnull BlockGetter level, @Nonnull BlockPos pos, @Nonnull CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         int index = state.getValue(PARTS) - 1;
         Direction facing = state.getValue(FACING);
 
@@ -99,7 +97,7 @@ public class CutPostBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     @Override
-    public boolean canBeReplaced(@Nonnull BlockState state, @Nonnull BlockPlaceContext context) {
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
         return !context.isSecondaryUseActive() && context.getItemInHand().is(this.asItem()) && state.getValue(PARTS) < 4 || super.canBeReplaced(state, context);
     }
 
@@ -107,13 +105,11 @@ public class CutPostBlock extends Block implements SimpleWaterloggedBlock {
         return facing.getAxis() != Direction.Axis.Y && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
     }
 
-    @Nonnull
     @Override
     public BlockState rotate(BlockState state, Rotation rot) {
         return state.setValue(FACING, rot.rotate(state.getValue(FACING)));
     }
 
-    @Nonnull
     @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
@@ -129,7 +125,6 @@ public class CutPostBlock extends Block implements SimpleWaterloggedBlock {
         return false;
     }
 
-    @Nonnull
     @Override
     public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);

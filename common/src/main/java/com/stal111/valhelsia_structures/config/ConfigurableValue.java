@@ -1,7 +1,8 @@
 package com.stal111.valhelsia_structures.config;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
+
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -16,13 +17,14 @@ import java.util.function.Supplier;
 public class ConfigurableValue<D> implements Supplier<D> {
 
     private final D defaultValue;
-    @Nullable private Supplier<D> configuredValue;
+    @Nullable
+    private Supplier<D> configuredValue;
 
-    public ConfigurableValue(@Nonnull D defaultValue) {
+    public ConfigurableValue(@NotNull D defaultValue) {
         this(defaultValue, null);
     }
 
-    public ConfigurableValue(@Nonnull D defaultValue, @Nullable Supplier<D> configuredValue) {
+    public ConfigurableValue(@NotNull D defaultValue, @Nullable Supplier<D> configuredValue) {
         this.defaultValue = defaultValue;
         this.configuredValue = configuredValue;
     }

@@ -21,9 +21,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 import java.util.Map;
 
 /**
@@ -46,15 +45,13 @@ public class DungeonDoorLeafBlock extends Block implements SimpleWaterloggedBloc
         this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(MIRRORED, false).setValue(WATERLOGGED, false));
     }
 
-    @Nonnull
     @Override
-    public VoxelShape getShape(BlockState state, @Nonnull BlockGetter level, @Nonnull BlockPos pos, @Nonnull CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return (state.getValue(MIRRORED) ? MIRRORED_SHAPES : SHAPES).get(state.getValue(FACING));
     }
 
-    @Nonnull
     @Override
-    public RenderShape getRenderShape(@Nonnull BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.INVISIBLE;
     }
 
@@ -77,9 +74,8 @@ public class DungeonDoorLeafBlock extends Block implements SimpleWaterloggedBloc
         return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
     }
 
-    @Nonnull
     @Override
-    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, @Nonnull Player player, @Nonnull BlockHitResult hit) {
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         BlockPos offsetPos = pos.relative(state.getValue(FACING).getOpposite());
         BlockState offsetState = level.getBlockState(offsetPos);
 
@@ -95,13 +91,11 @@ public class DungeonDoorLeafBlock extends Block implements SimpleWaterloggedBloc
         level.setBlock(offsetPos, offsetState.getValue(WATERLOGGED) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), 35);
     }
 
-    @Nonnull
     @Override
     public BlockState rotate(BlockState state, Rotation rot) {
         return state.setValue(FACING, rot.rotate(state.getValue(FACING)));
     }
 
-    @Nonnull
     @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
@@ -112,7 +106,6 @@ public class DungeonDoorLeafBlock extends Block implements SimpleWaterloggedBloc
         builder.add(FACING, MIRRORED, WATERLOGGED);
     }
 
-    @Nonnull
     @Override
     public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);

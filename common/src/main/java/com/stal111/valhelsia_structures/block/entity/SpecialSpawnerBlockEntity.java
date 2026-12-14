@@ -20,9 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 /**
  * Special Spawner Block Entity <br>
@@ -36,12 +35,12 @@ public class SpecialSpawnerBlockEntity extends BlockEntity implements Spawner {
 
     private final SpecialBaseSpawner spawner = new SpecialBaseSpawner() {
         @Override
-        public void broadcastEvent(Level level, @Nonnull BlockPos pos, int i) {
+        public void broadcastEvent(Level level, BlockPos pos, int i) {
             level.blockEvent(pos, ModBlocks.SPECIAL_SPAWNER.get(), i, 0);
         }
 
         @Override
-        public void setNextSpawnData(@Nullable Level level, @Nonnull BlockPos pos, @Nonnull SpawnData spawnData) {
+        public void setNextSpawnData(@Nullable Level level, BlockPos pos, SpawnData spawnData) {
             super.setNextSpawnData(level, pos, spawnData);
             if (level != null) {
                 BlockState state = level.getBlockState(pos);
@@ -80,7 +79,6 @@ public class SpecialSpawnerBlockEntity extends BlockEntity implements Spawner {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Nonnull
     @Override
     public @NotNull CompoundTag getUpdateTag(HolderGetter.Provider lookupProvider) {
         CompoundTag tag = this.saveCustomOnly(lookupProvider);

@@ -1,0 +1,86 @@
+plugins {
+    id("net.fabricmc.fabric-loom")
+}
+
+configurations {
+    commonJava {
+        canBeResolved = true
+    }
+    commonResources {
+        canBeResolved = true
+    }
+}
+
+loom {
+    mixin {
+        add sourceSets.main, "${mod_id}.refmap.json"
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    compileOnly(project(":common"))
+    commonJava project(path: ":common", configuration: "commonJava")
+    commonResources project(path: ":common", configuration: "commonResources")
+
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    if (project.hasProperty("valhelsia_core_version") && findProperty("valhelsia_core_version")?.trim()) {
+        implementation "net.valhelsia:valhelsia_core-fabric:${valhelsia_core_version}"
+    }
+
+    if (project.hasProperty("jei_version") && findProperty("jei_version")?.trim()) {
+        // compile against the JEI API but do not include it at runtime
+        compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+        // at runtime, use the full JEI jar
+        runtimeOnly "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
+    }
+}
+
+tasks.named("compileJava", JavaCompile).configure {
+    dependsOn(configurations.commonJava)
+    source(configurations.commonJava)
+}
+
+tasks.named("processResources", ProcessResources).configure {
+    dependsOn(configurations.commonResources)
+    from(configurations.commonResources) {
+        exclude("META-INF/accesstransformer.cfg")
+        exclude(".cache/**")
+    }
+
+    var replaceProperties = [
+            version              : mod_version,
+            mod_id               : mod_id,
+            mod_name             : mod_name,
+            mod_license          : mod_license,
+            mod_version          : mod_version,
+            mod_authors          : mod_authors,
+            mod_description      : mod_description,
+            minecraft_version    : minecraft_version,
+            fabric_loader_version: fabric_loader_version,
+            fabric_api_version   : fabric_api_version
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching("fabric.mod.json") {
+        expand replaceProperties
+    }
+}
+
+tasks.named("sourcesJar", Jar).configure {
+    dependsOn(configurations.commonJava)
+    from(configurations.commonJava)
+    dependsOn(configurations.commonResources)
+    from(configurations.commonResources) {
+        exclude("META-INF/accesstransformer.cfg")
+        exclude(".cache/**")
+    }
+}

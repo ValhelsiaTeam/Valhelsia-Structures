@@ -1,5 +1,6 @@
 plugins {
     id("net.neoforged.moddev") version("2.0.150") apply(false)
+    id("net.fabricmc.fabric-loom") version("1.19-SNAPSHOT") apply(false)
     id("org.jetbrains.kotlin.jvm") version("2.3.0") apply(false)
     id("idea")
 }

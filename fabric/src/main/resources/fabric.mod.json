@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "valhelsia_structures",
+  "version": "${version}",
+
+  "name": "Valhelsia Structures",
+  "description": "",
+  "authors": [],
+  "contact": {},
+
+  "license": "All Rights Reserved",
+  "icon": "icon.png",
+
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.stal111.valhelsia_structures.ValhelsiaStructuresFabric"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.4",
+    "valhelsia_core": ">=1.4.1"
+  }
+}

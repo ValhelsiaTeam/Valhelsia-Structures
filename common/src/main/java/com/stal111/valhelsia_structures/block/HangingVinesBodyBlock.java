@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import javax.annotation.Nonnull;
 import java.util.Objects;
 
 /**
@@ -40,7 +39,7 @@ public class HangingVinesBodyBlock extends GrowingPlantBodyBlock {
     }
 
     @Override
-    public boolean canSurvive(@Nonnull BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos offsetPos = pos.relative(this.growthDirection.getOpposite());
         BlockState offsetState = level.getBlockState(offsetPos);
 
@@ -63,14 +62,13 @@ public class HangingVinesBodyBlock extends GrowingPlantBodyBlock {
         return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random).setValue(ATTACHED, flag);
     }
 
-    @Nonnull
     @Override
     protected GrowingPlantHeadBlock getHeadBlock() {
         return ModBlocks.HANGING_VINES.get();
     }
 
     @Override
-    protected void createBlockStateDefinition(@Nonnull StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(ATTACHED);
     }
