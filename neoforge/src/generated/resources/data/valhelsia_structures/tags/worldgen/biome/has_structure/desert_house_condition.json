@@ -1,5 +1,8 @@
 {
   "values": [
-    "#c:is_sandy"
+    {
+      "id": "#c:is_sandy",
+      "required": false
+    }
   ]
 }

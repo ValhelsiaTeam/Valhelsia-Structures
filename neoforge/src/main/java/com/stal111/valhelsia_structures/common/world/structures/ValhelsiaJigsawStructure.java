@@ -9,7 +9,10 @@ import com.stal111.valhelsia_structures.core.init.world.ModStructureTypes;
 import com.stal111.valhelsia_structures.utils.StructureUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.QuartPos;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -138,7 +141,7 @@ public class ValhelsiaJigsawStructure extends Structure {
             y = sampled.getAsInt();
         }
 
-        return JigsawPlacement.addPieces(
+        Optional<GenerationStub> stub = JigsawPlacement.addPieces(
                 context,
                 this.startPool,
                 Optional.empty(),
@@ -151,6 +154,23 @@ public class ValhelsiaJigsawStructure extends Structure {
                 DimensionPadding.ZERO,
                 this.settings.liquidSettings()
         );
+
+        if (this.settings.biomeCondition().isPresent()) {
+            HolderSet<Biome> condition = this.settings.biomeCondition().get();
+            if (condition.size() > 0) {
+                return stub.filter(generationStub -> {
+                    BlockPos stubPos = generationStub.position();
+                    Holder<Biome> biome = context.noiseBiomeResolver().getNoiseBiome(
+                            QuartPos.fromBlock(stubPos.getX()),
+                            QuartPos.fromBlock(stubPos.getY()),
+                            QuartPos.fromBlock(stubPos.getZ())
+                    );
+                    return condition.contains(biome);
+                });
+            }
+        }
+
+        return stub;
     }
 
     @NotNull

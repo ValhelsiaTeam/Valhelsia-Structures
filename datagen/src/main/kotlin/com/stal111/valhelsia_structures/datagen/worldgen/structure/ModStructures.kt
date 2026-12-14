@@ -23,7 +23,6 @@ import net.minecraft.world.level.levelgen.structure.Structure
 import net.minecraft.world.level.levelgen.structure.StructureSpawnOverride
 import net.minecraft.world.level.levelgen.structure.TerrainAdjustment
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool
-import net.neoforged.neoforge.registries.holdersets.AndHolderSet
 import net.valhelsia.dataforge.RegistryDataProvider
 
 object ModStructures : RegistryDataProvider<Structure> {
@@ -32,11 +31,7 @@ object ModStructures : RegistryDataProvider<Structure> {
 
         val castleBiomes = singleTag(biomeHolderGetter, ModTags.Biomes.HAS_CASTLE)
         val castleRuinBiomes = singleTag(biomeHolderGetter, ModTags.Biomes.HAS_CASTLE_RUIN)
-        val desertHouseBiomes = withConditionTag(
-            biomeHolderGetter,
-            ModTags.Biomes.HAS_DESERT_HOUSE,
-            ModTags.Biomes.DESERT_HOUSE_CONDITION
-        )
+        val desertHouseBiomes = singleTag(biomeHolderGetter, ModTags.Biomes.HAS_DESERT_HOUSE)
         val forgeBiomes = singleTag(biomeHolderGetter, ModTags.Biomes.HAS_FORGE)
         val playerHouseBiomes = singleTag(biomeHolderGetter, ModTags.Biomes.HAS_PLAYER_HOUSE)
         val spawnerDungeonBiomes = singleTag(biomeHolderGetter, ModTags.Biomes.HAS_SPAWNER_DUNGEON)
@@ -63,7 +58,9 @@ object ModStructures : RegistryDataProvider<Structure> {
             desertHouseBiomes,
             TerrainAdjustment.BEARD_THIN,
             BuiltInStructurePools.DESERT_HOUSES
-        )
+        ) {
+            biomeCondition(ModTags.Biomes.DESERT_HOUSE_CONDITION)
+        }
         surfaceStructure(
             BuiltInStructures.FORGE,
             forgeBiomes,
@@ -212,10 +209,4 @@ object ModStructures : RegistryDataProvider<Structure> {
 
     private fun singleTag(biomeHolderGetter: HolderGetter<Biome>, tagKey: TagKey<Biome>) =
         biomeHolderGetter.getOrThrow(tagKey)
-
-    private fun withConditionTag(
-        biomeHolderGetter: HolderGetter<Biome>,
-        tagKey: TagKey<Biome>,
-        conditionTagKey: TagKey<Biome>
-    ) = AndHolderSet(listOf(biomeHolderGetter.getOrThrow(tagKey), biomeHolderGetter.getOrThrow(conditionTagKey)))
 }

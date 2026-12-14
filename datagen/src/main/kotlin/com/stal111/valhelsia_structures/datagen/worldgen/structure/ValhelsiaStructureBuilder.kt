@@ -7,6 +7,7 @@ import net.minecraft.core.HolderSet
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.resources.ResourceKey
+import net.minecraft.tags.TagKey
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.level.biome.Biome
 import net.minecraft.world.level.levelgen.GenerationStep
@@ -40,6 +41,7 @@ class ValhelsiaStructureBuilder(
     private var liquidSettings: LiquidSettings = LiquidSettings.APPLY_WATERLOGGING
     private var flatnessDelta: Int? = null
     private var canGenerateOnWater: Boolean = false
+    private var biomeCondition: HolderSet<Biome>? = null
 
     fun addSpawnOverride(category: MobCategory, override: StructureSpawnOverride) = apply {
         spawnOverrides[category] = override
@@ -79,6 +81,14 @@ class ValhelsiaStructureBuilder(
         this.canGenerateOnWater = true
     }
 
+    fun biomeCondition(biomeCondition: HolderSet<Biome>) = apply {
+        this.biomeCondition = biomeCondition
+    }
+
+    fun biomeCondition(biomeCondition: TagKey<Biome>) = apply {
+        this.biomeCondition = context.lookup(Registries.BIOME).getOrThrow(biomeCondition)
+    }
+
     fun build(): ValhelsiaJigsawStructure {
         val settings = Structure.StructureSettings(biomeHolderSet, spawnOverrides, step, terrainAdjustment)
         return ValhelsiaJigsawStructure(
@@ -88,7 +98,8 @@ class ValhelsiaStructureBuilder(
                 individualTerrainAdjustment,
                 liquidSettings,
                 Optional.ofNullable(flatnessDelta),
-                canGenerateOnWater
+                canGenerateOnWater,
+                Optional.ofNullable(biomeCondition)
             ),
             context.lookup(Registries.TEMPLATE_POOL).getOrThrow(startPool),
             maxDepth,

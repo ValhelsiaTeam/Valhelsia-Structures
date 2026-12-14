@@ -13,7 +13,7 @@ class ModBiomeTagsProvider(context: DataProviderContext.Server) : DataForgeBiome
         tag(ModTags.Biomes.HAS_CASTLE).addTags(Tags.Biomes.IS_PLAINS, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA)
         tag(ModTags.Biomes.HAS_CASTLE_RUIN).addTags(Tags.Biomes.IS_PLAINS, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA)
         tag(ModTags.Biomes.HAS_DESERT_HOUSE).addTag(Tags.Biomes.IS_DESERT)
-        tag(ModTags.Biomes.DESERT_HOUSE_CONDITION).addTag(Tags.Biomes.IS_SANDY)
+        tag(ModTags.Biomes.DESERT_HOUSE_CONDITION).addOptionalTag(Tags.Biomes.IS_SANDY)
         tag(ModTags.Biomes.HAS_FORGE).addTags(
             Tags.Biomes.IS_PLAINS,
             BiomeTags.IS_FOREST,
