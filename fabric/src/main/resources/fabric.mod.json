@@ -16,6 +16,9 @@
     "main": [
       "com.stal111.valhelsia_structures.fabric.ValhelsiaStructuresFabric"
     ],
+    "client": [
+      "com.stal111.valhelsia_structures.fabric.client.ValhelsiaStructuresFabricClient"
+    ],
     "jei_mod_plugin": [
       "com.stal111.valhelsia_structures.integration.ValhelsiaStructuresJEIPlugin"
     ]
